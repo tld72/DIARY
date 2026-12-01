@@ -142,7 +142,7 @@
                 <div id="view-screen" class="hidden flex-1 flex flex-col space-y-3 min-h-0">
                     <div class="flex justify-between items-center border-b border-gray-100 pb-2 shrink-0">
                         <div class="flex items-center space-x-2 overflow-hidden pr-2">
-                            <span id="view-mood" class="text-lg shrink-0"></span>
+                            <span id="view-mood" ondblclick="triggerForceEditOldEntry()" class="text-lg shrink-0 cursor-pointer select-none"></span>
                             <span id="view-date-title" class="font-semibold text-diary-blue text-xs sm:text-sm truncate"></span>
                         </div>
                         
@@ -541,6 +541,8 @@
         let isDrawingMemory = false;
         let isSyncingFromCloud = false;
         let singleClickTimeout = null;
+        let forceEditUnlocked = false;
+        let savedArchiveScrollTop = 0;
         let justOpenedDeleteOverlayAt = 0;
 
         // TRẠNG THÁI PHÁT NHẠC LIÊN TỤC
@@ -827,7 +829,27 @@
             });
         }
 
+        let lastMoodTapTime = 0;
+        function triggerForceEditOldEntry() {
+            if (!currentActiveDate) return;
+            if (!isEntryExpiredForEdit(currentActiveDate)) return;
+            forceEditUnlocked = true;
+            pendingAction = 'force_edit';
+            pendingDate = currentActiveDate;
+            showAuthModal('Nhập mã PIN');
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
+            if (viewMood) {
+                viewMood.addEventListener('touchend', (e) => {
+                    const now = Date.now();
+                    if (now - lastMoodTapTime < 320 && now - lastMoodTapTime > 0) {
+                        e.preventDefault();
+                        triggerForceEditOldEntry();
+                    }
+                    lastMoodTapTime = now;
+                }, { passive: false });
+            }
             applyWhiteBackgroundHomeIcon();
             updateLockButtonVisibility();
             pullFromCloudSync(false);
@@ -1570,8 +1592,13 @@
 
         function openView(date, isRandom = false) {
             currentActiveDate = date;
-            if (!archiveScreen.classList.contains('hidden')) previousScreen = 'archive-screen';
-            else if (!mainScreen.classList.contains('hidden')) previousScreen = 'main-screen';
+            forceEditUnlocked = false;
+            if (!archiveScreen.classList.contains('hidden')) {
+                previousScreen = 'archive-screen';
+                savedArchiveScrollTop = archiveList.scrollTop;
+            } else if (!mainScreen.classList.contains('hidden')) {
+                previousScreen = 'main-screen';
+            }
             mainScreen.classList.add('hidden');
             archiveScreen.classList.add('hidden');
             calendarScreen.classList.add('hidden');
@@ -1589,7 +1616,7 @@
             let dateObj = new Date(date + 'T00:00:00');
             let formattedDate = dateObj.toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             
-            viewMood.innerText = moodIcon;
+            viewMood.innerText = moodIcon || '🙂';
             viewDateTitle.innerText = `Ngày ${formattedDate}`;
             viewContent.innerText = contentText || 'Không có nội dung.';
             resetScrollPositions([viewContent]);
@@ -1629,7 +1656,9 @@
             if (previousScreen === 'archive-screen') {
                 archiveScreen.classList.remove('hidden');
                 setActiveMenu('nav-archive');
-                resetScrollPositions([archiveList]);
+                requestAnimationFrame(() => {
+                    archiveList.scrollTop = savedArchiveScrollTop;
+                });
             } else {
                 mainScreen.classList.remove('hidden');
                 setActiveMenu(null);
@@ -1677,7 +1706,10 @@
                         return;
                     }
                     viewScreen.classList.add('hidden');
-                    openEdit(dateToProcess);
+                    openEdit(dateToProcess, false);
+                } else if (action === 'force_edit') {
+                    viewScreen.classList.add('hidden');
+                    openEdit(dateToProcess, true);
                 }
             } else {
                 statusEl.innerText = 'Mã PIN không đúng!';
@@ -1712,8 +1744,8 @@
             resetScrollPositions([entryContent]);
         }
 
-        function openEdit(date) {
-            if (isEntryExpiredForEdit(date)) {
+        function openEdit(date, bypassExpiry = false) {
+            if (!bypassExpiry && !forceEditUnlocked && isEntryExpiredForEdit(date)) {
                 alert('Bài nhật ký này đã quá 7 ngày nên không thể chỉnh sửa nữa.');
                 return;
             }
