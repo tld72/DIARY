@@ -1862,7 +1862,7 @@
                 let monthStr = String(month + 1).padStart(2, '0');
                 let dayStr = String(day).padStart(2, '0');
                 let dateKey = `${year}-${monthStr}-${dayStr}`;
-                let dayData = calData[dateKey] || {};
+                let dayData = getEffectiveCalendarDayData(calData, dateKey);
                 let noteText = dayData.note ? dayData.note : '';
                 let tagKey = dayData.tag || '';
                 let tagInfo = CALENDAR_TAGS[tagKey] || null;
@@ -1899,11 +1899,24 @@
                 }
             });
         }
+        function getEffectiveCalendarDayData(calData, dateKey) {
+            if (calData[dateKey]) return calData[dateKey];
+            const monthDaySuffix = dateKey.slice(4); // "-MM-DD"
+            const allKeys = Object.keys(calData).sort();
+            for (let i = 0; i < allKeys.length; i++) {
+                const k = allKeys[i];
+                if (k.endsWith(monthDaySuffix) && calData[k] && calData[k].tag === 'birthday') {
+                    return calData[k];
+                }
+            }
+            return {};
+        }
+
         function openCalendarDayModal(dateKey, event) {
             event.stopPropagation();
             selectedCalDateKey = dateKey;
             let calData = JSON.parse(localStorage.getItem('diary_calendar_data')) || {};
-            let dayData = calData[dateKey] || {};
+            let dayData = getEffectiveCalendarDayData(calData, dateKey);
             selectedCalTag = dayData.tag || '';
             updateCalendarTagUI();
             document.getElementById('calendar-modal-title').innerText = `Ghi chú ngày ${dateKey}`;
@@ -1916,9 +1929,31 @@
         function saveCalendarDayData() {
             let noteVal = document.getElementById('calendar-note-input').value.trim();
             let calData = JSON.parse(localStorage.getItem('diary_calendar_data')) || {};
+            const monthDaySuffix = selectedCalDateKey.slice(4); // "-MM-DD"
             if (!noteVal && !selectedCalTag) {
                 delete calData[selectedCalDateKey];
+                // Nếu ngày này từng có nhãn birthday lặp lại ở năm khác thì xóa luôn để tránh tự hiện lại
+                Object.keys(calData).forEach(k => {
+                    if (k.endsWith(monthDaySuffix) && calData[k] && calData[k].tag === 'birthday') {
+                        delete calData[k];
+                    }
+                });
             } else {
+                // Nếu đổi từ birthday sang nhãn khác, dọn các bản birthday cũ cùng ngày/tháng để tránh ghi đè
+                if (selectedCalTag !== 'birthday') {
+                    Object.keys(calData).forEach(k => {
+                        if (k !== selectedCalDateKey && k.endsWith(monthDaySuffix) && calData[k] && calData[k].tag === 'birthday') {
+                            delete calData[k];
+                        }
+                    });
+                } else {
+                    // Đồng bộ nội dung birthday mới nhất cho các bản birthday cùng ngày/tháng
+                    Object.keys(calData).forEach(k => {
+                        if (k !== selectedCalDateKey && k.endsWith(monthDaySuffix) && calData[k] && calData[k].tag === 'birthday') {
+                            calData[k] = { note: noteVal, tag: 'birthday' };
+                        }
+                    });
+                }
                 calData[selectedCalDateKey] = { note: noteVal, tag: selectedCalTag };
             }
             localStorage.setItem('diary_calendar_data', JSON.stringify(calData));
