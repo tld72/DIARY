@@ -18,25 +18,192 @@
     <!-- ICON MÀN HÌNH CHÍNH IOS / ANDROID (NỀN TRẮNG) -->
     <link id="apple-home-icon" rel="apple-touch-icon" sizes="180x180" href="https://cdn.phototourl.com/member/2026-11-01-4ccc1fd3-8c03-4211-b027-4f6c30fccfdc.png">
     
+    <!-- Google Fonts: Plus Jakarta Sans & Lora (Editorial Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['"Lora"', 'Georgia', 'serif']
+                    },
                     colors: {
-                        'diary-bg': '#F2F9F5',      
-                        'diary-blue': '#0056A3',    
-                        'diary-text': '#4B5563',    
-                        'diary-border': '#E5E7EB',
+                        'diary-bg': '#EEF6F8',      
+                        'diary-blue': '#0A4D8C',    
+                        'diary-text': '#334155',    
+                        'diary-border': '#E2E8F0',
                         'spotify-green': '#1DB954',
-                        'brand-cyan': '#53D2DC'
+                        'brand-cyan': '#4AC7D2'
                     }
                 }
             }
         }
     </script>
     <style>
+        /* NỀN LỤA PASTEL & HIỆU ỨNG ÁNH SÁNG KHUẾCH TÁN SANG TRỌNG */
+        .luxury-canvas-bg {
+            background-color: #EDF5F7;
+            background-image:
+                radial-gradient(at 12% 15%, rgba(83, 210, 220, 0.16) 0px, transparent 48%),
+                radial-gradient(at 88% 12%, rgba(165, 216, 243, 0.24) 0px, transparent 52%),
+                radial-gradient(at 82% 88%, rgba(217, 242, 236, 0.35) 0px, transparent 50%),
+                radial-gradient(at 18% 85%, rgba(224, 242, 254, 0.3) 0px, transparent 48%);
+        }
+        .luxury-shell-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow:
+                0 24px 60px -15px rgba(10, 52, 92, 0.12),
+                0 4px 16px -2px rgba(15, 23, 42, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+        .luxury-sidebar-panel {
+            background: linear-gradient(180deg, rgba(248, 251, 253, 0.92) 0%, rgba(241, 247, 251, 0.88) 100%);
+            border: 1px solid rgba(203, 224, 238, 0.65);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+        .luxury-primary-btn {
+            background: linear-gradient(135deg, #0D5BA3 0%, #08427A 100%);
+            box-shadow: 0 6px 16px -4px rgba(10, 77, 140, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .luxury-primary-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px -5px rgba(10, 77, 140, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .luxury-primary-btn:active {
+            transform: translateY(0px);
+        }
+        .luxury-card-row {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(226, 236, 244, 0.9);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025);
+            transition: all 0.2s ease;
+        }
+        .luxury-card-row:hover {
+            background: #FFFFFF;
+            border-color: rgba(83, 210, 220, 0.55);
+            box-shadow: 0 6px 16px -4px rgba(10, 77, 140, 0.08);
+            transform: translateY(-1px);
+        }
+        /* HIỆU ỨNG MỞ MODAL & CHUYỂN CẢNH MƯỢT MÀ */
+        @keyframes modalReveal {
+            0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .luxury-modal-box {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 28px 65px -12px rgba(8, 47, 86, 0.22), 0 4px 16px rgba(15, 23, 42, 0.06);
+            animation: modalReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Nút menu sidebar sang trọng */
+        .luxury-nav-item {
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .luxury-nav-item:hover {
+            transform: translateX(2px);
+            box-shadow: 0 4px 12px -3px rgba(10, 77, 140, 0.08);
+        }
+        /* 4 TÔNG MÀU BÌA SỔ TAY CAO CẤP (BESPOKE BOOK THEMES) */
+        .diary-hardcover-shell {
+            transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .diary-hardcover-shell.theme-sky {
+            background-color: #C7E4F3;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 0),
+                linear-gradient(140deg, #DCF0F9 0%, #C5E3F2 50%, #B1D7EC 100%);
+            border-color: #9EC8E0;
+        }
+        .diary-hardcover-shell.theme-bluehour {
+            background-color: #9BBAD8;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 0),
+                linear-gradient(140deg, #B5CEE6 0%, #8FAFD1 52%, #7296BE 100%);
+            border-color: #6B8EB5;
+        }
+        .diary-hardcover-shell.theme-ivory {
+            background-color: #E7DEC8;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 0),
+                linear-gradient(140deg, #F3ECE0 0%, #E5DBC5 52%, #D6C9AF 100%);
+            border-color: #C5B699;
+        }
+        .diary-hardcover-shell.theme-mint {
+            background-color: #C4E5DC;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 0),
+                linear-gradient(140deg, #DCF2EC 0%, #C2E4DB 52%, #A9D4C8 100%);
+            border-color: #93C4B7;
+        }
+
+        /* CON DẤU EX-LIBRIS STAMP TRÊN TRANG SỔ */
+        .ex-libris-stamp {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 9px;
+            border: 1px solid rgba(120, 92, 58, 0.26);
+            border-radius: 6px;
+            background: rgba(248, 241, 227, 0.65);
+            color: rgba(102, 76, 46, 0.72);
+            font-family: "Lora", Georgia, serif;
+            font-size: 9.5px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            user-select: none;
+        }
+
+        /* CHẾ ĐỘ ĐỌC CHẬM (QUIET READING MODE) */
+        body.quiet-reading-active .luxury-canvas-bg,
+        body.quiet-reading-active {
+            background-color: #E5ECEF;
+        }
+        #app-container.quiet-mode-shell {
+            max-width: 46rem !important;
+            background: rgba(253, 251, 247, 0.98) !important;
+            box-shadow: 0 30px 75px -15px rgba(30, 41, 59, 0.18) !important;
+        }
+        #app-container.quiet-mode-shell #sidebar-column {
+            display: none !important;
+        }
+        #app-container.quiet-mode-shell #main-column {
+            grid-column: span 3 / span 3 !important;
+        }
+        #app-container.quiet-mode-shell #view-content {
+            font-size: 16px !important;
+            line-height: 2.05 !important;
+            padding-left: 2.25rem !important;
+            padding-right: 1rem !important;
+            color: #1E293B !important;
+        }
+        /* Đường chỉ khâu tinh xảo trên bìa da sổ tay */
+        .diary-stitched-border {
+            position: absolute;
+            inset: 3px;
+            border: 1px dashed rgba(255, 255, 255, 0.55);
+            border-radius: 6px 19px 19px 6px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        /* Thanh cuộn mảnh tinh tế */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.32); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.5); }
+
         .perspective-1000 { perspective: 1000px; }
         .transform-style-3d { transform-style: preserve-3d; }
         .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -84,16 +251,21 @@
             perspective: 1900px;
             position: relative;
         }
-        /* Bìa cứng sổ tay màu xanh pastel dịu bọc quanh trang giấy */
+        /* Bìa cứng sổ tay chất liệu da pastel dập vân mịn cao cấp */
         .diary-hardcover-shell {
             position: relative;
-            background: linear-gradient(135deg, #D9EEF7 0%, #C6E4F2 55%, #B8DCEE 100%);
-            border: 1.5px solid #A7CFE5;
-            border-radius: 8px 20px 20px 8px;
-            padding: 6px 10px 6px 8px;
+            background-color: #C7E4F3;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 0),
+                linear-gradient(140deg, #DCF0F9 0%, #C5E3F2 50%, #B1D7EC 100%);
+            background-size: 8px 8px, 100% 100%;
+            border: 1.5px solid #9EC8E0;
+            border-radius: 8px 22px 22px 8px;
+            padding: 7px 11px 7px 9px;
             box-shadow:
-                0 12px 28px -8px rgba(0, 62, 115, 0.2),
-                inset 0 1px 0 rgba(255, 255, 255, 0.75);
+                0 16px 34px -10px rgba(8, 52, 96, 0.24),
+                0 3px 8px rgba(15, 23, 42, 0.06),
+                inset 0 1px 1px rgba(255, 255, 255, 0.85);
         }
         /* Gáy sổ bên trái có rãnh gập và bóng sâu */
         .diary-hardcover-shell::before {
@@ -376,12 +548,109 @@
         .page-flip-prev-in {
             animation: flipPagePrevIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+    
+        /* THẺ HỌC SINH NGANG KIỂU NHẬT BẢN (RAN & SHINICHI) TRONG MODAL PROFILE */
+        .tld-student-card {
+            position: relative;
+            background: linear-gradient(145deg, #FFFFFF 0%, #F4F9FF 60%, #E8F2FC 100%);
+            border: 1.5px solid #B7D2EE;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px -8px rgba(10, 46, 87, 0.18);
+        }
+        .tld-student-card-banner {
+            background: linear-gradient(90deg, #09284C 0%, #0E427C 55%, #1659A1 100%);
+            color: #FFFFFF;
+            padding: 9px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #D4AF37;
+        }
+        .tld-student-card-body {
+            position: relative;
+            display: grid;
+            grid-template-columns: 96px 1fr;
+            gap: 13px;
+            padding: 13px 14px 14px 14px;
+            align-items: center;
+        }
+        @media (min-width: 420px) {
+            .tld-student-card-body {
+                grid-template-columns: 106px 1fr;
+                gap: 15px;
+                padding: 14px 16px;
+            }
+        }
+        .tld-student-watermark {
+            position: absolute;
+            right: 54px;
+            bottom: 4px;
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            color: rgba(14, 66, 124, 0.055);
+            pointer-events: none;
+            user-select: none;
+            line-height: 1;
+        }
+        .tld-student-photo-frame {
+            position: relative;
+            width: 96px;
+            height: 120px;
+            border-radius: 10px;
+            border: 1.5px solid #8CB8E6;
+            background: #E2EFFC;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 1px 3px rgba(10, 46, 87, 0.1);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        @media (min-width: 420px) {
+            .tld-student-photo-frame {
+                width: 106px;
+                height: 132px;
+            }
+        }
+        .tld-student-photo-frame.is-editable {
+            cursor: pointer;
+        }
+        .tld-student-photo-frame.is-editable:hover {
+            transform: translateY(-1px);
+            border-color: #0E427C;
+            box-shadow: 0 6px 14px rgba(14, 66, 124, 0.18);
+        }
+        .tld-student-red-seal {
+            position: absolute;
+            right: 11px;
+            bottom: 10px;
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: 2px solid rgba(214, 40, 40, 0.82);
+            color: rgba(214, 40, 40, 0.85);
+            background: rgba(214, 40, 40, 0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 7.5px;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: 0.05em;
+            transform: rotate(-13deg);
+            pointer-events: none;
+            user-select: none;
+            box-shadow: inset 0 0 0 1px rgba(214, 40, 40, 0.25);
+        }
     </style>
 </head>
-<body class="bg-diary-bg h-screen w-screen overflow-hidden flex items-center justify-center p-2 sm:p-4 font-sans relative">
+<body class="luxury-canvas-bg h-screen w-screen overflow-hidden flex items-center justify-center p-2 sm:p-5 font-sans text-diary-text antialiased relative">
     
     <!-- 0. SPLASH SCREEN -->
-    <div id="splash-screen" class="fixed inset-0 bg-diary-bg z-50 flex flex-col items-center justify-center p-4 transition-opacity duration-500">
+    <div id="splash-screen" class="fixed inset-0 luxury-canvas-bg z-50 flex flex-col items-center justify-center p-4 transition-opacity duration-500">
         <div class="perspective-1000 w-64 h-40 sm:w-80 sm:h-48 mb-8">
             <div id="flashcard" class="transform-style-3d animate-flip-card w-full h-full relative rounded-3xl shadow-xl border border-gray-100 bg-white">
                 <div class="backface-hidden absolute inset-0 w-full h-full flex items-center justify-center rounded-3xl bg-white p-6">
@@ -399,7 +668,7 @@
     </div>
 
     <!-- 1. MÀN HÌNH KHÓA -->
-    <div id="lock-screen" class="hidden w-full max-w-sm sm:max-w-xl bg-white rounded-2xl sm:rounded-3xl shadow-xl p-5 sm:p-10 space-y-5 border border-gray-100 text-center mx-3">
+    <div id="lock-screen" class="hidden w-full max-w-sm sm:max-w-lg luxury-shell-card rounded-3xl p-6 sm:p-11 space-y-6 text-center mx-3">
         <h1 class="text-3xl sm:text-4xl font-bold text-[#53D2DC] tracking-wide select-none">tld</h1>
         <p id="lock-message" class="text-diary-text text-sm sm:text-base font-medium">Nhập mã PIN</p>
         <div class="flex justify-center space-x-2.5 sm:space-x-3">
@@ -410,25 +679,56 @@
     </div>
 
     <!-- KHUNG GIAO DIỆN CHÍNH -->
-    <div id="app-container" class="hidden w-full max-w-full sm:max-w-5xl max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl overflow-hidden border border-gray-100 p-3 sm:p-6 flex flex-col justify-between z-10 mx-2 min-h-0">
+    <div id="app-container" class="hidden w-full max-w-full sm:max-w-5xl max-h-full luxury-shell-card rounded-3xl overflow-hidden p-3.5 sm:p-7 flex flex-col justify-between z-10 mx-2 min-h-0">
         <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-stretch min-h-0">
             
-            <div class="md:col-span-2 flex flex-col justify-between space-y-3.5 min-h-0">
-                <div class="flex justify-between items-center pb-2 border-b border-gray-100 shrink-0">
-                    <div class="flex items-center space-x-2.5">
-                        <h1 id="brand-tld-header" onclick="handleSingleTldClick()" ondblclick="triggerPrivateUnlockPrompt()" class="text-2xl font-bold text-[#53D2DC] tracking-wide cursor-pointer hover:opacity-80 transition select-none">tld</h1>
+            <div id="main-column" class="md:col-span-2 flex flex-col justify-between space-y-3.5 min-h-0">
+                <div class="flex justify-between items-center pb-2.5 border-b border-slate-200/70 shrink-0">
+                    <div class="flex items-baseline space-x-2.5">
+                        <h1 id="brand-tld-header" onclick="handleSingleTldClick()" ondblclick="triggerPrivateUnlockPrompt()" class="text-2xl sm:text-[26px] font-extrabold bg-gradient-to-r from-[#0A4D8C] via-[#2B8CBE] to-[#4AC7D2] bg-clip-text text-transparent tracking-tight cursor-pointer hover:opacity-85 transition select-none">tld</h1>
                         <span id="sync-status-badge" onclick="pullFromCloudSync(true)" class="text-[11px] text-gray-400 cursor-pointer hover:text-diary-blue transition" title="Bấm để tải lại dữ liệu từ Drive"></span>
                     </div>
-                    <span id="entry-count-badge" class="text-xs bg-diary-blue/10 text-diary-blue px-3 py-1 rounded-full font-medium"></span>
+                    <div class="flex items-center space-x-2 relative">
+                        <span id="live-clock-pill" class="text-[11px] bg-white/95 text-slate-600 border border-slate-200/80 px-2.5 py-1 rounded-full font-semibold tabular-nums tracking-tight shadow-2xs"></span>
+                        <span id="entry-count-badge" class="text-[11px] bg-sky-50/90 text-diary-blue border border-sky-200/70 px-3 py-1 rounded-full font-semibold tracking-wide shadow-2xs"></span>
+                        <button type="button" id="more-dots-btn" onclick="toggleMoreDotsMenu(event)" class="w-7 h-7 rounded-full bg-white/95 hover:bg-sky-50 border border-slate-200/90 text-slate-600 hover:text-diary-blue flex items-center justify-center shadow-2xs transition shrink-0" title="Tùy chọn">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                                <circle cx="5" cy="12" r="2"></circle>
+                                <circle cx="12" cy="12" r="2"></circle>
+                                <circle cx="19" cy="12" r="2"></circle>
+                            </svg>
+                        </button>
+
+                        <!-- POPOVER MENU NÚT 3 CHẤM -->
+                        <div id="more-dots-menu" onclick="event.stopPropagation()" class="hidden absolute right-0 top-9 w-56 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2 z-40 space-y-1 text-left">
+                            <button type="button" onclick="openProfileModalFromMenu()" class="w-full px-3 py-2 rounded-xl bg-white hover:bg-sky-50 text-xs font-semibold text-slate-800 hover:text-diary-blue flex items-center justify-between transition">
+                                <span>Profile</span>
+                                <span id="menu-profile-role-hint" class="text-[10px] font-semibold text-slate-500"></span>
+                            </button>
+                            <button type="button" onclick="toggleColorPickerInMenu()" class="w-full px-3 py-2 rounded-xl bg-white hover:bg-sky-50 text-xs font-semibold text-slate-800 hover:text-diary-blue flex items-center justify-between transition">
+                                <span>Chuyển màu</span>
+                                <span id="active-book-theme-dot" class="w-3.5 h-3.5 rounded-full bg-[#B9DDF0] border border-sky-400 transition-colors"></span>
+                            </button>
+                            <div id="more-dots-color-panel" class="hidden pt-1.5 mt-1 border-t border-slate-100 px-2 pb-1 bg-white">
+                                <p class="text-[10px] font-semibold text-slate-500 mb-1.5">Màu bìa sổ</p>
+                                <div class="flex items-center justify-between gap-1.5">
+                                    <button type="button" onclick="setBookTheme('sky')" data-book-theme="sky" class="book-theme-dot w-6 h-6 rounded-full bg-[#B9DDF0] border border-sky-400 transition transform hover:scale-110" title="Xanh Mây Pastel"></button>
+                                    <button type="button" onclick="setBookTheme('bluehour')" data-book-theme="bluehour" class="book-theme-dot w-6 h-6 rounded-full bg-[#7E9FC4] border border-slate-500 transition transform hover:scale-110" title="Xanh Chạng Vạng (@bluehour)"></button>
+                                    <button type="button" onclick="setBookTheme('ivory')" data-book-theme="ivory" class="book-theme-dot w-6 h-6 rounded-full bg-[#E3D7BF] border border-amber-400 transition transform hover:scale-110" title="Kem Ngà Cổ Điển"></button>
+                                    <button type="button" onclick="setBookTheme('mint')" data-book-theme="mint" class="book-theme-dot w-6 h-6 rounded-full bg-[#B4DDD2] border border-teal-400 transition transform hover:scale-110" title="Xanh Bạc Hà"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 1. MÀN HÌNH CHÍNH -->
-                <div id="main-screen" class="flex-1 flex flex-col space-y-3 min-h-0">
+                <div id="main-screen" class="flex-1 flex flex-col space-y-2.5 min-h-0">
                     <div class="flex items-center justify-between shrink-0">
                         <span class="text-xs font-semibold text-diary-blue uppercase tracking-wider">Nhật ký tuần này</span>
-                        <span id="current-week-label" class="text-xs text-gray-400"></span>
+                        <span id="current-week-label" class="px-2.5 py-0.5 rounded-full bg-sky-50/90 border border-sky-200/70 text-[11px] font-semibold text-diary-blue"></span>
                     </div>
-                    <button onclick="openNewEditor()" class="w-full bg-diary-blue text-white py-2.5 rounded-xl font-semibold hover:bg-blue-900 transition shadow-sm text-sm flex items-center justify-center space-x-2 shrink-0">
+                    <button onclick="openNewEditor()" class="w-full luxury-primary-btn text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center space-x-2 shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                         <span>Viết nhật ký mới</span>
                     </button>
@@ -444,7 +744,9 @@
                     </div>
 
                     <!-- QUYỂN SỔ NHẬT KÝ BÌA CỨNG + CÒNG KIM LOẠI + TỜ GIẤY LẬT 3D -->
-                    <div class="diary-book-viewport diary-hardcover-shell flex-1 flex flex-col min-h-0">
+                    <div id="diary-hardcover-shell" class="diary-book-viewport diary-hardcover-shell theme-sky flex-1 flex flex-col min-h-0">
+                        <!-- ĐƯỜNG CHỈ KHÂU BÌA DA -->
+                        <div class="diary-stitched-border"></div>
                         <!-- DÂY CHUN BUỘC SỔ -->
                         <div class="diary-elastic-strap"></div>
                         <!-- 4 KHOEN CÒNG KIM LOẠI GÁY SỔ -->
@@ -470,7 +772,7 @@
                                 <div class="flex-1 flex flex-col items-center justify-center overflow-hidden px-1 text-center">
                                     <div class="flex items-center justify-center gap-1.5 max-w-full">
                                         <span id="view-mood" ondblclick="triggerForceEditOldEntry()" class="text-base sm:text-lg leading-none shrink-0 cursor-pointer select-none"></span>
-                                        <span id="view-date-title" class="font-bold text-diary-blue text-xs sm:text-sm leading-snug truncate"></span>
+                                        <span id="view-date-title" class="font-serif font-semibold text-diary-blue text-xs sm:text-[15px] tracking-tight leading-snug truncate"></span>
                                     </div>
                                     <span id="view-page-indicator" class="text-[10px] text-amber-900/60 font-semibold tracking-wider leading-tight mt-0.5 text-center"></span>
                                 </div>
@@ -489,10 +791,26 @@
                             </div>
 
                             <!-- NỘI DUNG TRÊN DÒNG KẺ GIẤY CHUẨN HÀNG -->
-                            <div id="view-content" class="diary-ruled-paper flex-1 w-full pl-8 pr-2 min-h-0 overflow-y-auto text-slate-700 text-sm whitespace-pre-wrap"></div>
+                            <div id="view-content" class="diary-ruled-paper flex-1 w-full pl-8 pr-2 min-h-0 overflow-y-auto font-serif text-slate-700 text-[14.5px] sm:text-[15px] whitespace-pre-wrap"></div>
 
                             <div id="spotify-player-container" class="hidden shrink-0 pt-2 mt-1.5 border-t border-amber-900/10">
                                 <iframe id="spotify-iframe" style="border-radius:12px" src="" width="100%" height="80" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                            </div>
+
+                            <!-- CHÂN TRANG SỔ: DẤU ẤN EX-LIBRIS + CHỌN TÔNG BÌA + ĐỌC CHẬM -->
+                            <div class="shrink-0 pt-2 mt-1.5 border-t border-amber-900/10 flex flex-wrap items-center justify-between gap-2 pr-6">
+                                <div id="ex-libris-stamp" class="ex-libris-stamp" title="Dấu ấn lưu trữ cá nhân">
+                                    <span>✦ EX LIBRIS · TLD</span>
+                                    <span id="ex-libris-no" class="font-bold">NO. 001</span>
+                                </div>
+
+                                <div class="flex items-center space-x-2">
+                                    <!-- NÚT CHẾ ĐỘ ĐỌC CHẬM -->
+                                    <button type="button" id="quiet-reading-btn" onclick="toggleQuietReadingMode()" class="px-2.5 py-1 rounded-full bg-white/90 hover:bg-amber-50 border border-amber-900/15 text-[10px] font-semibold text-amber-900/80 transition flex items-center space-x-1" title="Chế độ Đọc chậm thư thái">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                                        <span id="quiet-reading-label">Đọc chậm</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- GÓC GIẤY LẬT TƯƠNG TÁC (BẤM ĐỂ LẬT SANG TRANG SAU) -->
@@ -501,7 +819,7 @@
                     </div>
 
                     <div class="flex space-x-2 sm:space-x-3 pt-0.5 shrink-0">
-                        <button id="view-edit-btn" onclick="switchToEditFromView()" class="w-1/2 bg-diary-blue text-white py-2.5 rounded-xl font-semibold hover:bg-blue-900 transition shadow-sm text-xs sm:text-sm">Sửa bài này</button>
+                        <button id="view-edit-btn" onclick="switchToEditFromView()" class="w-1/2 luxury-primary-btn text-white py-2.5 rounded-xl font-semibold text-xs sm:text-sm">Sửa bài này</button>
                         <button id="view-close-btn" onclick="closeViewScreen()" class="w-1/2 bg-gray-100 text-diary-text py-2.5 rounded-xl font-semibold hover:bg-gray-200 transition text-xs sm:text-sm">Đóng</button>
                     </div>
                 </div>
@@ -533,9 +851,15 @@
                         <span class="absolute left-3 text-spotify-green font-bold text-sm">🎵</span>
                         <input type="text" id="spotify-link-input" onkeydown="handleSpotifyKey(event)" class="w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-diary-border rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-spotify-green/30 text-diary-text">
                     </div>
-                    <textarea id="entry-content" rows="4" class="flex-1 min-h-[120px] w-full p-3 bg-gray-50 border border-diary-border rounded-xl focus:outline-none focus:ring-2 focus:ring-diary-blue/30 resize-none text-diary-text text-sm leading-relaxed"></textarea>
+                    <div class="flex-1 min-h-[120px] flex flex-col bg-[#FFFDF9] border border-amber-900/15 rounded-2xl shadow-inner overflow-hidden focus-within:ring-2 focus-within:ring-diary-blue/25 focus-within:border-diary-blue/40 transition">
+                        <textarea id="entry-content" oninput="updateEditorWordCount()" placeholder="Hôm nay của bạn thế nào..." rows="4" class="flex-1 w-full p-3.5 bg-transparent focus:outline-none resize-none font-serif text-slate-700 text-[14.5px] leading-relaxed"></textarea>
+                        <div class="px-3.5 py-1.5 bg-amber-50/40 border-t border-amber-900/10 flex justify-between items-center text-[10px] text-slate-400 font-medium">
+                            <span>Trang viết cá nhân</span>
+                            <span id="editor-word-count">0 từ</span>
+                        </div>
+                    </div>
                     
-                    <button onclick="saveEntry()" class="w-full bg-diary-blue text-white py-2.5 rounded-xl font-semibold hover:bg-blue-900 transition shadow-sm text-sm shrink-0">Lưu nhật ký</button>
+                    <button onclick="saveEntry()" class="w-full luxury-primary-btn text-white py-2.5 rounded-xl font-semibold text-sm shrink-0">Lưu nhật ký</button>
                     <p id="save-status" class="text-center text-xs text-diary-blue h-3 font-medium shrink-0"></p>
                 </div>
 
@@ -623,42 +947,53 @@
             </div>
 
             <!-- CỘT PHẢI (SIDEBAR) -->
-            <div class="md:col-span-1 bg-gray-50 p-3.5 sm:p-5 rounded-2xl border border-gray-100 flex flex-col justify-between space-y-4 min-h-0">
-                <div class="space-y-3">
-                    <h3 class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Cài đặt & Tiện ích</h3>
-                    <div class="space-y-2">
-                        <button id="nav-archive" onclick="showArchiveScreen()" class="menu-btn w-full text-left px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl text-xs font-medium text-diary-text hover:border-[#53D2DC] hover:text-[#53D2DC] transition flex items-center justify-between">
+            <div id="sidebar-column" class="md:col-span-1 luxury-sidebar-panel p-3.5 sm:p-4 rounded-2xl flex flex-col justify-between gap-3 min-h-0 overflow-y-auto">
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.16em]">Cài đặt & Tiện ích</h3>
+                        <span class="w-8 h-[1px] bg-slate-200"></span>
+                    </div>
+                    <div class="space-y-1.5">
+                        <button id="nav-archive" onclick="showArchiveScreen()" class="menu-btn luxury-nav-item w-full text-left px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 hover:border-[#4AC7D2] hover:text-diary-blue flex items-center justify-between">
                             <span>Kho tàng ký ức</span>
+                            <svg class="w-3.5 h-3.5 opacity-40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                         </button>
-                        <button id="nav-calendar" onclick="showCalendarScreen()" class="menu-btn w-full text-left px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl text-xs font-medium text-diary-text hover:border-[#53D2DC] hover:text-[#53D2DC] transition flex items-center justify-between">
+                        <button id="nav-calendar" onclick="showCalendarScreen()" class="menu-btn luxury-nav-item w-full text-left px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 hover:border-[#4AC7D2] hover:text-diary-blue flex items-center justify-between">
                             <span>Lịch ngọt ngào</span>
+                            <svg class="w-3.5 h-3.5 opacity-40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                         </button>
-                        <button id="nav-timetable" onclick="showTimetableScreen()" class="menu-btn w-full text-left px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl text-xs font-medium text-diary-text hover:border-[#53D2DC] hover:text-[#53D2DC] transition flex items-center justify-between">
+                        <button id="nav-timetable" onclick="showTimetableScreen()" class="menu-btn luxury-nav-item w-full text-left px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 hover:border-[#4AC7D2] hover:text-diary-blue flex items-center justify-between">
                             <span>Thời khóa biểu</span>
+                            <svg class="w-3.5 h-3.5 opacity-40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                         </button>
-                        <button id="nav-music" onclick="showMusicScreen()" class="menu-btn w-full text-left px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl text-xs font-medium text-diary-text hover:border-[#53D2DC] hover:text-[#53D2DC] transition flex items-center justify-between">
+                        <button id="nav-music" onclick="showMusicScreen()" class="menu-btn luxury-nav-item w-full text-left px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 hover:border-[#4AC7D2] hover:text-diary-blue flex items-center justify-between">
                             <span>Nhạc</span>
+                            <svg class="w-3.5 h-3.5 opacity-40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                         </button>
-                        <button type="button" onclick="openChangePasswordModal()" class="w-full text-left px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl text-xs font-medium text-diary-text hover:border-[#53D2DC] hover:text-[#53D2DC] transition flex items-center justify-between">
+                        <button type="button" onclick="openChangePasswordModal()" class="luxury-nav-item w-full text-left px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 hover:border-[#4AC7D2] hover:text-diary-blue flex items-center justify-between">
                             <span>Đổi mật khẩu</span>
+                            <svg class="w-3.5 h-3.5 opacity-40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                         </button>
-                        <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button type="button" onclick="exportBackupJson()" class="px-2.5 py-2 bg-white border border-gray-200 rounded-xl text-[11px] font-semibold text-diary-text hover:border-[#53D2DC] hover:text-[#53D2DC] transition text-center">
+                        <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+                            <button type="button" onclick="exportBackupJson()" class="luxury-nav-item px-2.5 py-1.5 bg-white/95 border border-slate-200/80 rounded-xl text-[11px] font-semibold text-slate-600 hover:border-[#4AC7D2] hover:text-diary-blue text-center">
                                 Xuất dữ liệu
                             </button>
-                            <button type="button" onclick="triggerImportBackupJson()" class="px-2.5 py-2 bg-white border border-gray-200 rounded-xl text-[11px] font-semibold text-diary-text hover:border-[#53D2DC] hover:text-[#53D2DC] transition text-center">
+                            <button type="button" onclick="triggerImportBackupJson()" class="luxury-nav-item px-2.5 py-1.5 bg-white/95 border border-slate-200/80 rounded-xl text-[11px] font-semibold text-slate-600 hover:border-[#4AC7D2] hover:text-diary-blue text-center">
                                 Nhập dữ liệu
                             </button>
                         </div>
-                        <button type="button" id="lock-private-btn" onclick="lockIntoFreshMode()" class="hidden w-full text-left px-3.5 py-2.5 bg-white border border-rose-200 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition flex items-center justify-between">
-                            <span>Khóa lại</span>
-                        </button>
                         <input type="file" id="backup-file-input" accept=".json,application/json" onchange="handleImportBackupFile(event)" class="hidden">
                     </div>
                 </div>
-                <div class="p-3.5 bg-white border border-[#53D2DC]/30 rounded-2xl shadow-sm space-y-2">
-                    <div class="flex items-center space-x-1.5 text-[#53D2DC] font-semibold text-xs"><span>Động lực mỗi ngày</span></div>
-                    <p id="daily-quote" class="text-xs text-diary-text italic leading-relaxed font-medium">"Hãy kiên trì từng chút một, mỗi ngày bạn viết nên một trang đời rực rỡ."</p>
+                <div class="shrink-0 p-3.5 bg-gradient-to-br from-white via-white to-sky-50/80 border border-sky-200/80 rounded-2xl shadow-sm space-y-1.5 relative">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-1.5 text-diary-blue font-bold text-[10px] uppercase tracking-[0.14em]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#4AC7D2]"></span>
+                            <span>Động lực mỗi ngày</span>
+                        </div>
+                        <span class="font-serif text-xl text-sky-300/90 leading-none select-none">”</span>
+                    </div>
+                    <p id="daily-quote" class="font-serif text-xs text-slate-600 italic leading-relaxed">"Hãy kiên trì từng chút một, mỗi ngày bạn viết nên một trang đời rực rỡ."</p>
                 </div>
             </div>
         </div>
@@ -666,7 +1001,7 @@
 
     <!-- MODAL ĐỔI MẬT KHẨU (MÃ PIN 3 SỐ) -->
     <div id="change-password-modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl p-6 w-full max-w-sm space-y-4 shadow-xl border border-gray-100 text-center">
+        <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-sm space-y-4 text-center">
             <h3 class="text-sm font-bold text-diary-blue">Đổi mã PIN</h3>
             <div class="space-y-1 text-left">
                 <label class="text-[11px] font-semibold text-gray-500">Mã PIN hiện tại (3 số):</label>
@@ -702,7 +1037,7 @@
 
     <!-- MODAL LỊCH BỰ HƠN + NHÃN MỚI (THI CỬ, SỰ KIỆN, BIRTHDAY, CHILL) -->
     <div id="calendar-modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl p-6 w-full max-w-md space-y-4 shadow-xl border border-gray-100 text-center">
+        <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-md space-y-4 text-center">
             <h3 id="calendar-modal-title" class="text-sm font-bold text-diary-blue">Ghi chú ngày</h3>
             <div class="space-y-2 text-left">
                 <label class="text-xs font-semibold text-gray-500">Nhãn trạng thái:</label>
@@ -726,7 +1061,7 @@
 
     <!-- MODAL SỬA THỜI KHÓA BIỂU (1 Ô LỚN TỰ ĐỘNG GIỜ THEO CA HOẶC 2 Ô NHỎ) -->
     <div id="timetable-modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl p-6 w-full max-w-md space-y-4 shadow-xl border border-gray-100">
+        <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-md space-y-4">
             <h3 class="text-sm font-bold text-diary-blue text-center">Sửa ô Thời khóa biểu</h3>
             <div class="grid grid-cols-2 gap-2.5 text-left">
                 <div>
@@ -783,7 +1118,7 @@
 
     <!-- MODAL LẮC ỐNG TRƠN XANH DƯƠNG PASTEL + QUE XĂM BẤT NGỜ TRỒI LÊN -->
     <div id="draw-modal" class="hidden fixed inset-0 bg-black/35 flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-3xl p-6 w-full max-w-xs space-y-4 shadow-2xl border border-sky-200 text-center overflow-hidden">
+        <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-xs space-y-4 border-sky-200/80 text-center overflow-hidden">
             <p id="draw-stage-title" class="text-xs font-bold uppercase tracking-widest text-sky-700">Đang lắc ống...</p>
             <!-- KHU VỰC ỐNG TRƠN + QUE XĂM TRỒI LÊN -->
             <div id="temple-cup-stage" class="relative h-48 flex items-end justify-center pb-2 select-none">
@@ -822,9 +1157,127 @@
         </div>
     </div>
 
+    <!-- MODAL PROFILE: THẺ LƯU BÚT NGANG -->
+    <div id="profile-modal" onclick="if(event.target===this) closeProfileModal()" class="hidden fixed inset-0 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+        <div class="luxury-modal-box rounded-3xl w-full max-w-lg overflow-hidden border border-sky-200/90 shadow-2xl my-auto p-4 sm:p-5 space-y-3.5">
+            <!-- THẺ LƯU BÚT NGANG -->
+            <div class="tld-student-card text-left">
+                <!-- BĂNG TIÊU ĐỀ XANH DƯƠNG ĐẬM Ở TRÊN + NÚT CÂY BÚT SỬA -->
+                <div class="tld-student-card-banner">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-300 shadow-2xs"></span>
+                        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em]">THẺ LƯU BÚT · KEEPSAKE</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span id="profile-account-badge" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-white/15 text-amber-200 border border-white/25"></span>
+                        <button type="button" id="profile-edit-pencil-btn" onclick="toggleProfileEditPanel()" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/25 flex items-center justify-center transition" title="Chỉnh sửa thẻ lưu bút">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- THÂN THẺ: ẢNH THẺ BÊN TRÁI + THÔNG TIN BÊN PHẢI + CHỮ CHÌM TLD + CON DẤU ĐỎ -->
+                <div class="tld-student-card-body">
+                    <div class="tld-student-watermark">TLD</div>
+
+                    <!-- KHUNG ẢNH THẺ BÊN TRÁI (BẤM TRỰC TIẾP ĐỂ TẢI ẢNH RIÊNG) -->
+                    <div id="profile-avatar-frame" onclick="handleCardAvatarClick()" class="tld-student-photo-frame is-editable group" title="Bấm để tải ảnh thẻ riêng">
+                        <div id="profile-avatar-render" class="w-full h-full flex items-center justify-center"></div>
+                        <div id="profile-avatar-hover-hint" class="absolute inset-x-0 bottom-0 bg-slate-900/65 text-white text-[9px] font-semibold text-center py-0.5 opacity-0 group-hover:opacity-100 transition">Đổi ảnh</div>
+                    </div>
+
+                    <!-- CÁC DÒNG THÔNG TIN BÊN PHẢI -->
+                    <div class="relative z-10 space-y-1.5 pr-9">
+                        <div class="border-b border-dashed border-sky-200/90 pb-1">
+                            <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Lớp · Khóa</p>
+                            <p id="id-card-class-display" class="text-xs font-bold text-[#0E427C] truncate">7/8 · K2026</p>
+                        </div>
+                        <div class="border-b border-dashed border-sky-200/90 pb-1">
+                            <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Họ và tên</p>
+                            <h3 id="profile-display-name" class="text-sm sm:text-[15px] font-extrabold text-slate-900 truncate">Trần Linh Đan</h3>
+                        </div>
+                        <div class="border-b border-dashed border-sky-200/90 pb-1">
+                            <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Ngày sinh</p>
+                            <p id="id-card-dob-display" class="text-xs font-bold text-slate-800">Chưa cập nhật</p>
+                        </div>
+                        <div>
+                            <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Cung hoàng đạo</p>
+                            <p id="id-card-zodiac-display" class="text-xs font-bold text-[#0A4D8C] truncate">Chưa cập nhật</p>
+                        </div>
+                    </div>
+
+                    <!-- CON DẤU ĐỎ GÓC DƯỚI BÊN PHẢI -->
+                    <div class="tld-student-red-seal">
+                        <span>TLD</span>
+                        <span class="text-[6.5px] border-t border-red-500/60 mt-0.5 pt-0.5">LƯU BÚT</span>
+                    </div>
+                </div>
+            </div>
+
+            <input type="file" id="profile-avatar-file" accept="image/*" onchange="handleCardAvatarUpload(event)" class="hidden">
+
+            <!-- KHU VỰC ĐIỀN THÔNG TIN (MẶC ĐỊNH ẨN, CHỈ HIỆN KHI BẤM NÚT CÂY BÚT) -->
+            <div id="profile-edit-section" class="hidden bg-slate-50/95 rounded-2xl border border-slate-200/80 p-3.5 space-y-2.5 text-left">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-slate-700">Chỉnh sửa thông tin thẻ lưu bút</span>
+                    <button type="button" onclick="saveProfileCustomization()" class="px-3.5 py-1 rounded-lg bg-[#0A4D8C] hover:bg-[#083B6B] text-white text-[11px] font-semibold transition shadow-2xs">Lưu thẻ</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Lớp · Khóa</label>
+                        <input type="text" id="profile-class-input" oninput="livePreviewStudentCard()" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-300" placeholder="VD: 7/8 · K2026">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Họ và tên</label>
+                        <input type="text" id="profile-name-input" oninput="livePreviewStudentCard()" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-300" placeholder="Nhập họ và tên...">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Ngày sinh</label>
+                        <input type="date" id="profile-dob-input" onchange="syncZodiacPreviewFromDob()" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-300">
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-[10px] font-semibold text-slate-500">Cung hoàng đạo</label>
+                            <span id="profile-zodiac-auto-hint" class="text-[9.5px] text-sky-700 font-medium truncate max-w-[110px]"></span>
+                        </div>
+                        <select id="profile-zodiac-select" onchange="livePreviewStudentCard()" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-300">
+                            <option value="">Tự động theo ngày sinh</option>
+                            <option value="♈ Bạch Dương (21/3 - 19/4)">♈ Bạch Dương (21/3 - 19/4)</option>
+                            <option value="♉ Kim Ngưu (20/4 - 20/5)">♉ Kim Ngưu (20/4 - 20/5)</option>
+                            <option value="♊ Song Tử (21/5 - 21/6)">♊ Song Tử (21/5 - 21/6)</option>
+                            <option value="♋ Cự Giải (22/6 - 22/7)">♋ Cự Giải (22/6 - 22/7)</option>
+                            <option value="♌ Sư Tử (23/7 - 22/8)">♌ Sư Tử (23/7 - 22/8)</option>
+                            <option value="♍ Xử Nữ (23/8 - 22/9)">♍ Xử Nữ (23/8 - 22/9)</option>
+                            <option value="♎ Thiên Bình (23/9 - 23/10)">♎ Thiên Bình (23/9 - 23/10)</option>
+                            <option value="♏ Bọ Cạp (24/10 - 22/11)">♏ Bọ Cạp (24/10 - 22/11)</option>
+                            <option value="♐ Nhân Mã (23/11 - 21/12)">♐ Nhân Mã (23/11 - 21/12)</option>
+                            <option value="♑ Ma Kết (22/12 - 19/1)">♑ Ma Kết (22/12 - 19/1)</option>
+                            <option value="♒ Bảo Bình (20/1 - 18/2)">♒ Bảo Bình (20/1 - 18/2)</option>
+                            <option value="♓ Song Ngư (19/2 - 20/3)">♓ Song Ngư (19/2 - 20/3)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="profile-save-feedback" class="text-[11px] font-semibold text-emerald-700 h-3.5"></p>
+            </div>
+
+            <!-- NÚT ĐĂNG XUẤT & ĐÓNG -->
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
+                <button type="button" id="profile-logout-btn" onclick="logoutToEmptyGuestView()" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-semibold text-xs transition">Đăng xuất</button>
+                <button type="button" id="profile-close-btn" onclick="closeProfileModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Đóng</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL PIN (KHÔNG CÓ NÚT HỦY VÀ XÁC NHẬN) -->
     <div id="auth-modal" onclick="if(event.target===this) closeAuthModal()" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl p-6 w-full max-w-sm space-y-4 shadow-xl border border-gray-100 text-center">
+        <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-sm space-y-4 text-center">
             <h3 id="auth-modal-title" class="text-sm font-semibold text-diary-text">Nhập mã PIN</h3>
             <div class="flex justify-center space-x-3">
                 <input type="password" maxlength="1" class="auth-pin w-12 h-12 text-center text-xl font-bold bg-gray-50 border border-diary-border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#53D2DC]/30 text-diary-text" oninput="moveAuthNext(this, 1)">
@@ -843,7 +1296,9 @@
             'diary_password',
             'diary_calendar_data',
             'diary_timetable_data',
-            'diary_auto_song_titles'
+            'diary_auto_song_titles',
+            'diary_book_theme',
+            'diary_user_profile_card'
         ];
         const PRIVATE_VAULT_KEY = 'diary_private_vault';
         const PRIVATE_UNLOCKED_FLAG = 'diary_private_unlocked';
@@ -964,6 +1419,9 @@
             document.querySelectorAll('.archive-delete-overlay').forEach(el => el.classList.add('hidden'));
         }
         document.addEventListener('pointerdown', (e) => {
+            if (!e.target.closest('#more-dots-menu') && !e.target.closest('#more-dots-btn')) {
+                closeMoreDotsMenu();
+            }
             if (Date.now() - justOpenedDeleteOverlayAt < 120) return;
             if (e.target.closest('.archive-delete-overlay')) return;
             hideAllArchiveDeleteOverlays();
@@ -1011,15 +1469,312 @@
                 } catch (e) {}
             }
             localStorage.setItem(PRIVATE_UNLOCKED_FLAG, '1');
+            localStorage.setItem(LOGGED_OUT_EMPTY_KEY, '0');
             updateLockButtonVisibility();
             refreshActiveViewsAfterSync();
             pullFromCloudSync(false);
             goToMain();
         }
-        function lockIntoFreshMode() {
+        const LOGGED_OUT_EMPTY_KEY = 'diary_logged_out_empty';
+
+        function isLoggedOutGuestView() {
+            return localStorage.getItem(LOGGED_OUT_EMPTY_KEY) === '1';
+        }
+
+        function updateLockButtonVisibility() {
+            const hintEl = document.getElementById('menu-profile-role-hint');
+            if (hintEl) {
+                hintEl.innerText = isLoggedOutGuestView() ? 'TK Guest' : getStoredProfileData().name;
+            }
+        }
+
+        function toggleMoreDotsMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('more-dots-menu');
+            const colorPanel = document.getElementById('more-dots-color-panel');
+            if (!menu) return;
+            const willOpen = menu.classList.contains('hidden');
+            if (colorPanel) colorPanel.classList.add('hidden');
+            updateLockButtonVisibility();
+            if (willOpen) menu.classList.remove('hidden');
+            else menu.classList.add('hidden');
+        }
+
+        function closeMoreDotsMenu() {
+            const menu = document.getElementById('more-dots-menu');
+            const colorPanel = document.getElementById('more-dots-color-panel');
+            if (menu) menu.classList.add('hidden');
+            if (colorPanel) colorPanel.classList.add('hidden');
+        }
+
+        function toggleColorPickerInMenu() {
+            const colorPanel = document.getElementById('more-dots-color-panel');
+            if (!colorPanel) return;
+            colorPanel.classList.toggle('hidden');
+        }
+
+        const PROFILE_DATA_KEY = 'diary_user_profile_card';
+        let draftCardAvatar = { type: 'logo', dataUrl: '' };
+
+        function getZodiacByDateStr(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return '';
+            const month = parseInt(parts[1], 10);
+            const day = parseInt(parts[2], 10);
+            if (!month || !day) return '';
+            if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return '♈ Bạch Dương (21/3 - 19/4)';
+            if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return '♉ Kim Ngưu (20/4 - 20/5)';
+            if ((month === 5 && day >= 21) || (month === 6 && day <= 21)) return '♊ Song Tử (21/5 - 21/6)';
+            if ((month === 6 && day >= 22) || (month === 7 && day <= 22)) return '♋ Cự Giải (22/6 - 22/7)';
+            if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return '♌ Sư Tử (23/7 - 22/8)';
+            if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return '♍ Xử Nữ (23/8 - 22/9)';
+            if ((month === 9 && day >= 23) || (month === 10 && day <= 23)) return '♎ Thiên Bình (23/9 - 23/10)';
+            if ((month === 10 && day >= 24) || (month === 11 && day <= 22)) return '♏ Bọ Cạp (24/10 - 22/11)';
+            if ((month === 11 && day >= 23) || (month === 12 && day <= 21)) return '♐ Nhân Mã (23/11 - 21/12)';
+            if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return '♑ Ma Kết (22/12 - 19/1)';
+            if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return '♒ Bảo Bình (20/1 - 18/2)';
+            return '♓ Song Ngư (19/2 - 20/3)';
+        }
+
+        function formatDobDisplay(dateStr) {
+            if (!dateStr) return 'Chưa cập nhật';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function getStoredProfileData() {
+            try {
+                const raw = localStorage.getItem(PROFILE_DATA_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return {
+                    classCohort: (parsed && parsed.classCohort) ? parsed.classCohort : '7/8 · K2026',
+                    name: (parsed && parsed.name) ? parsed.name : 'Trần Linh Đan',
+                    dob: (parsed && parsed.dob) ? parsed.dob : '',
+                    zodiac: (parsed && parsed.zodiac) ? parsed.zodiac : '',
+                    avatar: (parsed && parsed.avatar && typeof parsed.avatar === 'object')
+                        ? parsed.avatar
+                        : { type: 'logo', dataUrl: '' }
+                };
+            } catch (e) {
+                return {
+                    classCohort: '7/8 · K2026',
+                    name: 'Trần Linh Đan',
+                    dob: '',
+                    zodiac: '',
+                    avatar: { type: 'logo', dataUrl: '' }
+                };
+            }
+        }
+
+        function renderStudentCardAvatar(avatarObj, isGuest = false) {
+            const container = document.getElementById('profile-avatar-render');
+            if (!container) return;
+
+            if (isGuest) {
+                container.innerHTML = `<div class="w-full h-full bg-slate-100 flex flex-col items-center justify-center text-slate-500"><span class="text-2xl font-extrabold">G</span><span class="text-[9px] font-semibold uppercase tracking-wider mt-0.5">GUEST</span></div>`;
+                return;
+            }
+
+            const av = avatarObj || { type: 'logo', dataUrl: '' };
+            if (av.type === 'upload' && av.dataUrl) {
+                container.innerHTML = `<img src="${av.dataUrl}" alt="Ảnh thẻ lưu bút" class="w-full h-full object-cover">`;
+            } else {
+                container.innerHTML = `<div class="w-full h-full bg-white flex flex-col items-center justify-center p-2"><img src="${APP_LOGO_URL}" alt="Logo TLD" class="w-14 h-14 object-contain"><span class="text-[9px] font-extrabold text-[#0E427C] tracking-widest uppercase mt-1">TLD</span></div>`;
+            }
+        }
+
+        function handleCardAvatarClick() {
+            if (isLoggedOutGuestView()) return;
+            const input = document.getElementById('profile-avatar-file');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function handleCardAvatarUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxSide = 360;
+                    const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * ratio);
+                    canvas.height = Math.round(img.height * ratio);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const compressedUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    draftCardAvatar = { type: 'upload', dataUrl: compressedUrl };
+                    renderStudentCardAvatar(draftCardAvatar, false);
+                    const editSection = document.getElementById('profile-edit-section');
+                    if (editSection) editSection.classList.remove('hidden');
+                    const fb = document.getElementById('profile-save-feedback');
+                    if (fb) fb.innerText = 'Đã chọn ảnh thẻ mới (bấm Lưu thẻ để lưu)';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function toggleProfileEditPanel() {
+            if (isLoggedOutGuestView()) return;
+            const editSection = document.getElementById('profile-edit-section');
+            if (!editSection) return;
+            editSection.classList.toggle('hidden');
+            if (!editSection.classList.contains('hidden')) {
+                const nameInput = document.getElementById('profile-name-input');
+                if (nameInput) nameInput.focus();
+            }
+        }
+
+        function livePreviewStudentCard() {
+            if (isLoggedOutGuestView()) return;
+            const classInput = document.getElementById('profile-class-input');
+            const nameInput = document.getElementById('profile-name-input');
+            const dobInput = document.getElementById('profile-dob-input');
+            const zodiacSelect = document.getElementById('profile-zodiac-select');
+
+            const classVal = (classInput ? classInput.value : '').trim() || '7/8 · K2026';
+            const nameVal = (nameInput ? nameInput.value : '').trim() || 'Trần Linh Đan';
+            const dobVal = dobInput ? dobInput.value : '';
+            const effectiveZodiac = (zodiacSelect && zodiacSelect.value) ? zodiacSelect.value : (getZodiacByDateStr(dobVal) || 'Chưa cập nhật');
+
+            const classDisplay = document.getElementById('id-card-class-display');
+            const nameEl = document.getElementById('profile-display-name');
+            const dobDisplay = document.getElementById('id-card-dob-display');
+            const zodiacDisplay = document.getElementById('id-card-zodiac-display');
+
+            if (classDisplay) classDisplay.innerText = classVal;
+            if (nameEl) nameEl.innerText = nameVal;
+            if (dobDisplay) dobDisplay.innerText = formatDobDisplay(dobVal);
+            if (zodiacDisplay) zodiacDisplay.innerText = effectiveZodiac;
+        }
+
+        function syncZodiacPreviewFromDob() {
+            const dobInput = document.getElementById('profile-dob-input');
+            const zodiacSelect = document.getElementById('profile-zodiac-select');
+            const autoHint = document.getElementById('profile-zodiac-auto-hint');
+            if (!dobInput) return;
+            const autoZodiac = getZodiacByDateStr(dobInput.value);
+            if (autoHint) {
+                autoHint.innerText = autoZodiac ? `Gợi ý: ${autoZodiac}` : '';
+            }
+            if (autoZodiac && zodiacSelect && !zodiacSelect.value) {
+                zodiacSelect.value = autoZodiac;
+            }
+            livePreviewStudentCard();
+        }
+
+        function saveProfileCustomization() {
+            const classInput = document.getElementById('profile-class-input');
+            const nameInput = document.getElementById('profile-name-input');
+            const dobInput = document.getElementById('profile-dob-input');
+            const zodiacSelect = document.getElementById('profile-zodiac-select');
+
+            const classVal = (classInput ? classInput.value : '').trim() || '7/8 · K2026';
+            const nameVal = (nameInput ? nameInput.value : '').trim() || 'Trần Linh Đan';
+            const dobVal = dobInput ? dobInput.value : '';
+            const chosenZodiac = (zodiacSelect && zodiacSelect.value) ? zodiacSelect.value : getZodiacByDateStr(dobVal);
+
+            localStorage.setItem(PROFILE_DATA_KEY, JSON.stringify({
+                classCohort: classVal,
+                name: nameVal,
+                dob: dobVal,
+                zodiac: chosenZodiac,
+                avatar: draftCardAvatar
+            }));
+            pushToCloudSync();
+            updateLockButtonVisibility();
+            livePreviewStudentCard();
+            const savedFb = document.getElementById('profile-save-feedback');
+            if (savedFb) savedFb.innerText = 'Đã lưu thẻ lưu bút và đồng bộ Drive!';
+            const editSection = document.getElementById('profile-edit-section');
+            if (editSection) {
+                setTimeout(() => {
+                    editSection.classList.add('hidden');
+                }, 450);
+            }
+        }
+
+        function openProfileModalFromMenu() {
+            closeMoreDotsMenu();
+            const isGuest = isLoggedOutGuestView();
+            const profile = getStoredProfileData();
+            draftCardAvatar = profile.avatar ? { ...profile.avatar } : { type: 'logo', dataUrl: '' };
+
+            const badgeEl = document.getElementById('profile-account-badge');
+            const pencilBtn = document.getElementById('profile-edit-pencil-btn');
+            const classDisplay = document.getElementById('id-card-class-display');
+            const nameEl = document.getElementById('profile-display-name');
+            const avatarFrame = document.getElementById('profile-avatar-frame');
+            const hoverHint = document.getElementById('profile-avatar-hover-hint');
+            const logoutBtn = document.getElementById('profile-logout-btn');
+            const closeBtn = document.getElementById('profile-close-btn');
+            const dobDisplay = document.getElementById('id-card-dob-display');
+            const zodiacDisplay = document.getElementById('id-card-zodiac-display');
+            const classInput = document.getElementById('profile-class-input');
+            const nameInput = document.getElementById('profile-name-input');
+            const dobInput = document.getElementById('profile-dob-input');
+            const zodiacSelect = document.getElementById('profile-zodiac-select');
+            const editSection = document.getElementById('profile-edit-section');
+            const fb = document.getElementById('profile-save-feedback');
+
+            if (fb) fb.innerText = '';
+            if (editSection) editSection.classList.add('hidden');
+
+            if (isGuest) {
+                if (badgeEl) badgeEl.innerText = 'TK Guest';
+                if (pencilBtn) pencilBtn.classList.add('hidden');
+                if (classDisplay) classDisplay.innerText = 'Chế độ khách';
+                if (nameEl) nameEl.innerText = 'TK Guest';
+                if (dobDisplay) dobDisplay.innerText = '—';
+                if (zodiacDisplay) zodiacDisplay.innerText = '—';
+                renderStudentCardAvatar(null, true);
+                if (avatarFrame) avatarFrame.classList.remove('is-editable');
+                if (hoverHint) hoverHint.classList.add('hidden');
+                if (logoutBtn) logoutBtn.classList.add('hidden');
+                if (closeBtn) closeBtn.classList.add('col-span-2');
+            } else {
+                const effectiveZodiac = profile.zodiac || getZodiacByDateStr(profile.dob) || 'Chưa cập nhật';
+                if (badgeEl) badgeEl.innerText = 'Tài khoản cá nhân';
+                if (pencilBtn) pencilBtn.classList.remove('hidden');
+                if (classDisplay) classDisplay.innerText = profile.classCohort || '7/8 · K2026';
+                if (nameEl) nameEl.innerText = profile.name;
+                if (dobDisplay) dobDisplay.innerText = formatDobDisplay(profile.dob);
+                if (zodiacDisplay) zodiacDisplay.innerText = effectiveZodiac;
+                renderStudentCardAvatar(draftCardAvatar, false);
+                if (avatarFrame) avatarFrame.classList.add('is-editable');
+                if (hoverHint) hoverHint.classList.remove('hidden');
+                if (logoutBtn) logoutBtn.classList.remove('hidden');
+                if (closeBtn) closeBtn.classList.remove('col-span-2');
+
+                if (classInput) classInput.value = profile.classCohort || '7/8 · K2026';
+                if (nameInput) nameInput.value = profile.name;
+                if (dobInput) dobInput.value = profile.dob;
+                if (zodiacSelect) zodiacSelect.value = profile.zodiac || '';
+                syncZodiacPreviewFromDob();
+            }
+
+            const modal = document.getElementById('profile-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profile-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function logoutToEmptyGuestView() {
+            closeProfileModal();
             const currentBundle = collectLocalBackupObject();
             localStorage.setItem(PRIVATE_VAULT_KEY, JSON.stringify(currentBundle));
             localStorage.setItem(PRIVATE_UNLOCKED_FLAG, '0');
+            localStorage.setItem(LOGGED_OUT_EMPTY_KEY, '1');
             localStorage.removeItem('diary_entries');
             localStorage.removeItem('diary_calendar_data');
             localStorage.removeItem('diary_timetable_data');
@@ -1027,6 +1782,10 @@
             updateLockButtonVisibility();
             refreshActiveViewsAfterSync();
             goToMain();
+        }
+
+        function lockIntoFreshMode() {
+            logoutToEmptyGuestView();
         }
 
         // TẠO ICON MÀN HÌNH CHÍNH IOS / ANDROID CÓ NỀN TRẮNG + DỰ PHÒNG CHỐNG LỖI CORS
@@ -1118,6 +1877,7 @@
         }
 
         function refreshActiveViewsAfterSync() {
+            applySavedBookTheme();
             if (!mainScreen.classList.contains('hidden')) loadCurrentWeekDiary();
             if (!archiveScreen.classList.contains('hidden')) loadArchiveList();
             if (!calendarScreen.classList.contains('hidden')) renderCalendar();
@@ -1199,7 +1959,10 @@
                     lastMoodTapTime = now;
                 }, { passive: false });
             }
+            updateLiveClockPill();
+            setInterval(updateLiveClockPill, 1000);
             applyWhiteBackgroundHomeIcon();
+            applySavedBookTheme();
             updateLockButtonVisibility();
             pullFromCloudSync(false);
             setTimeout(() => {
@@ -1609,7 +2372,7 @@
                 let chosenDateStr = dateObj.toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
                 let embedUrl = getSpotifyEmbedUrl(item.spotifyUrl);
                 let row = document.createElement('div');
-                row.className = 'p-3 bg-gray-50 border border-gray-100 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 hover:bg-gray-100/80 transition';
+                row.className = 'p-3 luxury-card-row rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
                 row.innerHTML = `
                     <div class="overflow-hidden space-y-0.5">
                         <div class="flex items-center space-x-2">
@@ -1767,6 +2530,18 @@
             checkAndShowTodayCalendarBanner(false);
         }
 
+        function updateLiveClockPill() {
+            const el = document.getElementById('live-clock-pill');
+            if (!el) return;
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const hh = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            el.innerText = `${dd}/${mm} · ${hh}:${min}:${ss}`;
+        }
+
         function getCurrentWeekRange() {
             let now = new Date();
             let day = now.getDay();
@@ -1784,7 +2559,9 @@
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
             let dates = Object.keys(entries).sort().reverse();
             let { monday, sunday } = getCurrentWeekRange();
-            currentWeekLabel.innerText = `${monday.toLocaleDateString('vi-VN')} - ${sunday.toLocaleDateString('vi-VN')}`;
+            const todayNow = new Date();
+            const weekdayCap = todayNow.toLocaleDateString('vi-VN', { weekday: 'long' });
+            currentWeekLabel.innerText = weekdayCap.charAt(0).toUpperCase() + weekdayCap.slice(1);
             let weekDates = dates.filter(date => {
                 let d = new Date(date + 'T00:00:00');
                 return d >= monday && d <= sunday;
@@ -1806,7 +2583,7 @@
             tile.className = 'relative select-none';
             let btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'w-full p-2.5 bg-gray-50 hover:bg-cyan-50/70 border border-gray-200 hover:border-[#53D2DC] rounded-xl transition flex items-center justify-between gap-2';
+            btn.className = 'w-full p-2.5 luxury-card-row rounded-xl flex items-center justify-between gap-2';
             btn.innerHTML = `
                 <span class="text-xs font-bold text-diary-blue truncate">${shortDate}</span>
                 <span class="text-base shrink-0">${moodIcon}</span>
@@ -1906,7 +2683,7 @@
             let hasMusic = (typeof entryData === 'object' && entryData.spotify) ? '🎵 ' : '';
             let expiredEdit = isEntryExpiredForEdit(date);
             let div = document.createElement('div');
-            div.className = "flex justify-between items-center p-3 bg-gray-50 border border-gray-100 rounded-xl hover:bg-gray-100/80 transition";
+            div.className = "flex justify-between items-center p-3 luxury-card-row rounded-xl";
             let dateObj = new Date(date + 'T00:00:00');
             let formattedDate = dateObj.toLocaleDateString('vi-VN', { weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric' });
             let lockedBadge = expiredEdit ? `<span class="text-[10px] text-gray-400 italic">Đã khóa sửa (&gt;7 ngày)</span>` : '';
@@ -2037,16 +2814,81 @@
             return Object.keys(entries).sort(); // Thứ tự thời gian tăng dần: trái = bài trước đó, phải = bài sau đó
         }
 
+        let isQuietReadingMode = false;
+
+        const BOOK_THEME_SWATCHES = {
+            sky: { bg: '#B9DDF0', border: '#38BDF8' },
+            bluehour: { bg: '#7E9FC4', border: '#475569' },
+            ivory: { bg: '#E3D7BF', border: '#D97706' },
+            mint: { bg: '#B4DDD2', border: '#0D9488' }
+        };
+
+        function updateActiveThemeIndicator(chosen) {
+            const indicator = document.getElementById('active-book-theme-dot');
+            if (!indicator) return;
+            const sw = BOOK_THEME_SWATCHES[chosen] || BOOK_THEME_SWATCHES.sky;
+            indicator.style.backgroundColor = sw.bg;
+            indicator.style.borderColor = sw.border;
+        }
+
+        function setBookTheme(themeName, shouldSync = true) {
+            const validThemes = ['sky', 'bluehour', 'ivory', 'mint'];
+            const chosen = validThemes.includes(themeName) ? themeName : 'sky';
+            const shell = document.getElementById('diary-hardcover-shell');
+            if (shell) {
+                validThemes.forEach(t => shell.classList.remove('theme-' + t));
+                shell.classList.add('theme-' + chosen);
+            }
+            updateActiveThemeIndicator(chosen);
+            document.querySelectorAll('.book-theme-dot').forEach(dot => {
+                if (dot.getAttribute('data-book-theme') === chosen) {
+                    dot.classList.add('ring-2', 'ring-diary-blue', 'scale-110');
+                } else {
+                    dot.classList.remove('ring-2', 'ring-diary-blue', 'scale-110');
+                }
+            });
+            localStorage.setItem('diary_book_theme', chosen);
+            if (shouldSync) pushToCloudSync();
+        }
+
+        function applySavedBookTheme() {
+            const saved = localStorage.getItem('diary_book_theme') || 'sky';
+            setBookTheme(saved, false);
+        }
+
+        function toggleQuietReadingMode(forceState = null) {
+            isQuietReadingMode = (forceState !== null) ? Boolean(forceState) : !isQuietReadingMode;
+            const appShell = document.getElementById('app-container');
+            const btn = document.getElementById('quiet-reading-btn');
+            const label = document.getElementById('quiet-reading-label');
+            if (isQuietReadingMode) {
+                document.body.classList.add('quiet-reading-active');
+                if (appShell) appShell.classList.add('quiet-mode-shell');
+                if (btn) btn.className = 'px-2.5 py-1 rounded-full bg-diary-blue text-white border border-diary-blue text-[10px] font-semibold transition flex items-center space-x-1 shadow-xs';
+                if (label) label.innerText = 'Thoát đọc chậm';
+            } else {
+                document.body.classList.remove('quiet-reading-active');
+                if (appShell) appShell.classList.remove('quiet-mode-shell');
+                if (btn) btn.className = 'px-2.5 py-1 rounded-full bg-white/90 hover:bg-amber-50 border border-amber-900/15 text-[10px] font-semibold text-amber-900/80 transition flex items-center space-x-1';
+                if (label) label.innerText = 'Đọc chậm';
+            }
+        }
+
         function updateBookNavigationState(date) {
             const sortedDates = getSortedEntryDates();
             const idx = sortedDates.indexOf(date);
             const prevBtn = document.getElementById('prev-entry-btn');
             const nextBtn = document.getElementById('next-entry-btn');
             const pageIndicator = document.getElementById('view-page-indicator');
+            const exLibrisNo = document.getElementById('ex-libris-no');
             if (prevBtn) prevBtn.disabled = (idx <= 0);
             if (nextBtn) nextBtn.disabled = (idx === -1 || idx >= sortedDates.length - 1);
             if (pageIndicator) {
                 pageIndicator.innerText = idx >= 0 ? `Trang ${idx + 1} / ${sortedDates.length}` : '';
+            }
+            if (exLibrisNo) {
+                const numStr = idx >= 0 ? String(idx + 1).padStart(3, '0') : '001';
+                exLibrisNo.innerText = `NO. ${numStr}`;
             }
         }
 
@@ -2188,6 +3030,7 @@
         }
 
         function closeViewScreen() {
+            if (isQuietReadingMode) toggleQuietReadingMode(false);
             viewScreen.classList.add('hidden');
             if (previousScreen === 'archive-screen') {
                 archiveScreen.classList.remove('hidden');
@@ -2254,7 +3097,7 @@
             }
         }
 
-        function openNewEditor() {
+        function openNewEditorForDate(targetDateStr) {
             mainScreen.classList.add('hidden');
             archiveScreen.classList.add('hidden');
             calendarScreen.classList.add('hidden');
@@ -2262,13 +3105,13 @@
             editorScreen.classList.remove('hidden');
             saveStatus.innerText = '';
             setActiveMenu(null);
-            let today = new Date().toLocaleDateString('en-CA');
-            currentActiveDate = today;
-            entryDate.value = today;
+            let chosenDate = targetDateStr || new Date().toLocaleDateString('en-CA');
+            currentActiveDate = chosenDate;
+            entryDate.value = chosenDate;
             spotifyLinkInput.value = '';
-            checkLastWeekMemory(today);
+            checkLastWeekMemory(chosenDate);
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
-            let entryData = entries[today];
+            let entryData = entries[chosenDate];
             if (entryData && typeof entryData === 'object') {
                 entryContent.value = entryData.content || '';
                 spotifyLinkInput.value = entryData.spotify || '';
@@ -2277,7 +3120,12 @@
                 entryContent.value = entryData || '';
                 clearMoodSelection();
             }
+            updateEditorWordCount();
             resetScrollPositions([entryContent]);
+        }
+
+        function openNewEditor() {
+            openNewEditorForDate(new Date().toLocaleDateString('en-CA'));
         }
 
         function openEdit(date, bypassExpiry = false) {
@@ -2305,7 +3153,16 @@
                 spotifyLinkInput.value = '';
                 clearMoodSelection();
             }
+            updateEditorWordCount();
             resetScrollPositions([entryContent]);
+        }
+
+        function updateEditorWordCount() {
+            const countEl = document.getElementById('editor-word-count');
+            if (!countEl || !entryContent) return;
+            const text = entryContent.value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            countEl.innerText = `${words} từ`;
         }
 
         function saveEntry() {
