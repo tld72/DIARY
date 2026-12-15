@@ -22,7 +22,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -148,7 +147,6 @@
                 linear-gradient(140deg, #DCF2EC 0%, #C2E4DB 52%, #A9D4C8 100%);
             border-color: #93C4B7;
         }
-
         /* CON DẤU EX-LIBRIS STAMP TRÊN TRANG SỔ */
         .ex-libris-stamp {
             display: inline-flex;
@@ -165,7 +163,6 @@
             text-transform: uppercase;
             user-select: none;
         }
-
         /* CHẾ ĐỘ ĐỌC CHẬM (QUIET READING MODE) */
         body.quiet-reading-active .luxury-canvas-bg,
         body.quiet-reading-active {
@@ -203,7 +200,6 @@
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.32); border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.5); }
-
         .perspective-1000 { perspective: 1000px; }
         .transform-style-3d { transform-style: preserve-3d; }
         .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -280,17 +276,6 @@
             pointer-events: none;
             z-index: 2;
         }
-        /* Dây chun buộc sổ (elastic band) mảnh màu xanh đậm chạy dọc mép phải bìa */
-        .diary-elastic-strap {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            right: 14px;
-            width: 6px;
-            background: linear-gradient(90deg, rgba(0, 86, 163, 0.18), rgba(83, 210, 220, 0.35), rgba(0, 86, 163, 0.18));
-            pointer-events: none;
-            z-index: 1;
-        }
         /* Các khoen còng kim loại bạc ở gáy trái */
         .diary-binder-rings {
             position: absolute;
@@ -337,25 +322,6 @@
             transform-style: preserve-3d;
             backface-visibility: hidden;
             z-index: 5;
-        }
-        /* Dải ruy-băng đánh dấu trang sổ màu xanh pastel đung đưa nhẹ */
-        @keyframes ribbonSway {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(2.5deg); }
-        }
-        .diary-ribbon {
-            position: absolute;
-            top: -2px;
-            right: 26px;
-            width: 13px;
-            height: 25px;
-            background: linear-gradient(180deg, #53D2DC 0%, #2BA8B6 100%);
-            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
-            box-shadow: 0 3px 5px rgba(0, 86, 163, 0.22);
-            transform-origin: top center;
-            animation: ribbonSway 3.5s ease-in-out infinite;
-            pointer-events: none;
-            z-index: 12;
         }
         /* Mặt giấy kem mịn kiểu sổ tay cao cấp với đường kẻ lề đỏ đôi tinh tế */
         .diary-ruled-paper {
@@ -666,7 +632,6 @@
             <div class="h-full bg-[#53D2DC] rounded-full animate-progress"></div>
         </div>
     </div>
-
     <!-- 1. MÀN HÌNH KHÓA -->
     <div id="lock-screen" class="hidden w-full max-w-sm sm:max-w-lg luxury-shell-card rounded-3xl p-6 sm:p-11 space-y-6 text-center mx-3">
         <h1 class="text-3xl sm:text-4xl font-bold text-[#53D2DC] tracking-wide select-none">tld</h1>
@@ -677,7 +642,6 @@
             <input type="password" maxlength="1" class="pin-box w-12 h-12 sm:w-14 sm:h-14 text-center text-xl sm:text-2xl font-bold bg-gray-50 border border-diary-border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#53D2DC]/30 text-diary-text" oninput="moveToNext(this, 3)" onkeydown="handlePinKey(event, 2)">
         </div>
     </div>
-
     <!-- KHUNG GIAO DIỆN CHÍNH -->
     <div id="app-container" class="hidden w-full max-w-full sm:max-w-5xl max-h-full luxury-shell-card rounded-3xl overflow-hidden p-3.5 sm:p-7 flex flex-col justify-between z-10 mx-2 min-h-0">
         <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-stretch min-h-0">
@@ -698,30 +662,15 @@
                                 <circle cx="19" cy="12" r="2"></circle>
                             </svg>
                         </button>
-
                         <!-- POPOVER MENU NÚT 3 CHẤM -->
-                        <div id="more-dots-menu" onclick="event.stopPropagation()" class="hidden absolute right-0 top-9 w-56 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2 z-40 space-y-1 text-left">
+                        <div id="more-dots-menu" onclick="event.stopPropagation()" class="hidden absolute right-0 top-9 w-52 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2 z-40 space-y-1 text-left">
                             <button type="button" onclick="openProfileModalFromMenu()" class="w-full px-3 py-2 rounded-xl bg-white hover:bg-sky-50 text-xs font-semibold text-slate-800 hover:text-diary-blue flex items-center justify-between transition">
                                 <span>Profile</span>
                                 <span id="menu-profile-role-hint" class="text-[10px] font-semibold text-slate-500"></span>
                             </button>
-                            <button type="button" onclick="toggleColorPickerInMenu()" class="w-full px-3 py-2 rounded-xl bg-white hover:bg-sky-50 text-xs font-semibold text-slate-800 hover:text-diary-blue flex items-center justify-between transition">
-                                <span>Chuyển màu</span>
-                                <span id="active-book-theme-dot" class="w-3.5 h-3.5 rounded-full bg-[#B9DDF0] border border-sky-400 transition-colors"></span>
-                            </button>
-                            <div id="more-dots-color-panel" class="hidden pt-1.5 mt-1 border-t border-slate-100 px-2 pb-1 bg-white">
-                                <p class="text-[10px] font-semibold text-slate-500 mb-1.5">Màu bìa sổ</p>
-                                <div class="flex items-center justify-between gap-1.5">
-                                    <button type="button" onclick="setBookTheme('sky')" data-book-theme="sky" class="book-theme-dot w-6 h-6 rounded-full bg-[#B9DDF0] border border-sky-400 transition transform hover:scale-110" title="Xanh Mây Pastel"></button>
-                                    <button type="button" onclick="setBookTheme('bluehour')" data-book-theme="bluehour" class="book-theme-dot w-6 h-6 rounded-full bg-[#7E9FC4] border border-slate-500 transition transform hover:scale-110" title="Xanh Chạng Vạng (@bluehour)"></button>
-                                    <button type="button" onclick="setBookTheme('ivory')" data-book-theme="ivory" class="book-theme-dot w-6 h-6 rounded-full bg-[#E3D7BF] border border-amber-400 transition transform hover:scale-110" title="Kem Ngà Cổ Điển"></button>
-                                    <button type="button" onclick="setBookTheme('mint')" data-book-theme="mint" class="book-theme-dot w-6 h-6 rounded-full bg-[#B4DDD2] border border-teal-400 transition transform hover:scale-110" title="Xanh Bạc Hà"></button>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
-
                 <!-- 1. MÀN HÌNH CHÍNH -->
                 <div id="main-screen" class="flex-1 flex flex-col space-y-2.5 min-h-0">
                     <div class="flex items-center justify-between shrink-0">
@@ -734,7 +683,6 @@
                     </button>
                     <div id="diary-list" class="flex-1 space-y-2.5 min-h-0 overflow-y-auto pr-1"></div>
                 </div>
-
                 <!-- 2. MÀN HÌNH XEM CHI TIẾT (TRANG SỔ NHẬT KÝ THẬT) -->
                 <div id="view-screen" class="hidden flex-1 flex flex-col space-y-2.5 min-h-0">
                     <!-- BANNER GIEO QUẺ KÝ ỨC -->
@@ -742,13 +690,10 @@
                         <span id="random-memory-caption" class="font-medium"></span>
                         <button onclick="startDrawMemoryEffect()" class="px-2.5 py-1 bg-white border border-[#53D2DC] text-[#53D2DC] rounded-lg font-semibold hover:bg-[#53D2DC] hover:text-white transition shrink-0 text-[11px]">Rút quẻ khác</button>
                     </div>
-
                     <!-- QUYỂN SỔ NHẬT KÝ BÌA CỨNG + CÒNG KIM LOẠI + TỜ GIẤY LẬT 3D -->
                     <div id="diary-hardcover-shell" class="diary-book-viewport diary-hardcover-shell theme-sky flex-1 flex flex-col min-h-0">
                         <!-- ĐƯỜNG CHỈ KHÂU BÌA DA -->
                         <div class="diary-stitched-border"></div>
-                        <!-- DÂY CHUN BUỘC SỔ -->
-                        <div class="diary-elastic-strap"></div>
                         <!-- 4 KHOEN CÒNG KIM LOẠI GÁY SỔ -->
                         <div class="diary-binder-rings">
                             <span class="diary-ring-loop"></span>
@@ -758,17 +703,12 @@
                         </div>
                         <!-- TỜ GIẤY ẢO BAY QUA KHI LẬT TRANG -->
                         <div id="diary-flying-leaf" class="diary-flying-leaf hidden"></div>
-
                         <div id="diary-book-page" class="diary-book-page flex-1 flex flex-col rounded-r-2xl rounded-l-sm p-3.5 sm:p-5 min-h-0 overflow-hidden">
-                            <!-- DẢI RUY-BĂNG ĐÁNH DẤU TRANG -->
-                            <div class="diary-ribbon"></div>
-
                             <!-- TIÊU ĐỀ TRANG SỔ & NÚT LẬT TRANG (CĂN THẲNG HÀNG) -->
                             <div class="flex items-center justify-between border-b border-amber-900/15 pb-2.5 mb-2 shrink-0 gap-2">
                                 <button id="prev-entry-btn" onclick="flipToAdjacentEntry(-1)" class="w-8 h-8 rounded-full bg-white/95 hover:bg-sky-50 border border-amber-900/15 text-diary-blue flex items-center justify-center shadow-sm transition shrink-0 disabled:opacity-30 disabled:pointer-events-none" title="Bài trước đó">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
-
                                 <div class="flex-1 flex flex-col items-center justify-center overflow-hidden px-1 text-center">
                                     <div class="flex items-center justify-center gap-1.5 max-w-full">
                                         <span id="view-mood" ondblclick="triggerForceEditOldEntry()" class="text-base sm:text-lg leading-none shrink-0 cursor-pointer select-none"></span>
@@ -776,7 +716,6 @@
                                     </div>
                                     <span id="view-page-indicator" class="text-[10px] text-amber-900/60 font-semibold tracking-wider leading-tight mt-0.5 text-center"></span>
                                 </div>
-
                                 <div class="flex items-center space-x-1.5 shrink-0">
                                     <!-- NÚT ICON GỬI THẲNG LÊN GOOGLE DOCS (DRIVE) -->
                                     <button id="drive-export-btn" onclick="exportToGoogleDocs()" class="w-8 h-8 flex items-center justify-center bg-white/95 border border-amber-900/15 rounded-full hover:border-[#53D2DC] hover:text-[#53D2DC] text-diary-text transition shadow-sm shrink-0" title="Lưu thành file Google Docs trên Drive">
@@ -789,22 +728,20 @@
                                     </button>
                                 </div>
                             </div>
-
                             <!-- NỘI DUNG TRÊN DÒNG KẺ GIẤY CHUẨN HÀNG -->
                             <div id="view-content" class="diary-ruled-paper flex-1 w-full pl-8 pr-2 min-h-0 overflow-y-auto font-serif text-slate-700 text-[14.5px] sm:text-[15px] whitespace-pre-wrap"></div>
-
                             <div id="spotify-player-container" class="hidden shrink-0 pt-2 mt-1.5 border-t border-amber-900/10">
                                 <iframe id="spotify-iframe" style="border-radius:12px" src="" width="100%" height="80" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                             </div>
-
-                            <!-- CHÂN TRANG SỔ: DẤU ẤN EX-LIBRIS + CHỌN TÔNG BÌA + ĐỌC CHẬM -->
+                            <!-- CHÂN TRANG SỔ: DẤU ẤN EX-LIBRIS + SỐ TỪ + ĐỌC CHẬM -->
                             <div class="shrink-0 pt-2 mt-1.5 border-t border-amber-900/10 flex flex-wrap items-center justify-between gap-2 pr-6">
                                 <div id="ex-libris-stamp" class="ex-libris-stamp" title="Dấu ấn lưu trữ cá nhân">
                                     <span>✦ EX LIBRIS · TLD</span>
                                     <span id="ex-libris-no" class="font-bold">NO. 001</span>
                                 </div>
-
                                 <div class="flex items-center space-x-2">
+                                    <!-- SỐ TỪ BÀI NHẬT KÝ KẾ BÊN ĐỌC CHẬM -->
+                                    <span id="view-word-count" class="px-2 py-0.5 rounded-full bg-amber-50/90 border border-amber-900/15 text-[10px] font-semibold text-amber-900/75 tabular-nums">0 từ</span>
                                     <!-- NÚT CHẾ ĐỘ ĐỌC CHẬM -->
                                     <button type="button" id="quiet-reading-btn" onclick="toggleQuietReadingMode()" class="px-2.5 py-1 rounded-full bg-white/90 hover:bg-amber-50 border border-amber-900/15 text-[10px] font-semibold text-amber-900/80 transition flex items-center space-x-1" title="Chế độ Đọc chậm thư thái">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
@@ -812,18 +749,15 @@
                                     </button>
                                 </div>
                             </div>
-
                             <!-- GÓC GIẤY LẬT TƯƠNG TÁC (BẤM ĐỂ LẬT SANG TRANG SAU) -->
                             <div onclick="flipToAdjacentEntry(1)" class="diary-page-curl" title="Bấm góc giấy để lật sang trang sau"></div>
                         </div>
                     </div>
-
                     <div class="flex space-x-2 sm:space-x-3 pt-0.5 shrink-0">
                         <button id="view-edit-btn" onclick="switchToEditFromView()" class="w-1/2 luxury-primary-btn text-white py-2.5 rounded-xl font-semibold text-xs sm:text-sm">Sửa bài này</button>
                         <button id="view-close-btn" onclick="closeViewScreen()" class="w-1/2 bg-gray-100 text-diary-text py-2.5 rounded-xl font-semibold hover:bg-gray-200 transition text-xs sm:text-sm">Đóng</button>
                     </div>
                 </div>
-
                 <!-- 3. MÀN HÌNH SOẠN THẢO -->
                 <div id="editor-screen" class="hidden flex-1 flex flex-col space-y-2.5 min-h-0">
                     <div class="flex justify-between items-center shrink-0">
@@ -839,13 +773,23 @@
                         <p id="last-week-memory-preview" class="text-xs text-diary-text line-clamp-2 italic"></p>
                     </div>
                     
-                    <div class="flex items-center space-x-1.5 sm:space-x-2 bg-gray-50 px-3 py-1.5 border border-diary-border rounded-xl overflow-x-auto shrink-0">
-                        <span class="text-xs text-diary-text font-medium mr-1 shrink-0">Tâm trạng:</span>
-                        <button type="button" onclick="setMood('😊')" class="mood-btn p-1 rounded-lg hover:bg-gray-200 transition text-base shrink-0" data-mood="😊">😊</button>
-                        <button type="button" onclick="setMood('😌')" class="mood-btn p-1 rounded-lg hover:bg-gray-200 transition text-base shrink-0" data-mood="😌">😌</button>
-                        <button type="button" onclick="setMood('😢')" class="mood-btn p-1 rounded-lg hover:bg-gray-200 transition text-base shrink-0" data-mood="😢">😢</button>
-                        <button type="button" onclick="setMood('🔥')" class="mood-btn p-1 rounded-lg hover:bg-gray-200 transition text-base shrink-0" data-mood="🔥">🔥</button>
-                        <button type="button" onclick="setMood('🤔')" class="mood-btn p-1 rounded-lg hover:bg-gray-200 transition text-base shrink-0" data-mood="🤔">🤔</button>
+                    <div class="flex items-center justify-between gap-2 bg-gray-50 px-3 py-1.5 border border-diary-border rounded-xl overflow-x-auto shrink-0">
+                        <div class="flex items-center space-x-1.5 sm:space-x-2">
+                            <span class="text-xs text-diary-text font-medium mr-1 shrink-0">Tâm trạng:</span>
+                            <button type="button" onclick="setMood('😊')" class="mood-btn p-1 rounded-lg hover:bg-gray-200 transition text-base shrink-0" data-mood="😊">😊</button>
+                            <button type="button" onclick="setMood('😌')" class="mood-btn p-1 rounded-lg hover:bg-gray-200 transition text-base shrink-0" data-mood="😌">😌</button>
+                            <button type="button" onclick="setMood('😢')" class="mood-btn p-1 rounded-lg hover:bg-gray-200 transition text-base shrink-0" data-mood="😢">😢</button>
+                            <button type="button" onclick="setMood('🔥')" class="mood-btn p-1 rounded-lg hover:bg-gray-200 transition text-base shrink-0" data-mood="🔥">🔥</button>
+                            <button type="button" onclick="setMood('🤔')" class="mood-btn p-1 rounded-lg hover:bg-gray-200 transition text-base shrink-0" data-mood="🤔">🤔</button>
+                        </div>
+                        <!-- CHỌN MÀU BÌA SỔ CHO TỪNG TRANG -->
+                        <div class="flex items-center space-x-1.5 shrink-0 pl-2 border-l border-gray-200">
+                            <span class="text-[11px] text-diary-text font-medium shrink-0">Bìa:</span>
+                            <button type="button" onclick="setEditorBookTheme('sky')" data-editor-theme="sky" class="editor-theme-dot w-5 h-5 rounded-full bg-[#B9DDF0] border border-sky-400 transition transform hover:scale-110" title="Xanh Mây Pastel"></button>
+                            <button type="button" onclick="setEditorBookTheme('bluehour')" data-editor-theme="bluehour" class="editor-theme-dot w-5 h-5 rounded-full bg-[#7E9FC4] border border-slate-500 transition transform hover:scale-110" title="Xanh Chạng Vạng"></button>
+                            <button type="button" onclick="setEditorBookTheme('ivory')" data-editor-theme="ivory" class="editor-theme-dot w-5 h-5 rounded-full bg-[#E3D7BF] border border-amber-400 transition transform hover:scale-110" title="Kem Ngà Cổ Điển"></button>
+                            <button type="button" onclick="setEditorBookTheme('mint')" data-editor-theme="mint" class="editor-theme-dot w-5 h-5 rounded-full bg-[#B4DDD2] border border-teal-400 transition transform hover:scale-110" title="Xanh Bạc Hà"></button>
+                        </div>
                     </div>
                     <div class="relative flex items-center shrink-0">
                         <span class="absolute left-3 text-spotify-green font-bold text-sm">🎵</span>
@@ -862,7 +806,6 @@
                     <button onclick="saveEntry()" class="w-full luxury-primary-btn text-white py-2.5 rounded-xl font-semibold text-sm shrink-0">Lưu nhật ký</button>
                     <p id="save-status" class="text-center text-xs text-diary-blue h-3 font-medium shrink-0"></p>
                 </div>
-
                 <!-- 4. KHO TÀNG KÝ ỨC (DẠNG Ô NHỎ GỌN) -->
                 <div id="archive-screen" class="hidden flex-1 flex flex-col space-y-3 min-h-0">
                     <div class="flex justify-between items-center border-b border-gray-100 pb-2 gap-2 shrink-0">
@@ -879,7 +822,6 @@
                     </div>
                     <div id="archive-list" class="flex-1 space-y-3.5 min-h-0 overflow-y-auto pr-1"></div>
                 </div>
-
                 <!-- 5. LỊCH NGỌT NGÀO -->
                 <div id="calendar-screen" class="hidden flex-1 flex flex-col space-y-3 min-h-0">
                     <div class="flex flex-wrap justify-between items-center border-b border-gray-100 pb-2 gap-2 shrink-0">
@@ -896,7 +838,6 @@
                     </div>
                     <div id="calendar-grid" class="flex-1 grid grid-cols-7 auto-rows-fr gap-1.5 min-h-0 overflow-y-auto p-1"></div>
                 </div>
-
                 <!-- 6. THỜI KHÓA BIỂU -->
                 <div id="timetable-screen" class="hidden flex-1 flex flex-col space-y-3 min-h-0">
                     <div class="flex justify-between items-center border-b border-gray-100 pb-2 shrink-0">
@@ -920,7 +861,6 @@
                         </table>
                     </div>
                 </div>
-
                 <!-- 7. MỤC NHẠC ĐÃ CHỌN -->
                 <div id="music-screen" class="hidden flex-1 flex flex-col space-y-3 min-h-0">
                     <div class="flex justify-between items-center border-b border-gray-100 pb-2 gap-2 shrink-0">
@@ -945,7 +885,6 @@
                     <div id="music-list" class="flex-1 space-y-2 min-h-0 overflow-y-auto pr-1"></div>
                 </div>
             </div>
-
             <!-- CỘT PHẢI (SIDEBAR) -->
             <div id="sidebar-column" class="md:col-span-1 luxury-sidebar-panel p-3.5 sm:p-4 rounded-2xl flex flex-col justify-between gap-3 min-h-0 overflow-y-auto">
                 <div class="space-y-2.5">
@@ -998,7 +937,6 @@
             </div>
         </div>
     </div>
-
     <!-- MODAL ĐỔI MẬT KHẨU (MÃ PIN 3 SỐ) -->
     <div id="change-password-modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
         <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-sm space-y-4 text-center">
@@ -1034,7 +972,6 @@
             </div>
         </div>
     </div>
-
     <!-- MODAL LỊCH BỰ HƠN + NHÃN MỚI (THI CỬ, SỰ KIỆN, BIRTHDAY, CHILL) -->
     <div id="calendar-modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
         <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-md space-y-4 text-center">
@@ -1058,7 +995,6 @@
             </div>
         </div>
     </div>
-
     <!-- MODAL SỬA THỜI KHÓA BIỂU (1 Ô LỚN TỰ ĐỘNG GIỜ THEO CA HOẶC 2 Ô NHỎ) -->
     <div id="timetable-modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
         <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-md space-y-4">
@@ -1115,7 +1051,6 @@
             </div>
         </div>
     </div>
-
     <!-- MODAL LẮC ỐNG TRƠN XANH DƯƠNG PASTEL + QUE XĂM BẤT NGỜ TRỒI LÊN -->
     <div id="draw-modal" class="hidden fixed inset-0 bg-black/35 flex items-center justify-center p-4 z-50">
         <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-xs space-y-4 border-sky-200/80 text-center overflow-hidden">
@@ -1146,7 +1081,6 @@
             <p id="draw-sub-text" class="text-xs text-gray-400 italic">Đợi chút xem điều gì trồi lên nhé...</p>
         </div>
     </div>
-
     <!-- THÔNG BÁO TRÀN MÀN HÌNH SỰ KIỆN HÔM NAY TRONG LỊCH -->
     <div id="today-event-fullscreen" onclick="dismissTodayEventFullscreen()" class="hidden fixed inset-0 z-[60] bg-diary-bg/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center cursor-pointer select-none">
         <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-sky-200 p-7 sm:p-9 space-y-4">
@@ -1156,7 +1090,6 @@
             <p id="today-event-date-sub" class="text-xs sm:text-sm text-gray-500 font-medium"></p>
         </div>
     </div>
-
     <!-- MODAL PROFILE: THẺ LƯU BÚT NGANG -->
     <div id="profile-modal" onclick="if(event.target===this) closeProfileModal()" class="hidden fixed inset-0 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
         <div class="luxury-modal-box rounded-3xl w-full max-w-lg overflow-hidden border border-sky-200/90 shadow-2xl my-auto p-4 sm:p-5 space-y-3.5">
@@ -1177,17 +1110,14 @@
                         </button>
                     </div>
                 </div>
-
                 <!-- THÂN THẺ: ẢNH THẺ BÊN TRÁI + THÔNG TIN BÊN PHẢI + CHỮ CHÌM TLD + CON DẤU ĐỎ -->
                 <div class="tld-student-card-body">
                     <div class="tld-student-watermark">TLD</div>
-
                     <!-- KHUNG ẢNH THẺ BÊN TRÁI (BẤM TRỰC TIẾP ĐỂ TẢI ẢNH RIÊNG) -->
                     <div id="profile-avatar-frame" onclick="handleCardAvatarClick()" class="tld-student-photo-frame is-editable group" title="Bấm để tải ảnh thẻ riêng">
                         <div id="profile-avatar-render" class="w-full h-full flex items-center justify-center"></div>
                         <div id="profile-avatar-hover-hint" class="absolute inset-x-0 bottom-0 bg-slate-900/65 text-white text-[9px] font-semibold text-center py-0.5 opacity-0 group-hover:opacity-100 transition">Đổi ảnh</div>
                     </div>
-
                     <!-- CÁC DÒNG THÔNG TIN BÊN PHẢI -->
                     <div class="relative z-10 space-y-1.5 pr-9">
                         <div class="border-b border-dashed border-sky-200/90 pb-1">
@@ -1207,7 +1137,6 @@
                             <p id="id-card-zodiac-display" class="text-xs font-bold text-[#0A4D8C] truncate">Chưa cập nhật</p>
                         </div>
                     </div>
-
                     <!-- CON DẤU ĐỎ GÓC DƯỚI BÊN PHẢI -->
                     <div class="tld-student-red-seal">
                         <span>TLD</span>
@@ -1215,16 +1144,13 @@
                     </div>
                 </div>
             </div>
-
             <input type="file" id="profile-avatar-file" accept="image/*" onchange="handleCardAvatarUpload(event)" class="hidden">
-
             <!-- KHU VỰC ĐIỀN THÔNG TIN (MẶC ĐỊNH ẨN, CHỈ HIỆN KHI BẤM NÚT CÂY BÚT) -->
             <div id="profile-edit-section" class="hidden bg-slate-50/95 rounded-2xl border border-slate-200/80 p-3.5 space-y-2.5 text-left">
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-bold text-slate-700">Chỉnh sửa thông tin thẻ lưu bút</span>
                     <button type="button" onclick="saveProfileCustomization()" class="px-3.5 py-1 rounded-lg bg-[#0A4D8C] hover:bg-[#083B6B] text-white text-[11px] font-semibold transition shadow-2xs">Lưu thẻ</button>
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-semibold text-slate-500 mb-1">Lớp · Khóa</label>
@@ -1235,7 +1161,6 @@
                         <input type="text" id="profile-name-input" oninput="livePreviewStudentCard()" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-300" placeholder="Nhập họ và tên...">
                     </div>
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-semibold text-slate-500 mb-1">Ngày sinh</label>
@@ -1263,10 +1188,8 @@
                         </select>
                     </div>
                 </div>
-
                 <p id="profile-save-feedback" class="text-[11px] font-semibold text-emerald-700 h-3.5"></p>
             </div>
-
             <!-- NÚT ĐĂNG XUẤT & ĐÓNG -->
             <div class="grid grid-cols-2 gap-2 pt-0.5">
                 <button type="button" id="profile-logout-btn" onclick="logoutToEmptyGuestView()" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-semibold text-xs transition">Đăng xuất</button>
@@ -1274,7 +1197,6 @@
             </div>
         </div>
     </div>
-
     <!-- MODAL PIN (KHÔNG CÓ NÚT HỦY VÀ XÁC NHẬN) -->
     <div id="auth-modal" onclick="if(event.target===this) closeAuthModal()" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
         <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-sm space-y-4 text-center">
@@ -1287,7 +1209,6 @@
             <p id="auth-status" class="text-center text-xs text-red-500 h-4 font-medium"></p>
         </div>
     </div>
-
     <script>
         const APP_LOGO_URL = "https://cdn.phototourl.com/member/2026-11-01-4ccc1fd3-8c03-4211-b027-4f6c30fccfdc.png";
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxGfoSb6iuSYIELnXjDd6sYAhayNZT-sOhw4GqqhWrN5PmTOPvYpN5psZGFDT0WNUprwg/exec";
@@ -1334,6 +1255,7 @@
         
         let currentActiveDate = null;
         let selectedMood = null;
+        let selectedEditorBookTheme = 'sky';
         let pendingAction = null; 
         let pendingDate = null;
         let selectedCalDateKey = null;
@@ -1345,24 +1267,20 @@
         let forceEditUnlocked = false;
         let savedArchiveScrollTop = 0;
         let justOpenedDeleteOverlayAt = 0;
-
         // TRẠNG THÁI PHÁT NHẠC LIÊN TỤC
         let currentMusicItems = [];
         let currentTrackIndex = -1;
         let isContinuousPlayActive = false;
         let autoAdvanceTimer = null;
-
         // BIẾN QUẢN LÝ THÁNG ĐANG XEM TRÊN LỊCH
         let calViewYear = new Date().getFullYear();
         let calViewMonth = new Date().getMonth();
-
         const CALENDAR_TAGS = {
             exam: { label: 'Thi cử', cellClass: 'border-rose-300 bg-rose-50/60', badgeClass: 'bg-rose-100 text-rose-700' },
             event: { label: 'Sự kiện', cellClass: 'border-amber-300 bg-amber-50/60', badgeClass: 'bg-amber-100 text-amber-800' },
             birthday: { label: 'Birthday', cellClass: 'border-sky-300 bg-sky-50/70', badgeClass: 'bg-sky-100 text-sky-700' },
             chill: { label: 'Chill', cellClass: 'border-emerald-300 bg-emerald-50/60', badgeClass: 'bg-emerald-100 text-emerald-800' }
         };
-
         // KHUNG GIỜ TỰ ĐỘNG THEO TỪNG CA HỌC
         const SLOT_TIME_MAP = {
             0: '7:15 - 8:45',
@@ -1370,7 +1288,6 @@
             2: '1:15 - 2:45',
             3: '3:15 - 4:45'
         };
-
         // DỮ LIỆU MẶC ĐỊNH THỜI KHÓA BIỂU LỚP 7 (4 CA x 5 THỨ)
         const DEFAULT_TIMETABLE = [
             [
@@ -1403,7 +1320,6 @@
             ]
         ];
         let currentTtMode = 'single';
-
         const motivationalQuotes = [
             '"Hãy kiên trì từng chút một, mỗi ngày bạn viết nên một trang đời rực rỡ."',
             '"Tương lai phụ thuộc vào những gì bạn làm hôm nay."',
@@ -1413,7 +1329,10 @@
             '"Hãy tử tế với chính mình, bạn đang làm rất tốt rồi!"',
             '"Niềm tin vào bản thân là chìa khóa mở mọi cánh cửa thành công."'
         ];
-
+        function countWords(text) {
+            const trimmed = (text || '').trim();
+            return trimmed ? trimmed.split(/\s+/).length : 0;
+        }
         // BẤM BẤT KÌ CHỖ NÀO TRÊN MÀN HÌNH SẼ THOÁT CHẾ ĐỘ XÓA
         function hideAllArchiveDeleteOverlays() {
             document.querySelectorAll('.archive-delete-overlay').forEach(el => el.classList.add('hidden'));
@@ -1426,18 +1345,9 @@
             if (e.target.closest('.archive-delete-overlay')) return;
             hideAllArchiveDeleteOverlays();
         }, true);
-
         // QUẢN LÝ TRẠNG THÁI PRIVATE & NÚT "KHÓA LẠI"
         function isPrivateUnlocked() {
             return localStorage.getItem(PRIVATE_UNLOCKED_FLAG) === '1';
-        }
-        function updateLockButtonVisibility() {
-            if (!lockPrivateBtn) return;
-            if (isPrivateUnlocked()) {
-                lockPrivateBtn.classList.remove('hidden');
-            } else {
-                lockPrivateBtn.classList.add('hidden');
-            }
         }
         function handleSingleTldClick() {
             if (singleClickTimeout) clearTimeout(singleClickTimeout);
@@ -1476,46 +1386,34 @@
             goToMain();
         }
         const LOGGED_OUT_EMPTY_KEY = 'diary_logged_out_empty';
-
         function isLoggedOutGuestView() {
             return localStorage.getItem(LOGGED_OUT_EMPTY_KEY) === '1';
         }
-
         function updateLockButtonVisibility() {
+            if (lockPrivateBtn) {
+                if (isPrivateUnlocked()) lockPrivateBtn.classList.remove('hidden');
+                else lockPrivateBtn.classList.add('hidden');
+            }
             const hintEl = document.getElementById('menu-profile-role-hint');
             if (hintEl) {
                 hintEl.innerText = isLoggedOutGuestView() ? 'TK Guest' : getStoredProfileData().name;
             }
         }
-
         function toggleMoreDotsMenu(event) {
             if (event) event.stopPropagation();
             const menu = document.getElementById('more-dots-menu');
-            const colorPanel = document.getElementById('more-dots-color-panel');
             if (!menu) return;
             const willOpen = menu.classList.contains('hidden');
-            if (colorPanel) colorPanel.classList.add('hidden');
             updateLockButtonVisibility();
             if (willOpen) menu.classList.remove('hidden');
             else menu.classList.add('hidden');
         }
-
         function closeMoreDotsMenu() {
             const menu = document.getElementById('more-dots-menu');
-            const colorPanel = document.getElementById('more-dots-color-panel');
             if (menu) menu.classList.add('hidden');
-            if (colorPanel) colorPanel.classList.add('hidden');
         }
-
-        function toggleColorPickerInMenu() {
-            const colorPanel = document.getElementById('more-dots-color-panel');
-            if (!colorPanel) return;
-            colorPanel.classList.toggle('hidden');
-        }
-
         const PROFILE_DATA_KEY = 'diary_user_profile_card';
         let draftCardAvatar = { type: 'logo', dataUrl: '' };
-
         function getZodiacByDateStr(dateStr) {
             if (!dateStr) return '';
             const parts = dateStr.split('-');
@@ -1536,14 +1434,12 @@
             if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return '♒ Bảo Bình (20/1 - 18/2)';
             return '♓ Song Ngư (19/2 - 20/3)';
         }
-
         function formatDobDisplay(dateStr) {
             if (!dateStr) return 'Chưa cập nhật';
             const parts = dateStr.split('-');
             if (parts.length !== 3) return dateStr;
             return `${parts[2]}/${parts[1]}/${parts[0]}`;
         }
-
         function getStoredProfileData() {
             try {
                 const raw = localStorage.getItem(PROFILE_DATA_KEY);
@@ -1567,16 +1463,13 @@
                 };
             }
         }
-
         function renderStudentCardAvatar(avatarObj, isGuest = false) {
             const container = document.getElementById('profile-avatar-render');
             if (!container) return;
-
             if (isGuest) {
                 container.innerHTML = `<div class="w-full h-full bg-slate-100 flex flex-col items-center justify-center text-slate-500"><span class="text-2xl font-extrabold">G</span><span class="text-[9px] font-semibold uppercase tracking-wider mt-0.5">GUEST</span></div>`;
                 return;
             }
-
             const av = avatarObj || { type: 'logo', dataUrl: '' };
             if (av.type === 'upload' && av.dataUrl) {
                 container.innerHTML = `<img src="${av.dataUrl}" alt="Ảnh thẻ lưu bút" class="w-full h-full object-cover">`;
@@ -1584,7 +1477,6 @@
                 container.innerHTML = `<div class="w-full h-full bg-white flex flex-col items-center justify-center p-2"><img src="${APP_LOGO_URL}" alt="Logo TLD" class="w-14 h-14 object-contain"><span class="text-[9px] font-extrabold text-[#0E427C] tracking-widest uppercase mt-1">TLD</span></div>`;
             }
         }
-
         function handleCardAvatarClick() {
             if (isLoggedOutGuestView()) return;
             const input = document.getElementById('profile-avatar-file');
@@ -1593,7 +1485,6 @@
                 input.click();
             }
         }
-
         function handleCardAvatarUpload(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
@@ -1620,7 +1511,6 @@
             };
             reader.readAsDataURL(file);
         }
-
         function toggleProfileEditPanel() {
             if (isLoggedOutGuestView()) return;
             const editSection = document.getElementById('profile-edit-section');
@@ -1631,30 +1521,25 @@
                 if (nameInput) nameInput.focus();
             }
         }
-
         function livePreviewStudentCard() {
             if (isLoggedOutGuestView()) return;
             const classInput = document.getElementById('profile-class-input');
             const nameInput = document.getElementById('profile-name-input');
             const dobInput = document.getElementById('profile-dob-input');
             const zodiacSelect = document.getElementById('profile-zodiac-select');
-
             const classVal = (classInput ? classInput.value : '').trim() || '7/8 · K2026';
             const nameVal = (nameInput ? nameInput.value : '').trim() || 'Trần Linh Đan';
             const dobVal = dobInput ? dobInput.value : '';
             const effectiveZodiac = (zodiacSelect && zodiacSelect.value) ? zodiacSelect.value : (getZodiacByDateStr(dobVal) || 'Chưa cập nhật');
-
             const classDisplay = document.getElementById('id-card-class-display');
             const nameEl = document.getElementById('profile-display-name');
             const dobDisplay = document.getElementById('id-card-dob-display');
             const zodiacDisplay = document.getElementById('id-card-zodiac-display');
-
             if (classDisplay) classDisplay.innerText = classVal;
             if (nameEl) nameEl.innerText = nameVal;
             if (dobDisplay) dobDisplay.innerText = formatDobDisplay(dobVal);
             if (zodiacDisplay) zodiacDisplay.innerText = effectiveZodiac;
         }
-
         function syncZodiacPreviewFromDob() {
             const dobInput = document.getElementById('profile-dob-input');
             const zodiacSelect = document.getElementById('profile-zodiac-select');
@@ -1669,18 +1554,15 @@
             }
             livePreviewStudentCard();
         }
-
         function saveProfileCustomization() {
             const classInput = document.getElementById('profile-class-input');
             const nameInput = document.getElementById('profile-name-input');
             const dobInput = document.getElementById('profile-dob-input');
             const zodiacSelect = document.getElementById('profile-zodiac-select');
-
             const classVal = (classInput ? classInput.value : '').trim() || '7/8 · K2026';
             const nameVal = (nameInput ? nameInput.value : '').trim() || 'Trần Linh Đan';
             const dobVal = dobInput ? dobInput.value : '';
             const chosenZodiac = (zodiacSelect && zodiacSelect.value) ? zodiacSelect.value : getZodiacByDateStr(dobVal);
-
             localStorage.setItem(PROFILE_DATA_KEY, JSON.stringify({
                 classCohort: classVal,
                 name: nameVal,
@@ -1700,13 +1582,11 @@
                 }, 450);
             }
         }
-
         function openProfileModalFromMenu() {
             closeMoreDotsMenu();
             const isGuest = isLoggedOutGuestView();
             const profile = getStoredProfileData();
             draftCardAvatar = profile.avatar ? { ...profile.avatar } : { type: 'logo', dataUrl: '' };
-
             const badgeEl = document.getElementById('profile-account-badge');
             const pencilBtn = document.getElementById('profile-edit-pencil-btn');
             const classDisplay = document.getElementById('id-card-class-display');
@@ -1723,10 +1603,8 @@
             const zodiacSelect = document.getElementById('profile-zodiac-select');
             const editSection = document.getElementById('profile-edit-section');
             const fb = document.getElementById('profile-save-feedback');
-
             if (fb) fb.innerText = '';
             if (editSection) editSection.classList.add('hidden');
-
             if (isGuest) {
                 if (badgeEl) badgeEl.innerText = 'TK Guest';
                 if (pencilBtn) pencilBtn.classList.add('hidden');
@@ -1752,23 +1630,19 @@
                 if (hoverHint) hoverHint.classList.remove('hidden');
                 if (logoutBtn) logoutBtn.classList.remove('hidden');
                 if (closeBtn) closeBtn.classList.remove('col-span-2');
-
                 if (classInput) classInput.value = profile.classCohort || '7/8 · K2026';
                 if (nameInput) nameInput.value = profile.name;
                 if (dobInput) dobInput.value = profile.dob;
                 if (zodiacSelect) zodiacSelect.value = profile.zodiac || '';
                 syncZodiacPreviewFromDob();
             }
-
             const modal = document.getElementById('profile-modal');
             if (modal) modal.classList.remove('hidden');
         }
-
         function closeProfileModal() {
             const modal = document.getElementById('profile-modal');
             if (modal) modal.classList.add('hidden');
         }
-
         function logoutToEmptyGuestView() {
             closeProfileModal();
             const currentBundle = collectLocalBackupObject();
@@ -1783,11 +1657,6 @@
             refreshActiveViewsAfterSync();
             goToMain();
         }
-
-        function lockIntoFreshMode() {
-            logoutToEmptyGuestView();
-        }
-
         // TẠO ICON MÀN HÌNH CHÍNH IOS / ANDROID CÓ NỀN TRẮNG + DỰ PHÒNG CHỐNG LỖI CORS
         function applyWhiteBackgroundHomeIcon() {
             const appleIconLink = document.getElementById('apple-home-icon');
@@ -1831,7 +1700,6 @@
             img.onerror = drawFallbackWhiteIcon;
             img.src = APP_LOGO_URL;
         }
-
         function resetScrollPositions(elements = []) {
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
             elements.forEach(el => {
@@ -1841,13 +1709,11 @@
                 }
             });
         }
-
         function setSyncBadge(text, colorClass = 'text-gray-400') {
             if (!syncStatusBadge) return;
             syncStatusBadge.innerText = text;
             syncStatusBadge.className = `text-[11px] cursor-pointer hover:text-diary-blue transition ${colorClass}`;
         }
-
         function collectLocalBackupObject() {
             const data = {};
             BACKUP_KEYS.forEach(key => {
@@ -1862,7 +1728,6 @@
             });
             return data;
         }
-
         function applyBackupObjectToLocal(sourceData) {
             if (!sourceData || typeof sourceData !== 'object') return 0;
             let count = 0;
@@ -1875,7 +1740,6 @@
             });
             return count;
         }
-
         function refreshActiveViewsAfterSync() {
             applySavedBookTheme();
             if (!mainScreen.classList.contains('hidden')) loadCurrentWeekDiary();
@@ -1884,7 +1748,6 @@
             if (!timetableScreen.classList.contains('hidden')) renderTimetable();
             if (!musicScreen.classList.contains('hidden')) renderMusicList(true);
         }
-
         // CHỈ ĐỒNG BỘ DRIVE KHI ĐANG Ở GIAO DIỆN PRIVATE
         async function pullFromCloudSync(showManualFeedback = false) {
             if (!SCRIPT_URL || isSyncingFromCloud) return;
@@ -1915,7 +1778,6 @@
                 isSyncingFromCloud = false;
             }
         }
-
         function pushToCloudSync() {
             if (!SCRIPT_URL || !isPrivateUnlocked()) return;
             setSyncBadge('Đang lưu Drive...', 'text-diary-blue');
@@ -1937,7 +1799,6 @@
                 setSyncBadge('Lưu máy (chờ mạng)', 'text-amber-600');
             });
         }
-
         let lastMoodTapTime = 0;
         function triggerForceEditOldEntry() {
             if (!currentActiveDate) return;
@@ -1947,7 +1808,6 @@
             pendingDate = currentActiveDate;
             showAuthModal('Nhập mã PIN');
         }
-
         window.addEventListener('DOMContentLoaded', () => {
             if (viewMood) {
                 viewMood.addEventListener('touchend', (e) => {
@@ -1975,7 +1835,6 @@
                 }, 500);
             }, 1000);
         });
-
         // ĐỔI MẬT KHẨU (MÃ PIN 3 SỐ)
         function openChangePasswordModal() {
             document.querySelectorAll('.old-pin, .new-pin, .confirm-pin').forEach(el => el.value = '');
@@ -2024,7 +1883,6 @@
             closeChangePasswordModal();
             alert('Đã đổi mã PIN thành công!');
         }
-
         function exportBackupJson() {
             const payload = {
                 app: 'tld',
@@ -2048,7 +1906,6 @@
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-
         function triggerImportBackupJson() {
             const input = document.getElementById('backup-file-input');
             if (input) {
@@ -2056,7 +1913,6 @@
                 input.click();
             }
         }
-
         function handleImportBackupFile(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
@@ -2088,7 +1944,6 @@
             };
             reader.readAsText(file, 'utf-8');
         }
-
         function isEntryExpiredForEdit(dateStr) {
             if (!dateStr) return false;
             const entryDateObj = new Date(dateStr + 'T00:00:00');
@@ -2097,14 +1952,12 @@
             const diffDays = Math.floor((todayObj.getTime() - entryDateObj.getTime()) / (1000 * 60 * 60 * 24));
             return diffDays > 7;
         }
-
         function handleSpotifyKey(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 entryContent.focus();
             }
         }
-
         function handleArchiveSearchKey(e) {
             if (e.key === 'Enter') {
                 let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
@@ -2121,7 +1974,6 @@
                 if (dates.length > 0) openView(dates[0], false);
             }
         }
-
         function exportToGoogleDocs() {
             if (!currentActiveDate) return;
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
@@ -2160,12 +2012,10 @@
                 btn.disabled = false;
             });
         }
-
         function getRandomQuote() {
             const randomIndex = Math.floor(Math.random() * motivationalQuotes.length);
             dailyQuoteEl.innerText = motivationalQuotes[randomIndex];
         }
-
         function setActiveMenu(menuId) {
             document.querySelectorAll('.menu-btn').forEach(btn => {
                 btn.classList.remove('bg-[#53D2DC]/10', 'border-[#53D2DC]', 'text-[#53D2DC]', 'font-bold', 'shadow-sm');
@@ -2179,7 +2029,6 @@
                 }
             }
         }
-
         function moveToNext(el, boxNum) {
             if (el.value.length === 1 && boxNum < 3) document.querySelectorAll('.pin-box')[boxNum].focus();
             if (boxNum === 3 && el.value.length === 1) handleUnlock();
@@ -2202,7 +2051,6 @@
         function clearPins(selector) {
             document.querySelectorAll(selector).forEach(b => b.value = '');
         }
-
         function getSpotifyEmbedUrl(url) {
             if (!url) return '';
             try {
@@ -2211,7 +2059,6 @@
             } catch (e) {}
             return '';
         }
-
         function getSongTitleForEntry(spotifyUrl) {
             const autoCache = JSON.parse(localStorage.getItem('diary_auto_song_titles')) || {};
             if (spotifyUrl && autoCache[spotifyUrl] && autoCache[spotifyUrl].trim()) {
@@ -2219,7 +2066,6 @@
             }
             return spotifyUrl ? 'Nhạc Spotify' : 'Bài hát';
         }
-
         async function resolveDefaultSpotifyTitles(musicItems) {
             const autoCache = JSON.parse(localStorage.getItem('diary_auto_song_titles')) || {};
             let updated = false;
@@ -2245,7 +2091,6 @@
                 }
             }
         }
-
         function stopContinuousPlay() {
             isContinuousPlayActive = false;
             if (autoAdvanceTimer) {
@@ -2258,7 +2103,6 @@
                 btn.className = 'px-3 py-1 bg-spotify-green text-white rounded-xl text-xs font-semibold hover:opacity-90 transition';
             }
         }
-
         function toggleContinuousPlay() {
             const playable = currentMusicItems.filter(m => Boolean(getSpotifyEmbedUrl(m.spotifyUrl)));
             if (playable.length === 0) {
@@ -2276,7 +2120,6 @@
             const startIndex = currentTrackIndex >= 0 ? currentTrackIndex : 0;
             playTrackAtIndex(startIndex);
         }
-
         function scheduleAutoNextTrack() {
             if (autoAdvanceTimer) {
                 clearTimeout(autoAdvanceTimer);
@@ -2289,7 +2132,6 @@
                 }
             }, 210000);
         }
-
         function playTrackAtIndex(index) {
             if (!currentMusicItems.length) return;
             const total = currentMusicItems.length;
@@ -2313,21 +2155,18 @@
                 scheduleAutoNextTrack();
             }
         }
-
         function playNextTrack(keepContinuous = false) {
             if (!keepContinuous) stopContinuousPlay();
             if (!currentMusicItems.length) return;
             const nextIdx = currentTrackIndex >= 0 ? currentTrackIndex + 1 : 0;
             playTrackAtIndex(nextIdx);
         }
-
         function playPreviousTrack() {
             stopContinuousPlay();
             if (!currentMusicItems.length) return;
             const prevIdx = currentTrackIndex >= 0 ? currentTrackIndex - 1 : 0;
             playTrackAtIndex(prevIdx);
         }
-
         function showMusicScreen() {
             mainScreen.classList.add('hidden');
             viewScreen.classList.add('hidden');
@@ -2340,7 +2179,6 @@
             renderMusicList(true);
             resetScrollPositions([document.getElementById('music-list')]);
         }
-
         function renderMusicList(shouldFetchDefaultNames = true) {
             const listEl = document.getElementById('music-list');
             const badgeEl = document.getElementById('music-count-badge');
@@ -2392,7 +2230,6 @@
                 resolveDefaultSpotifyTitles(musicItems);
             }
         }
-
         function handleUnlock() {
             let enteredPin = getPinValue('.pin-box');
             if (enteredPin.length < 3) { alert('Vui lòng nhập đủ 3 chữ số mã PIN!'); return; }
@@ -2420,28 +2257,23 @@
                 }
             }
         }
-
         const TODAY_EVENT_SHOWN_DATE_KEY = 'diary_today_event_shown_date';
-
         function checkAndShowTodayCalendarBanner(forceShow = false) {
             const now = new Date();
             const todayKey = now.toLocaleDateString('en-CA');
             const modeKey = isPrivateUnlocked() ? `${todayKey}_private` : `${todayKey}_public`;
             if (!forceShow && localStorage.getItem(TODAY_EVENT_SHOWN_DATE_KEY) === modeKey) return;
-
             const calData = JSON.parse(localStorage.getItem('diary_calendar_data')) || {};
             const dayData = getEffectiveCalendarDayData(calData, todayKey);
             const noteText = (dayData.note || '').trim();
             const tagKey = dayData.tag || '';
             if (!noteText && !tagKey) return;
-
             localStorage.setItem(TODAY_EVENT_SHOWN_DATE_KEY, modeKey);
             const overlay = document.getElementById('today-event-fullscreen');
             const emojiEl = document.getElementById('today-event-emoji');
             const badgeEl = document.getElementById('today-event-tag-badge');
             const titleEl = document.getElementById('today-event-title');
             const dateSubEl = document.getElementById('today-event-date-sub');
-
             const isBirthday = (tagKey === 'birthday');
             if (isBirthday) {
                 emojiEl.innerText = '🎂';
@@ -2449,7 +2281,6 @@
             } else {
                 emojiEl.classList.add('hidden');
             }
-
             const tagInfo = CALENDAR_TAGS[tagKey] || null;
             if (tagInfo) {
                 badgeEl.innerText = tagInfo.label;
@@ -2458,17 +2289,14 @@
             } else {
                 badgeEl.classList.add('hidden');
             }
-
             titleEl.innerText = noteText || (tagInfo ? `Hôm nay là ${tagInfo.label}` : 'Sự kiện hôm nay');
             dateSubEl.innerText = `Hôm nay · ${now.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' })}`;
             overlay.classList.remove('hidden');
         }
-
         function dismissTodayEventFullscreen() {
             const overlay = document.getElementById('today-event-fullscreen');
             if (overlay) overlay.classList.add('hidden');
         }
-
         document.addEventListener('keydown', (e) => {
             const overlay = document.getElementById('today-event-fullscreen');
             if (overlay && !overlay.classList.contains('hidden')) {
@@ -2488,7 +2316,6 @@
                 }
             }
         });
-
         // Hỗ trợ vuốt trái / phải trên trang sổ (iPad / cảm ứng) để lật trang
         (function initDiaryPageSwipe() {
             let touchStartX = 0;
@@ -2505,12 +2332,11 @@
                 const dx = e.changedTouches[0].clientX - touchStartX;
                 const dy = e.changedTouches[0].clientY - touchStartY;
                 if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-                    if (dx < 0) flipToAdjacentEntry(1);  // Vuốt sang trái -> lật tới trang sau
-                    else flipToAdjacentEntry(-1);        // Vuốt sang phải -> lật về trang trước
+                    if (dx < 0) flipToAdjacentEntry(1);
+                    else flipToAdjacentEntry(-1);
                 }
             }, { passive: true });
         })();
-
         function goToMain() {
             lockScreen.classList.add('hidden');
             appContainer.classList.remove('hidden');
@@ -2529,7 +2355,6 @@
             resetScrollPositions([diaryList]);
             checkAndShowTodayCalendarBanner(false);
         }
-
         function updateLiveClockPill() {
             const el = document.getElementById('live-clock-pill');
             if (!el) return;
@@ -2541,7 +2366,6 @@
             const ss = String(now.getSeconds()).padStart(2, '0');
             el.innerText = `${dd}/${mm} · ${hh}:${min}:${ss}`;
         }
-
         function getCurrentWeekRange() {
             let now = new Date();
             let day = now.getDay();
@@ -2553,7 +2377,6 @@
             sunday.setHours(23, 59, 59, 999);
             return { monday, sunday };
         }
-
         function loadCurrentWeekDiary() {
             diaryList.innerHTML = '';
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
@@ -2573,7 +2396,6 @@
             }
             weekDates.forEach(date => renderDiaryItem(date, entries[date], diaryList));
         }
-
         // KHO TÀNG KÝ ỨC: CHỈ HIỆN NGÀY VÀ EMOJI MẶT, NHẤN GIỮ ĐỂ HIỆN NÚT XÓA
         function renderArchiveTile(date, entryData, container) {
             let moodIcon = (typeof entryData === 'object' && entryData !== null && entryData.mood) ? entryData.mood : '🙂';
@@ -2635,7 +2457,6 @@
             tile.appendChild(delBtn);
             container.appendChild(tile);
         }
-
         function loadArchiveList() {
             archiveList.innerHTML = '';
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
@@ -2677,7 +2498,6 @@
                 archiveList.appendChild(groupDiv);
             });
         }
-
         function renderDiaryItem(date, entryData, container) {
             let moodIcon = (typeof entryData === 'object' && entryData !== null && entryData.mood) ? entryData.mood : '';
             let hasMusic = (typeof entryData === 'object' && entryData.spotify) ? '🎵 ' : '';
@@ -2705,7 +2525,6 @@
             `;
             container.appendChild(div);
         }
-
         function startDrawMemoryEffect() {
             if (isDrawingMemory) return;
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
@@ -2766,7 +2585,6 @@
                 }, 950);
             }, 1750);
         }
-
         function checkLastWeekMemory(dateStr) {
             const box = document.getElementById('last-week-memory-box');
             const titleEl = document.getElementById('last-week-memory-title');
@@ -2794,7 +2612,6 @@
             }
             box.classList.add('hidden');
         }
-
         function setMood(mood) {
             selectedMood = mood;
             document.querySelectorAll('.mood-btn').forEach(btn => {
@@ -2806,56 +2623,42 @@
             selectedMood = null;
             document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('bg-gray-200', 'ring-2', 'ring-diary-blue/50'));
         }
-
-        let isFlippingPage = false;
-
-        function getSortedEntryDates() {
-            const entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
-            return Object.keys(entries).sort(); // Thứ tự thời gian tăng dần: trái = bài trước đó, phải = bài sau đó
-        }
-
-        let isQuietReadingMode = false;
-
-        const BOOK_THEME_SWATCHES = {
-            sky: { bg: '#B9DDF0', border: '#38BDF8' },
-            bluehour: { bg: '#7E9FC4', border: '#475569' },
-            ivory: { bg: '#E3D7BF', border: '#D97706' },
-            mint: { bg: '#B4DDD2', border: '#0D9488' }
-        };
-
-        function updateActiveThemeIndicator(chosen) {
-            const indicator = document.getElementById('active-book-theme-dot');
-            if (!indicator) return;
-            const sw = BOOK_THEME_SWATCHES[chosen] || BOOK_THEME_SWATCHES.sky;
-            indicator.style.backgroundColor = sw.bg;
-            indicator.style.borderColor = sw.border;
-        }
-
-        function setBookTheme(themeName, shouldSync = true) {
+        function setEditorBookTheme(themeName) {
             const validThemes = ['sky', 'bluehour', 'ivory', 'mint'];
-            const chosen = validThemes.includes(themeName) ? themeName : 'sky';
-            const shell = document.getElementById('diary-hardcover-shell');
-            if (shell) {
-                validThemes.forEach(t => shell.classList.remove('theme-' + t));
-                shell.classList.add('theme-' + chosen);
-            }
-            updateActiveThemeIndicator(chosen);
-            document.querySelectorAll('.book-theme-dot').forEach(dot => {
-                if (dot.getAttribute('data-book-theme') === chosen) {
+            selectedEditorBookTheme = validThemes.includes(themeName) ? themeName : 'sky';
+            document.querySelectorAll('.editor-theme-dot').forEach(dot => {
+                if (dot.getAttribute('data-editor-theme') === selectedEditorBookTheme) {
                     dot.classList.add('ring-2', 'ring-diary-blue', 'scale-110');
                 } else {
                     dot.classList.remove('ring-2', 'ring-diary-blue', 'scale-110');
                 }
             });
+        }
+        let isFlippingPage = false;
+        function getSortedEntryDates() {
+            const entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
+            return Object.keys(entries).sort();
+        }
+        let isQuietReadingMode = false;
+        function applyHardcoverShellTheme(themeName) {
+            const validThemes = ['sky', 'bluehour', 'ivory', 'mint'];
+            const chosen = validThemes.includes(themeName) ? themeName : 'sky';
+            const shell = document.getElementById('diary-hardcover-shell');
+            if (!shell) return;
+            validThemes.forEach(t => shell.classList.remove('theme-' + t));
+            shell.classList.add('theme-' + chosen);
+        }
+        function setBookTheme(themeName, shouldSync = true) {
+            const validThemes = ['sky', 'bluehour', 'ivory', 'mint'];
+            const chosen = validThemes.includes(themeName) ? themeName : 'sky';
+            applyHardcoverShellTheme(chosen);
             localStorage.setItem('diary_book_theme', chosen);
             if (shouldSync) pushToCloudSync();
         }
-
         function applySavedBookTheme() {
             const saved = localStorage.getItem('diary_book_theme') || 'sky';
-            setBookTheme(saved, false);
+            applyHardcoverShellTheme(saved);
         }
-
         function toggleQuietReadingMode(forceState = null) {
             isQuietReadingMode = (forceState !== null) ? Boolean(forceState) : !isQuietReadingMode;
             const appShell = document.getElementById('app-container');
@@ -2873,7 +2676,6 @@
                 if (label) label.innerText = 'Đọc chậm';
             }
         }
-
         function updateBookNavigationState(date) {
             const sortedDates = getSortedEntryDates();
             const idx = sortedDates.indexOf(date);
@@ -2891,7 +2693,6 @@
                 exLibrisNo.innerText = `NO. ${numStr}`;
             }
         }
-
         function playPageTurnSound() {
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2923,14 +2724,12 @@
                 setTimeout(() => ctx.close(), 300);
             } catch (e) {}
         }
-
         function flipToAdjacentEntry(direction) {
             if (isFlippingPage || !currentActiveDate) return;
             const sortedDates = getSortedEntryDates();
             const currentIdx = sortedDates.indexOf(currentActiveDate);
             const targetIdx = currentIdx + direction;
             if (targetIdx < 0 || targetIdx >= sortedDates.length) return;
-
             const targetDate = sortedDates[targetIdx];
             const bookPage = document.getElementById('diary-book-page');
             const flyingLeaf = document.getElementById('diary-flying-leaf');
@@ -2938,20 +2737,17 @@
                 openView(targetDate, false);
                 return;
             }
-
             isFlippingPage = true;
             playPageTurnSound();
             bookPage.classList.remove('page-flip-next-out', 'page-flip-next-in', 'page-flip-prev-out', 'page-flip-prev-in');
             const outClass = direction > 0 ? 'page-flip-next-out' : 'page-flip-prev-out';
             const inClass = direction > 0 ? 'page-flip-next-in' : 'page-flip-prev-in';
             bookPage.classList.add(outClass);
-
             if (flyingLeaf) {
                 flyingLeaf.classList.remove('hidden', 'animate-leaf-next', 'animate-leaf-prev');
                 void flyingLeaf.offsetWidth;
                 flyingLeaf.classList.add(direction > 0 ? 'animate-leaf-next' : 'animate-leaf-prev');
             }
-
             setTimeout(() => {
                 openView(targetDate, false);
                 bookPage.classList.remove(outClass);
@@ -2966,7 +2762,6 @@
                 }, 280);
             }, 210);
         }
-
         function openView(date, isRandom = false) {
             currentActiveDate = date;
             forceEditUnlocked = false;
@@ -2986,9 +2781,13 @@
             
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
             let entryData = entries[date];
-            let contentText = typeof entryData === 'object' ? entryData.content : entryData;
-            let moodIcon = (typeof entryData === 'object' && entryData.mood) ? entryData.mood : '';
-            let spotifyUrl = (typeof entryData === 'object' && entryData.spotify) ? entryData.spotify : '';
+            let contentText = typeof entryData === 'object' && entryData !== null ? (entryData.content || '') : (entryData || '');
+            let moodIcon = (typeof entryData === 'object' && entryData !== null && entryData.mood) ? entryData.mood : '';
+            let spotifyUrl = (typeof entryData === 'object' && entryData !== null && entryData.spotify) ? entryData.spotify : '';
+            let entryTheme = (typeof entryData === 'object' && entryData !== null && entryData.bookTheme)
+                ? entryData.bookTheme
+                : (localStorage.getItem('diary_book_theme') || 'sky');
+            applyHardcoverShellTheme(entryTheme);
             
             let dateObj = new Date(date + 'T00:00:00');
             let formattedDate = dateObj.toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
@@ -2996,6 +2795,10 @@
             viewMood.innerText = moodIcon || '🙂';
             viewDateTitle.innerText = `Ngày ${formattedDate}`;
             viewContent.innerText = contentText || 'Không có nội dung.';
+            const viewWordCountEl = document.getElementById('view-word-count');
+            if (viewWordCountEl) {
+                viewWordCountEl.innerText = `${countWords(contentText)} từ`;
+            }
             updateBookNavigationState(date);
             resetScrollPositions([viewContent]);
             const editBtn = document.getElementById('view-edit-btn');
@@ -3028,9 +2831,9 @@
                 spotifyIframe.src = '';
             }
         }
-
         function closeViewScreen() {
             if (isQuietReadingMode) toggleQuietReadingMode(false);
+            applySavedBookTheme();
             viewScreen.classList.add('hidden');
             if (previousScreen === 'archive-screen') {
                 archiveScreen.classList.remove('hidden');
@@ -3044,7 +2847,6 @@
                 resetScrollPositions([diaryList]);
             }
         }
-
         function switchToEditFromView() { requestEdit(currentActiveDate); }
         function requestEdit(date) {
             if (isEntryExpiredForEdit(date)) {
@@ -3096,7 +2898,6 @@
                 document.querySelectorAll('.auth-pin')[0].focus();
             }
         }
-
         function openNewEditorForDate(targetDateStr) {
             mainScreen.classList.add('hidden');
             archiveScreen.classList.add('hidden');
@@ -3112,22 +2913,23 @@
             checkLastWeekMemory(chosenDate);
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
             let entryData = entries[chosenDate];
+            const defaultTheme = localStorage.getItem('diary_book_theme') || 'sky';
             if (entryData && typeof entryData === 'object') {
                 entryContent.value = entryData.content || '';
                 spotifyLinkInput.value = entryData.spotify || '';
                 if (entryData.mood) setMood(entryData.mood); else clearMoodSelection();
+                setEditorBookTheme(entryData.bookTheme || defaultTheme);
             } else {
                 entryContent.value = entryData || '';
                 clearMoodSelection();
+                setEditorBookTheme(defaultTheme);
             }
             updateEditorWordCount();
             resetScrollPositions([entryContent]);
         }
-
         function openNewEditor() {
             openNewEditorForDate(new Date().toLocaleDateString('en-CA'));
         }
-
         function openEdit(date, bypassExpiry = false) {
             if (!bypassExpiry && !forceEditUnlocked && isEntryExpiredForEdit(date)) {
                 alert('Bài nhật ký này đã quá 7 ngày nên không thể chỉnh sửa nữa.');
@@ -3144,40 +2946,43 @@
             checkLastWeekMemory(date);
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
             let entryData = entries[date];
+            const defaultTheme = localStorage.getItem('diary_book_theme') || 'sky';
             if (entryData && typeof entryData === 'object') {
                 entryContent.value = entryData.content || '';
                 spotifyLinkInput.value = entryData.spotify || '';
                 if (entryData.mood) setMood(entryData.mood); else clearMoodSelection();
+                setEditorBookTheme(entryData.bookTheme || defaultTheme);
             } else {
                 entryContent.value = entryData || '';
                 spotifyLinkInput.value = '';
                 clearMoodSelection();
+                setEditorBookTheme(defaultTheme);
             }
             updateEditorWordCount();
             resetScrollPositions([entryContent]);
         }
-
         function updateEditorWordCount() {
             const countEl = document.getElementById('editor-word-count');
             if (!countEl || !entryContent) return;
-            const text = entryContent.value.trim();
-            const words = text ? text.split(/\s+/).length : 0;
-            countEl.innerText = `${words} từ`;
+            countEl.innerText = `${countWords(entryContent.value)} từ`;
         }
-
         function saveEntry() {
             let dateVal = entryDate.value;
             let contentVal = entryContent.value;
             let spotifyVal = spotifyLinkInput.value.trim();
             if (!dateVal) { alert('Vui lòng chọn ngày!'); return; }
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
-            entries[dateVal] = { content: contentVal, mood: selectedMood || '', spotify: spotifyVal };
+            entries[dateVal] = {
+                content: contentVal,
+                mood: selectedMood || '',
+                spotify: spotifyVal,
+                bookTheme: selectedEditorBookTheme || 'sky'
+            };
             localStorage.setItem('diary_entries', JSON.stringify(entries));
             pushToCloudSync();
             saveStatus.innerText = 'Đã lưu thành công!';
             setTimeout(() => { editorScreen.classList.add('hidden'); openView(dateVal, false); }, 800);
         }
-
         function executeDelete(date) {
             if (confirm(`Bạn có chắc chắn muốn xóa bài nhật ký ngày ${date} không?`)) {
                 let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
@@ -3191,7 +2996,6 @@
                 }
             }
         }
-
         function showArchiveScreen() {
             mainScreen.classList.add('hidden');
             viewScreen.classList.add('hidden');
@@ -3205,7 +3009,6 @@
             loadArchiveList();
             resetScrollPositions([archiveList]);
         }
-
         function showCalendarScreen() {
             mainScreen.classList.add('hidden');
             viewScreen.classList.add('hidden');
@@ -3218,7 +3021,6 @@
             renderCalendar();
             resetScrollPositions([document.getElementById('calendar-grid')]);
         }
-
         function changeCalendarMonth(delta) {
             calViewMonth += delta;
             if (calViewMonth < 0) {
@@ -3230,14 +3032,12 @@
             }
             renderCalendar();
         }
-
         function resetCalendarToToday() {
             const now = new Date();
             calViewYear = now.getFullYear();
             calViewMonth = now.getMonth();
             renderCalendar();
         }
-
         function renderCalendar() {
             const grid = document.getElementById('calendar-grid');
             grid.innerHTML = '';
@@ -3278,7 +3078,6 @@
                 grid.appendChild(cell);
             }
         }
-
         function selectCalendarTag(tag) {
             selectedCalTag = (selectedCalTag === tag) ? '' : tag;
             updateCalendarTagUI();
@@ -3294,7 +3093,7 @@
         }
         function getEffectiveCalendarDayData(calData, dateKey) {
             if (calData[dateKey]) return calData[dateKey];
-            const monthDaySuffix = dateKey.slice(4); // "-MM-DD"
+            const monthDaySuffix = dateKey.slice(4);
             const allKeys = Object.keys(calData).sort();
             for (let i = 0; i < allKeys.length; i++) {
                 const k = allKeys[i];
@@ -3304,7 +3103,6 @@
             }
             return {};
         }
-
         function openCalendarDayModal(dateKey, event) {
             event.stopPropagation();
             selectedCalDateKey = dateKey;
@@ -3322,17 +3120,15 @@
         function saveCalendarDayData() {
             let noteVal = document.getElementById('calendar-note-input').value.trim();
             let calData = JSON.parse(localStorage.getItem('diary_calendar_data')) || {};
-            const monthDaySuffix = selectedCalDateKey.slice(4); // "-MM-DD"
+            const monthDaySuffix = selectedCalDateKey.slice(4);
             if (!noteVal && !selectedCalTag) {
                 delete calData[selectedCalDateKey];
-                // Nếu ngày này từng có nhãn birthday lặp lại ở năm khác thì xóa luôn để tránh tự hiện lại
                 Object.keys(calData).forEach(k => {
                     if (k.endsWith(monthDaySuffix) && calData[k] && calData[k].tag === 'birthday') {
                         delete calData[k];
                     }
                 });
             } else {
-                // Nếu đổi từ birthday sang nhãn khác, dọn các bản birthday cũ cùng ngày/tháng để tránh ghi đè
                 if (selectedCalTag !== 'birthday') {
                     Object.keys(calData).forEach(k => {
                         if (k !== selectedCalDateKey && k.endsWith(monthDaySuffix) && calData[k] && calData[k].tag === 'birthday') {
@@ -3340,7 +3136,6 @@
                         }
                     });
                 } else {
-                    // Đồng bộ nội dung birthday mới nhất cho các bản birthday cùng ngày/tháng
                     Object.keys(calData).forEach(k => {
                         if (k !== selectedCalDateKey && k.endsWith(monthDaySuffix) && calData[k] && calData[k].tag === 'birthday') {
                             calData[k] = { note: noteVal, tag: 'birthday' };
@@ -3354,7 +3149,6 @@
             closeCalendarModal();
             renderCalendar();
         }
-
         function getTimetableData() {
             let saved = localStorage.getItem('diary_timetable_data');
             if (!saved) {
