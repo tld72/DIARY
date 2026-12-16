@@ -2680,13 +2680,7 @@
             playTrackAtIndex(prevIdx);
         }
         function showMusicScreen() {
-            mainScreen.classList.add('hidden');
-            viewScreen.classList.add('hidden');
-            editorScreen.classList.add('hidden');
-            archiveScreen.classList.add('hidden');
-            calendarScreen.classList.add('hidden');
-            timetableScreen.classList.add('hidden');
-            musicScreen.classList.remove('hidden');
+            hideAllMainScreensExcept(musicScreen);
             setActiveMenu('nav-music');
             renderMusicList(true);
             resetScrollPositions([document.getElementById('music-list')]);
@@ -2852,13 +2846,7 @@
         function goToMain() {
             lockScreen.classList.add('hidden');
             appContainer.classList.remove('hidden');
-            viewScreen.classList.add('hidden');
-            editorScreen.classList.add('hidden');
-            archiveScreen.classList.add('hidden');
-            calendarScreen.classList.add('hidden');
-            timetableScreen.classList.add('hidden');
-            musicScreen.classList.add('hidden');
-            mainScreen.classList.remove('hidden');
+            hideAllMainScreensExcept(mainScreen);
             previousScreen = 'main-screen';
             setActiveMenu(null);
             updateLockButtonVisibility();
@@ -3394,6 +3382,7 @@
             }, 210);
         }
         function openView(date, isRandom = false) {
+            if (capsuleScreen) capsuleScreen.classList.add('hidden');
             currentActiveDate = date;
             forceEditUnlocked = false;
             if (!archiveScreen.classList.contains('hidden')) {
@@ -3542,6 +3531,7 @@
             }
         }
         function openNewEditorForDate(targetDateStr) {
+            if (capsuleScreen) capsuleScreen.classList.add('hidden');
             mainScreen.classList.add('hidden');
             archiveScreen.classList.add('hidden');
             calendarScreen.classList.add('hidden');
@@ -3578,6 +3568,7 @@
             openNewEditorForDate(new Date().toLocaleDateString('en-CA'));
         }
         function openEdit(date, bypassExpiry = false) {
+            if (capsuleScreen) capsuleScreen.classList.add('hidden');
             if (!bypassExpiry && !forceEditUnlocked && isEntryExpiredForEdit(date)) {
                 alert('Bài nhật ký này đã quá 7 ngày nên không thể chỉnh sửa nữa.');
                 return;
@@ -3653,26 +3644,14 @@
             }
         }
         function showArchiveScreen() {
-            mainScreen.classList.add('hidden');
-            viewScreen.classList.add('hidden');
-            editorScreen.classList.add('hidden');
-            calendarScreen.classList.add('hidden');
-            timetableScreen.classList.add('hidden');
-            musicScreen.classList.add('hidden');
-            archiveScreen.classList.remove('hidden');
+            hideAllMainScreensExcept(archiveScreen);
             archiveSearchInput.value = '';
             setActiveMenu('nav-archive');
             loadArchiveList();
             resetScrollPositions([archiveList]);
         }
         function showCalendarScreen() {
-            mainScreen.classList.add('hidden');
-            viewScreen.classList.add('hidden');
-            editorScreen.classList.add('hidden');
-            archiveScreen.classList.add('hidden');
-            timetableScreen.classList.add('hidden');
-            musicScreen.classList.add('hidden');
-            calendarScreen.classList.remove('hidden');
+            hideAllMainScreensExcept(calendarScreen);
             setActiveMenu('nav-calendar');
             renderCalendar();
             resetScrollPositions([document.getElementById('calendar-grid')]);
@@ -3930,6 +3909,13 @@
         }
 
         const capsuleScreen = document.getElementById('capsule-screen');
+        function hideAllMainScreensExcept(keepEl) {
+            [mainScreen, viewScreen, editorScreen, archiveScreen, calendarScreen, timetableScreen, musicScreen, capsuleScreen].forEach(el => {
+                if (el && el !== keepEl) el.classList.add('hidden');
+            });
+            if (keepEl) keepEl.classList.remove('hidden');
+        }
+
         const TIME_CAPSULE_KEY = 'diary_time_capsules';
         const VIDEO_DB_NAME = 'tld_polaroid_videos_db';
         const VIDEO_STORE_NAME = 'videos';
@@ -4122,14 +4108,7 @@
         }
 
         function showTimeCapsuleScreen() {
-            mainScreen.classList.add('hidden');
-            viewScreen.classList.add('hidden');
-            editorScreen.classList.add('hidden');
-            archiveScreen.classList.add('hidden');
-            calendarScreen.classList.add('hidden');
-            timetableScreen.classList.add('hidden');
-            musicScreen.classList.add('hidden');
-            if (capsuleScreen) capsuleScreen.classList.remove('hidden');
+            hideAllMainScreensExcept(capsuleScreen);
             setActiveMenu('nav-capsule');
             const dateInp = document.getElementById('capsule-unlock-date');
             if (dateInp && !dateInp.value) {
@@ -4224,13 +4203,7 @@
         }
 
         function showTimetableScreen() {
-            mainScreen.classList.add('hidden');
-            viewScreen.classList.add('hidden');
-            editorScreen.classList.add('hidden');
-            archiveScreen.classList.add('hidden');
-            calendarScreen.classList.add('hidden');
-            musicScreen.classList.add('hidden');
-            timetableScreen.classList.remove('hidden');
+            hideAllMainScreensExcept(timetableScreen);
             setActiveMenu('nav-timetable');
             renderTimetable();
             resetScrollPositions([timetableScreen.querySelector('.overflow-y-auto')]);
