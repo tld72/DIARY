@@ -620,28 +620,40 @@
            THẺ LƯU BÚT NGANG KIỂU NHẬT BẢN + LẬT 2 MẶT 3D (FLIP CARD)
            ========================================================= */
         .id-flip-scene {
-            perspective: 1400px;
             width: 100%;
             cursor: pointer;
+            perspective: 1200px;
+            -webkit-perspective: 1200px;
         }
         .id-flip-inner {
             position: relative;
             width: 100%;
-            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+            display: grid;
+            grid-template-columns: 1fr;
             transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            will-change: transform;
         }
         .id-flip-inner.is-flipped {
             transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
         }
         .id-flip-face {
+            grid-area: 1 / 1;
             width: 100%;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
+            transform-style: preserve-3d;
+        }
+        .id-flip-front {
+            transform: rotateY(0deg);
+            -webkit-transform: rotateY(0deg);
+            z-index: 2;
         }
         .id-flip-back {
-            position: absolute;
-            inset: 0;
             transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
         }
         .tld-student-card {
             position: relative;
@@ -1437,7 +1449,7 @@
                 <div id="id-flip-inner" class="id-flip-inner">
                     
                     <!-- MẶT TRƯỚC THẺ LƯU BÚT -->
-                    <div class="id-flip-face id-flip-front">
+                    <div id="id-card-front-face" class="id-flip-face id-flip-front">
                         <div class="tld-student-card text-left">
                             <!-- BĂNG TIÊU ĐỀ XANH DƯƠNG ĐẬM Ở TRÊN + NÚT LẬT + NÚT CÂY BÚT SỬA -->
                             <div class="tld-student-card-banner">
@@ -1491,17 +1503,17 @@
                     </div>
 
                     <!-- MẶT SAU THẺ LƯU BÚT (CHÂM NGÔN TIẾNG ANH + THỐNG KÊ HÀNH TRÌNH) -->
-                    <div class="id-flip-face id-flip-back">
+                    <div id="id-card-back-face" class="id-flip-face id-flip-back">
                         <div class="tld-student-card-back text-left">
                             <div class="tld-student-card-banner">
                                 <div class="flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-cyan-300 shadow-2xs"></span>
                                     <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em]">TLD ARCHIVE · REVERSE</span>
                                 </div>
+                                
                             </div>
 
                             <div class="relative p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5">
-                                <div class="tld-student-watermark">STORY</div>
                                 <!-- KHỐI CHÂM NGÔN TIẾNG ANH (CĂN GIỮA & TRANG TRÍ CÂN ĐỐI) -->
                                 <div class="relative z-10 px-4 py-3 rounded-2xl bg-gradient-to-b from-white/95 via-sky-50/75 to-white/95 border border-sky-200/90 shadow-xs text-center flex flex-col items-center justify-center space-y-1.5">
                                     <div class="flex items-center justify-center gap-2 w-full">
@@ -1936,13 +1948,19 @@
                 container.innerHTML = `<div class="w-full h-full bg-white flex flex-col items-center justify-center p-2"><img src="${APP_LOGO_URL}" alt="Logo TLD" class="w-14 h-14 object-contain"><span class="text-[9px] font-extrabold text-[#0E427C] tracking-widest uppercase mt-1">TLD</span></div>`;
             }
         }
+        function applyKeepsakeFaceState() {
+            const innerEl = document.getElementById('id-flip-inner');
+            if (!innerEl) return;
+            if (isIdCardFlipped) {
+                innerEl.classList.add('is-flipped');
+            } else {
+                innerEl.classList.remove('is-flipped');
+            }
+        }
         function flipStudentKeepsakeCard(event) {
             if (event) event.stopPropagation();
-            const inner = document.getElementById('id-flip-inner');
-            if (!inner) return;
             isIdCardFlipped = !isIdCardFlipped;
-            if (isIdCardFlipped) inner.classList.add('is-flipped');
-            else inner.classList.remove('is-flipped');
+            applyKeepsakeFaceState();
             playPageTurnSound();
         }
         function updateStudentCardBackStats() {
@@ -2082,8 +2100,7 @@
         function openProfileModalFromMenu() {
             closeMoreDotsMenu();
             isIdCardFlipped = false;
-            const inner = document.getElementById('id-flip-inner');
-            if (inner) inner.classList.remove('is-flipped');
+            applyKeepsakeFaceState();
             updateStudentCardBackStats();
 
             const isGuest = isLoggedOutGuestView();
