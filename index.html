@@ -23,7 +23,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com">
+</script>
     <script>
         tailwind.config = {
             theme: {
@@ -162,7 +163,20 @@
             letter-spacing: 0.14em;
             text-transform: uppercase;
             user-select: none;
+            cursor: pointer;
+            transition: all 0.22s ease;
         }
+        .ex-libris-stamp:hover {
+            border-color: rgba(180, 120, 40, 0.55);
+            background: rgba(254, 243, 199, 0.75);
+        }
+        .ex-libris-stamp.is-bookmarked {
+            border-color: rgba(217, 119, 6, 0.55);
+            background: rgba(254, 243, 199, 0.9);
+            color: #92400E;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.14);
+        }
+
         /* CHẾ ĐỘ ĐỌC CHẬM (QUIET READING MODE) */
         body.quiet-reading-active .luxury-canvas-bg,
         body.quiet-reading-active {
@@ -208,40 +222,77 @@
         .animate-progress { animation: loadingProgress 1s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
         @keyframes flipCardAnimation { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(180deg); } }
         .animate-flip-card { animation: flipCardAnimation 1s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
-        /* HIỆU ỨNG LẮC ỐNG TRƠN PASTEL */
-        @keyframes pastelCupShake {
+
+        /* =========================================================
+           MÁY GACHA KÝ ỨC PASTEL CUTE (THAY CHO ỐNG GIEO QUẺ)
+           ========================================================= */
+        @keyframes gachaMachineShake {
             0%, 100% { transform: rotate(0deg) translateY(0); }
-            15% { transform: rotate(-14deg) translateY(-3px); }
-            30% { transform: rotate(14deg) translateY(2px); }
-            45% { transform: rotate(-13deg) translateY(-4px); }
-            60% { transform: rotate(13deg) translateY(2px); }
-            75% { transform: rotate(-9deg) translateY(-2px); }
-            90% { transform: rotate(7deg) translateY(0); }
+            18% { transform: rotate(-4deg) translateY(-2px); }
+            36% { transform: rotate(4deg) translateY(1px); }
+            54% { transform: rotate(-3.5deg) translateY(-2px); }
+            72% { transform: rotate(3.5deg) translateY(1px); }
+            88% { transform: rotate(-2deg) translateY(0); }
         }
-        .animate-cup-shake {
+        .animate-gacha-shake {
             transform-origin: bottom center;
-            animation: pastelCupShake 0.55s ease-in-out infinite;
+            animation: gachaMachineShake 0.45s ease-in-out infinite;
         }
-        /* QUE XĂM BẤT NGỜ TRỒI LÊN KHỎI MIỆNG ỐNG */
-        @keyframes stickPopUp {
-            0% { transform: translate(-50%, 34px) rotate(-6deg) scale(0.85); opacity: 0; }
-            45% { transform: translate(-50%, -26px) rotate(4deg) scale(1.04); opacity: 1; }
-            75% { transform: translate(-50%, -18px) rotate(-3deg) scale(1); opacity: 1; }
-            100% { transform: translate(-50%, -22px) rotate(0deg) scale(1.02); opacity: 1; }
+        @keyframes gachaKnobTurn {
+            0% { transform: rotate(0deg); }
+            45% { transform: rotate(195deg); }
+            75% { transform: rotate(172deg); }
+            100% { transform: rotate(180deg); }
         }
-        .animate-stick-pop {
-            animation: stickPopUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .animate-knob-turn {
+            animation: gachaKnobTurn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        /* HIỆU ỨNG MỞ THẺ QUẺ TỪ TỪ */
+        @keyframes capsuleBounceIdle {
+            0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+            50% { transform: translateY(-4px) rotate(calc(var(--rot, 0deg) + 6deg)); }
+        }
+        @keyframes capsuleSwirl {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(9px, -14px) rotate(95deg); }
+            50% { transform: translate(-10px, -18px) rotate(190deg); }
+            75% { transform: translate(7px, -9px) rotate(285deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+        .gacha-ball-idle {
+            animation: capsuleBounceIdle 1.8s ease-in-out infinite;
+        }
+        .gacha-ball-swirl {
+            animation: capsuleSwirl 0.42s linear infinite;
+        }
+        @keyframes capsuleDropRoll {
+            0% { transform: translate(-50%, -32px) scale(0.45) rotate(-140deg); opacity: 0; }
+            55% { transform: translate(-50%, 6px) scale(1.06) rotate(18deg); opacity: 1; }
+            78% { transform: translate(-50%, -3px) scale(0.97) rotate(-8deg); opacity: 1; }
+            100% { transform: translate(-50%, 0px) scale(1) rotate(0deg); opacity: 1; }
+        }
+        .animate-capsule-drop {
+            animation: capsuleDropRoll 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes capsuleCrackOpen {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.16) rotate(-6deg); }
+            70% { transform: scale(1.22) rotate(6deg); }
+            100% { transform: scale(0.8) opacity(0); }
+        }
+        .animate-capsule-open {
+            animation: capsuleCrackOpen 0.45s ease-out forwards;
+        }
+        /* HIỆU ỨNG MỞ THẺ KÝ ỨC TỪ VIÊN GACHA */
         @keyframes unfoldFortuneScroll {
-            0% { transform: scaleY(0.15) scaleX(0.75); opacity: 0; }
-            60% { transform: scaleY(1.03) scaleX(1.01); opacity: 1; }
-            100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+            0% { transform: scale(0.65) translateY(10px); opacity: 0; }
+            65% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
         }
         .animate-unfold-scroll {
-            transform-origin: top center;
-            animation: unfoldFortuneScroll 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transform-origin: center center;
+            animation: unfoldFortuneScroll 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+
         /* HIỆU ỨNG TRANG SỔ NHẬT KÝ THẬT & LẬT TRANG SÁCH 3D CHÂN THỰC */
         .diary-book-viewport {
             perspective: 1900px;
@@ -322,7 +373,57 @@
             transform-style: preserve-3d;
             backface-visibility: hidden;
             z-index: 5;
+            transition: background-color 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
         }
+        /* PHẢN ỨNG CỦA TRANG SỔ THEO MOOD ĐANG XEM (TINH TẾ, DỊU MẮT) */
+        .diary-book-page.mood-aura-happy {
+            background-color: #FFFEF7;
+            box-shadow:
+                inset 14px 0 22px -10px rgba(217, 119, 6, 0.16),
+                inset 0 0 38px rgba(253, 224, 71, 0.14),
+                2px 3px 12px rgba(217, 119, 6, 0.08);
+        }
+        .diary-book-page.mood-aura-calm {
+            background-color: #FAFDFC;
+            box-shadow:
+                inset 14px 0 22px -10px rgba(13, 148, 136, 0.16),
+                inset 0 0 38px rgba(153, 246, 228, 0.16),
+                2px 3px 12px rgba(13, 148, 136, 0.07);
+        }
+        .diary-book-page.mood-aura-sad {
+            background-color: #F8FBFF;
+            box-shadow:
+                inset 14px 0 24px -10px rgba(30, 64, 175, 0.18),
+                inset 0 0 42px rgba(147, 197, 253, 0.18),
+                2px 3px 12px rgba(30, 64, 175, 0.08);
+        }
+        .diary-book-page.mood-aura-fire {
+            background-color: #FFFBF7;
+            box-shadow:
+                inset 14px 0 22px -10px rgba(225, 29, 72, 0.16),
+                inset 0 0 38px rgba(254, 205, 211, 0.18),
+                2px 3px 12px rgba(225, 29, 72, 0.08);
+        }
+        .diary-book-page.mood-aura-think {
+            background-color: #FCF9FF;
+            box-shadow:
+                inset 14px 0 22px -10px rgba(109, 40, 217, 0.15),
+                inset 0 0 38px rgba(221, 214, 254, 0.18),
+                2px 3px 12px rgba(109, 40, 217, 0.07);
+        }
+        /* Hạt ánh sáng / giọt mưa cực nhẹ góc trang theo mood */
+        .mood-ambient-badge {
+            transition: all 0.35s ease;
+        }
+        @keyframes gentleMoodFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2px); }
+        }
+        .animate-mood-float {
+            display: inline-block;
+            animation: gentleMoodFloat 2.6s ease-in-out infinite;
+        }
+
         /* Mặt giấy kem mịn kiểu sổ tay cao cấp với đường kẻ lề đỏ đôi tinh tế */
         .diary-ruled-paper {
             line-height: 1.75;
@@ -342,7 +443,7 @@
             background-attachment: local;
             background-position: 0 0;
         }
-        /* Góc giấy lật 3D tương tác ở góc dưới bên phải (bấm hoặc rê vào sẽ cong lớn lên như sắp lật trang) */
+        /* Góc giấy lật 3D tương tác ở góc dưới bên phải */
         .diary-page-curl {
             position: absolute;
             bottom: 0;
@@ -515,7 +616,33 @@
             animation: flipPagePrevIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     
-        /* THẺ HỌC SINH NGANG KIỂU NHẬT BẢN (RAN & SHINICHI) TRONG MODAL PROFILE */
+        /* =========================================================
+           THẺ LƯU BÚT NGANG KIỂU NHẬT BẢN + LẬT 2 MẶT 3D (FLIP CARD)
+           ========================================================= */
+        .id-flip-scene {
+            perspective: 1400px;
+            width: 100%;
+            cursor: pointer;
+        }
+        .id-flip-inner {
+            position: relative;
+            width: 100%;
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        .id-flip-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .id-flip-face {
+            width: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .id-flip-back {
+            position: absolute;
+            inset: 0;
+            transform: rotateY(180deg);
+        }
         .tld-student-card {
             position: relative;
             background: linear-gradient(145deg, #FFFFFF 0%, #F4F9FF 60%, #E8F2FC 100%);
@@ -523,6 +650,21 @@
             border-radius: 16px;
             overflow: hidden;
             box-shadow: 0 12px 28px -8px rgba(10, 46, 87, 0.18);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .tld-student-card-back {
+            position: relative;
+            background: linear-gradient(145deg, #F8FBFF 0%, #EDF6FF 55%, #E0EFFC 100%);
+            border: 1.5px solid #B7D2EE;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px -8px rgba(10, 46, 87, 0.18);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
         .tld-student-card-banner {
             background: linear-gradient(90deg, #09284C 0%, #0E427C 55%, #1659A1 100%);
@@ -532,6 +674,7 @@
             align-items: center;
             justify-content: space-between;
             border-bottom: 2px solid #D4AF37;
+            shrink: 0;
         }
         .tld-student-card-body {
             position: relative;
@@ -540,6 +683,7 @@
             gap: 13px;
             padding: 13px 14px 14px 14px;
             align-items: center;
+            flex: 1;
         }
         @media (min-width: 420px) {
             .tld-student-card-body {
@@ -610,6 +754,96 @@
             pointer-events: none;
             user-select: none;
             box-shadow: inset 0 0 0 1px rgba(214, 40, 40, 0.25);
+        }
+    
+        /* MINI POLAROID & VIDEO STRIP TRÊN TRANG SỔ */
+        .polaroid-gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 8px 2px 4px 2px;
+        }
+        .polaroid-card-item {
+            background: #FFFFFF;
+            padding: 6px 6px 8px 6px;
+            border-radius: 8px;
+            border: 1.5px solid #CFE8F5;
+            box-shadow: 0 5px 14px rgba(10, 52, 92, 0.12);
+            width: fit-content;
+            max-width: 210px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .polaroid-card-item:nth-child(even) {
+            transform: rotate(1.5deg);
+            border-color: #F7D6E0;
+        }
+        .polaroid-card-item:nth-child(odd) {
+            transform: rotate(-1.5deg);
+            border-color: #C8E7DF;
+        }
+        .polaroid-card-item:hover {
+            transform: rotate(0deg) translateY(-2px) scale(1.02);
+            box-shadow: 0 9px 20px rgba(10, 52, 92, 0.16);
+            z-index: 5;
+        }
+        .polaroid-media-box {
+            max-width: 196px;
+            max-height: 180px;
+            border-radius: 5px;
+            overflow: hidden;
+            background: #F1F5F9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .polaroid-media-box img,
+        .polaroid-media-box video {
+            display: block;
+            max-width: 100%;
+            max-height: 180px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+        .polaroid-caption-text {
+            font-family: "Lora", Georgia, serif;
+            font-style: italic;
+            font-size: 10.5px;
+            color: #334155;
+            text-align: center;
+            margin-top: 5px;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+        .tld-sealed-stamp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 7px;
+            border-radius: 999px;
+            border: 1px solid rgba(190, 24, 93, 0.35);
+            background: rgba(255, 255, 255, 0.85);
+            color: #9D174D;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        /* HỘP THƯ TƯƠNG LAI (TIME CAPSULE) NIÊM PHONG SÁP PASTEL */
+        .wax-seal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #FBCFE8 0%, #F9A8D4 100%);
+            border: 1px solid #F472B6;
+            color: #831843;
+            font-size: 10px;
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(244, 114, 182, 0.25);
         }
     </style>
 </head>
@@ -685,10 +919,10 @@
                 </div>
                 <!-- 2. MÀN HÌNH XEM CHI TIẾT (TRANG SỔ NHẬT KÝ THẬT) -->
                 <div id="view-screen" class="hidden flex-1 flex flex-col space-y-2.5 min-h-0">
-                    <!-- BANNER GIEO QUẺ KÝ ỨC -->
+                    <!-- BANNER GACHA KÝ ỨC -->
                     <div id="random-memory-banner" class="hidden px-3 py-2 bg-cyan-50/80 border border-[#53D2DC]/40 rounded-xl text-xs text-cyan-900 flex items-center justify-between gap-2 shrink-0">
                         <span id="random-memory-caption" class="font-medium"></span>
-                        <button onclick="startDrawMemoryEffect()" class="px-2.5 py-1 bg-white border border-[#53D2DC] text-[#53D2DC] rounded-lg font-semibold hover:bg-[#53D2DC] hover:text-white transition shrink-0 text-[11px]">Rút quẻ khác</button>
+                        <button onclick="startDrawMemoryEffect()" class="px-2.5 py-1 bg-white border border-[#53D2DC] text-[#53D2DC] rounded-lg font-semibold hover:bg-[#53D2DC] hover:text-white transition shrink-0 text-[11px]">Quay gacha tiếp</button>
                     </div>
                     <!-- QUYỂN SỔ NHẬT KÝ BÌA CỨNG + CÒNG KIM LOẠI + TỜ GIẤY LẬT 3D -->
                     <div id="diary-hardcover-shell" class="diary-book-viewport diary-hardcover-shell theme-sky flex-1 flex flex-col min-h-0">
@@ -704,17 +938,19 @@
                         <!-- TỜ GIẤY ẢO BAY QUA KHI LẬT TRANG -->
                         <div id="diary-flying-leaf" class="diary-flying-leaf hidden"></div>
                         <div id="diary-book-page" class="diary-book-page flex-1 flex flex-col rounded-r-2xl rounded-l-sm p-3.5 sm:p-5 min-h-0 overflow-hidden">
-                            <!-- TIÊU ĐỀ TRANG SỔ & NÚT LẬT TRANG (CĂN THẲNG HÀNG) -->
+                            <!-- TIÊU ĐỀ TRANG SỔ & NÚT LẬT TRANG -->
                             <div class="flex items-center justify-between border-b border-amber-900/15 pb-2.5 mb-2 shrink-0 gap-2">
                                 <button id="prev-entry-btn" onclick="flipToAdjacentEntry(-1)" class="w-8 h-8 rounded-full bg-white/95 hover:bg-sky-50 border border-amber-900/15 text-diary-blue flex items-center justify-center shadow-sm transition shrink-0 disabled:opacity-30 disabled:pointer-events-none" title="Bài trước đó">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
                                 <div class="flex-1 flex flex-col items-center justify-center overflow-hidden px-1 text-center">
                                     <div class="flex items-center justify-center gap-1.5 max-w-full">
-                                        <span id="view-mood" ondblclick="triggerForceEditOldEntry()" class="text-base sm:text-lg leading-none shrink-0 cursor-pointer select-none"></span>
+                                        <span id="view-mood" ondblclick="triggerForceEditOldEntry()" class="text-base sm:text-lg leading-none shrink-0 cursor-pointer select-none animate-mood-float"></span>
                                         <span id="view-date-title" class="font-serif font-semibold text-diary-blue text-xs sm:text-[15px] tracking-tight leading-snug truncate"></span>
                                     </div>
-                                    <span id="view-page-indicator" class="text-[10px] text-amber-900/60 font-semibold tracking-wider leading-tight mt-0.5 text-center"></span>
+                                    <div class="flex items-center justify-center mt-0.5">
+                                        <span id="view-page-indicator" class="text-[10px] text-amber-900/60 font-semibold tracking-wider leading-tight text-center"></span>
+                                    </div>
                                 </div>
                                 <div class="flex items-center space-x-1.5 shrink-0">
                                     <!-- NÚT ICON GỬI THẲNG LÊN GOOGLE DOCS (DRIVE) -->
@@ -729,14 +965,15 @@
                                 </div>
                             </div>
                             <!-- NỘI DUNG TRÊN DÒNG KẺ GIẤY CHUẨN HÀNG -->
-                            <div id="view-content" class="diary-ruled-paper flex-1 w-full pl-8 pr-2 min-h-0 overflow-y-auto font-serif text-slate-700 text-[14.5px] sm:text-[15px] whitespace-pre-wrap"></div>
+                            <div id="view-content" class="diary-ruled-paper flex-1 w-full pl-8 pr-2 min-h-0 overflow-y-auto font-serif text-slate-700 text-[14.5px] sm:text-[15px] leading-[1.75]"><div id="view-text-body" class="whitespace-pre-wrap"></div><div id="view-polaroid-gallery" class="hidden polaroid-gallery-grid mt-2.5"></div></div>
                             <div id="spotify-player-container" class="hidden shrink-0 pt-2 mt-1.5 border-t border-amber-900/10">
                                 <iframe id="spotify-iframe" style="border-radius:12px" src="" width="100%" height="80" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                             </div>
-                            <!-- CHÂN TRANG SỔ: DẤU ẤN EX-LIBRIS + SỐ TỪ + ĐỌC CHẬM -->
+                            <!-- CHÂN TRANG SỔ: DẤU ẤN EX-LIBRIS (BẤM ĐÚP ĐỂ GHIM) + SỐ TỪ + ĐỌC CHẬM -->
                             <div class="shrink-0 pt-2 mt-1.5 border-t border-amber-900/10 flex flex-wrap items-center justify-between gap-2 pr-6">
-                                <div id="ex-libris-stamp" class="ex-libris-stamp" title="Dấu ấn lưu trữ cá nhân">
-                                    <span>✦ EX LIBRIS · TLD</span>
+                                <div id="ex-libris-stamp" onclick="toggleCurrentEntryBookmark()" class="ex-libris-stamp" title="Bấm để đánh dấu trang yêu thích">
+                                    <span id="ex-libris-star">✦</span>
+                                    <span>EX LIBRIS · TLD</span>
                                     <span id="ex-libris-no" class="font-bold">NO. 001</span>
                                 </div>
                                 <div class="flex items-center space-x-2">
@@ -796,6 +1033,18 @@
                         <input type="text" id="spotify-link-input" onkeydown="handleSpotifyKey(event)" class="w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-diary-border rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-spotify-green/30 text-diary-text">
                     </div>
                     <div class="flex-1 min-h-[120px] flex flex-col bg-[#FFFDF9] border border-amber-900/15 rounded-2xl shadow-inner overflow-hidden focus-within:ring-2 focus-within:ring-diary-blue/25 focus-within:border-diary-blue/40 transition">
+                        <!-- THANH MINI POLAROID: CHỤP ẢNH / CHỌN NHIỀU ẢNH HOẶC VIDEO -->
+                        <div class="px-3 py-1.5 bg-sky-50/70 border-b border-amber-900/10 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="triggerPolaroidCapture('image')" class="px-2 py-1 rounded-lg bg-white hover:bg-sky-100/70 border border-sky-200 text-[10.5px] font-semibold text-diary-blue transition flex items-center gap-1" title="Chọn nhiều ảnh hoặc chụp từ máy ảnh">
+                                    <span>📷</span>
+                                    <span>Thêm ảnh Polaroid</span>
+                                </button>
+                                <input type="file" id="polaroid-photo-input" accept="image/*" multiple capture="environment" onchange="handlePolaroidFilesSelected(event, 'image')" class="hidden">
+                            </div>
+                            <span id="editor-media-count-badge" class="text-[10px] font-semibold text-slate-400">0 mục Polaroid</span>
+                        </div>
+                        <div id="editor-polaroid-list" class="hidden px-3 py-2 bg-amber-50/35 border-b border-amber-900/10 flex gap-2.5 overflow-x-auto"></div>
                         <textarea id="entry-content" oninput="updateEditorWordCount()" placeholder="Hôm nay của bạn thế nào..." rows="4" class="flex-1 w-full p-3.5 bg-transparent focus:outline-none resize-none font-serif text-slate-700 text-[14.5px] leading-relaxed"></textarea>
                         <div class="px-3.5 py-1.5 bg-amber-50/40 border-t border-amber-900/10 flex justify-between items-center text-[10px] text-slate-400 font-medium">
                             <span>Trang viết cá nhân</span>
@@ -806,12 +1055,19 @@
                     <button onclick="saveEntry()" class="w-full luxury-primary-btn text-white py-2.5 rounded-xl font-semibold text-sm shrink-0">Lưu nhật ký</button>
                     <p id="save-status" class="text-center text-xs text-diary-blue h-3 font-medium shrink-0"></p>
                 </div>
-                <!-- 4. KHO TÀNG KÝ ỨC (DẠNG Ô NHỎ GỌN) -->
+                <!-- 4. KHO TÀNG KÝ ỨC (DẠNG Ô NHỎ GỌN + LỌC TRANG YÊU THÍCH + GACHA KÝ ỨC) -->
                 <div id="archive-screen" class="hidden flex-1 flex flex-col space-y-3 min-h-0">
                     <div class="flex justify-between items-center border-b border-gray-100 pb-2 gap-2 shrink-0">
-                        <h2 class="text-sm font-semibold text-diary-blue">Kho tàng ký ức</h2>
-                        <button onclick="startDrawMemoryEffect()" class="px-3 py-1 bg-[#53D2DC]/15 text-diary-blue border border-[#53D2DC]/40 rounded-xl text-xs font-semibold hover:bg-[#53D2DC] hover:text-white transition shrink-0">
-                            Gieo quẻ ký ức
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-sm font-semibold text-diary-blue">Kho tàng ký ức</h2>
+                            <button type="button" id="archive-fav-filter-btn" onclick="toggleArchiveFavoriteFilter()" class="px-2.5 py-1 rounded-xl border border-amber-200 bg-amber-50/70 text-amber-800 text-[11px] font-semibold hover:bg-amber-100 transition flex items-center gap-1" title="Chỉ hiện trang đã đánh dấu yêu thích">
+                                <span>★</span>
+                                <span>Yêu thích</span>
+                            </button>
+                        </div>
+                        <button onclick="startDrawMemoryEffect()" class="px-3 py-1 bg-gradient-to-r from-sky-100 to-cyan-100 text-diary-blue border border-[#53D2DC]/50 rounded-xl text-xs font-semibold hover:from-[#53D2DC] hover:to-sky-500 hover:text-white transition shrink-0 flex items-center gap-1.5 shadow-2xs">
+                            <span>🔮</span>
+                            <span>Gacha ký ức</span>
                         </button>
                     </div>
                     <div class="relative shrink-0">
@@ -884,6 +1140,33 @@
                     </div>
                     <div id="music-list" class="flex-1 space-y-2 min-h-0 overflow-y-auto pr-1"></div>
                 </div>
+                <!-- 8. THƯ NIÊM PHONG (TIME CAPSULE) -->
+                <div id="capsule-screen" class="hidden flex-1 flex flex-col space-y-3 min-h-0">
+                    <div class="flex justify-between items-center border-b border-gray-100 pb-2 gap-2 shrink-0">
+                        <h2 class="text-sm font-semibold text-diary-blue">Thư niêm phong</h2>
+                        <span class="tld-sealed-stamp">TLD</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-gradient-to-br from-pink-50/75 via-white to-sky-50/75 border border-pink-200/80 space-y-2 shrink-0">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10.5px] font-semibold text-slate-600 mb-0.5">Ngày mở khóa</label>
+                                <input type="date" id="capsule-unlock-date" class="w-full px-2.5 py-1.5 bg-white border border-pink-200 rounded-xl text-xs text-diary-text focus:outline-none focus:ring-2 focus:ring-pink-300">
+                            </div>
+                            <div>
+                                <label class="block text-[10.5px] font-semibold text-slate-600 mb-0.5">Tiêu đề thư</label>
+                                <input type="text" id="capsule-title-input" placeholder="VD: Gửi tớ của cuối năm..." class="w-full px-2.5 py-1.5 bg-white border border-pink-200 rounded-xl text-xs text-diary-text focus:outline-none focus:ring-2 focus:ring-pink-300">
+                            </div>
+                        </div>
+                        <textarea id="capsule-message-input" rows="2" placeholder="Viết vài lời nhắn cho chính mình trong tương lai..." class="w-full p-2.5 bg-white border border-pink-200 rounded-xl text-xs font-serif text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300 resize-none"></textarea>
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="capsule-create-status" class="text-[11px] font-semibold text-pink-700"></span>
+                            <button type="button" onclick="createTimeCapsuleLetter()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-400 hover:opacity-95 text-white text-xs font-bold shadow-xs transition">
+                                Niêm phong thư
+                            </button>
+                        </div>
+                    </div>
+                    <div id="capsule-list" class="flex-1 space-y-2.5 min-h-0 overflow-y-auto pr-1"></div>
+                </div>
             </div>
             <!-- CỘT PHẢI (SIDEBAR) -->
             <div id="sidebar-column" class="md:col-span-1 luxury-sidebar-panel p-3.5 sm:p-4 rounded-2xl flex flex-col justify-between gap-3 min-h-0 overflow-y-auto">
@@ -907,6 +1190,13 @@
                         </button>
                         <button id="nav-music" onclick="showMusicScreen()" class="menu-btn luxury-nav-item w-full text-left px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 hover:border-[#4AC7D2] hover:text-diary-blue flex items-center justify-between">
                             <span>Nhạc</span>
+                            <svg class="w-3.5 h-3.5 opacity-40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                        <button id="nav-capsule" onclick="showTimeCapsuleScreen()" class="menu-btn luxury-nav-item w-full text-left px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 hover:border-[#4AC7D2] hover:text-diary-blue flex items-center justify-between">
+                            <span class="flex items-center gap-1.5">
+                                <span>Thư niêm phong</span>
+                                <span id="capsule-badge-count" class="text-[10px] px-1.5 py-0.2 rounded-full bg-pink-100 text-pink-700 font-bold">0</span>
+                            </span>
                             <svg class="w-3.5 h-3.5 opacity-40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                         </button>
                         <button type="button" onclick="openChangePasswordModal()" class="luxury-nav-item w-full text-left px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 hover:border-[#4AC7D2] hover:text-diary-blue flex items-center justify-between">
@@ -1051,36 +1341,84 @@
             </div>
         </div>
     </div>
-    <!-- MODAL LẮC ỐNG TRƠN XANH DƯƠNG PASTEL + QUE XĂM BẤT NGỜ TRỒI LÊN -->
-    <div id="draw-modal" class="hidden fixed inset-0 bg-black/35 flex items-center justify-center p-4 z-50">
-        <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-xs space-y-4 border-sky-200/80 text-center overflow-hidden">
-            <p id="draw-stage-title" class="text-xs font-bold uppercase tracking-widest text-sky-700">Đang lắc ống...</p>
-            <!-- KHU VỰC ỐNG TRƠN + QUE XĂM TRỒI LÊN -->
-            <div id="temple-cup-stage" class="relative h-48 flex items-end justify-center pb-2 select-none">
-                <!-- QUE XĂM BẤT NGỜ TRỒI LÊN TỪ MIỆNG ỐNG -->
-                <div id="popped-stick" class="hidden absolute top-6 left-1/2 w-9 h-24 bg-gradient-to-b from-white via-sky-50 to-sky-100 border-2 border-sky-300 rounded-t-lg rounded-b-sm shadow-md flex flex-col items-center justify-between py-2 z-20">
-                    <span class="w-4 h-1.5 rounded-full bg-sky-400"></span>
-                    <span id="popped-stick-mood" class="text-base">✨</span>
-                    <span class="text-[8px] font-extrabold text-sky-700 tracking-tighter">QUẺ</span>
-                </div>
-                <!-- ỐNG TRƠN XANH DƯƠNG PASTEL NHẠT -->
-                <div id="temple-cup-wrapper" class="relative z-10 w-24 h-28 bg-gradient-to-b from-sky-100 via-sky-200 to-blue-200/90 rounded-b-2xl rounded-t-lg border-2 border-sky-300 shadow-md flex flex-col items-center justify-center animate-cup-shake">
-                    <div class="w-full h-2 bg-white/70 border-y border-sky-200 absolute top-2.5"></div>
-                    <div class="w-10 h-10 rounded-full bg-white/95 border border-sky-300 flex items-center justify-center shadow-sm">
-                        <span class="text-xs font-extrabold text-sky-700 tracking-wide">tld</span>
+
+    <!-- MODAL MÁY GACHA KÝ ỨC PASTEL CUTE (THAY CHO ỐNG GIEO QUẺ) -->
+    <div id="draw-modal" class="hidden fixed inset-0 bg-slate-900/35 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+        <div class="luxury-modal-box rounded-3xl p-6 w-full max-w-xs space-y-3.5 border-sky-200/90 text-center overflow-hidden">
+            <div class="flex items-center justify-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#4AC7D2] animate-ping"></span>
+                <p id="draw-stage-title" class="text-xs font-extrabold uppercase tracking-widest text-diary-blue">Máy Gacha Ký Ức</p>
+            </div>
+
+            <!-- THÂN MÁY GACHA MINI PASTEL -->
+            <div id="gacha-machine-stage" class="relative pt-1 pb-2 flex flex-col items-center justify-center select-none">
+                <div id="gacha-machine-body" class="relative flex flex-col items-center animate-gacha-shake">
+                    <!-- NẮP VÒM KÍNH TRONG SUỐT CHỨA CÁC VIÊN GACHA -->
+                    <div class="relative w-36 h-32 rounded-t-full bg-gradient-to-b from-white/95 via-sky-50/80 to-cyan-100/70 border-2 border-sky-300 shadow-inner overflow-hidden flex items-end justify-center">
+                        <!-- Ánh phản chiếu vòm kính -->
+                        <div class="absolute top-3 left-4 w-7 h-12 rounded-full bg-white/75 -rotate-25 pointer-events-none"></div>
+                        <!-- Các viên capsule pastel nhún nhảy bên trong -->
+                        <div id="gacha-ball-1" class="gacha-ball-swirl absolute bottom-2 left-4 w-8 h-8 rounded-full border border-white/80 shadow-sm overflow-hidden" style="--rot:-12deg">
+                            <div class="h-1/2 bg-sky-300"></div><div class="h-1/2 bg-white"></div>
+                        </div>
+                        <div id="gacha-ball-2" class="gacha-ball-swirl absolute bottom-3 right-4 w-8 h-8 rounded-full border border-white/80 shadow-sm overflow-hidden" style="--rot:18deg; animation-delay:0.1s">
+                            <div class="h-1/2 bg-pink-300"></div><div class="h-1/2 bg-white"></div>
+                        </div>
+                        <div id="gacha-ball-3" class="gacha-ball-swirl absolute bottom-7 left-10 w-8 h-8 rounded-full border border-white/80 shadow-sm overflow-hidden" style="--rot:8deg; animation-delay:0.2s">
+                            <div class="h-1/2 bg-amber-200"></div><div class="h-1/2 bg-white"></div>
+                        </div>
+                        <div id="gacha-ball-4" class="gacha-ball-swirl absolute bottom-6 right-9 w-7 h-7 rounded-full border border-white/80 shadow-sm overflow-hidden" style="--rot:-20deg; animation-delay:0.15s">
+                            <div class="h-1/2 bg-teal-300"></div><div class="h-1/2 bg-white"></div>
+                        </div>
+                        <div id="gacha-ball-5" class="gacha-ball-swirl absolute bottom-1.5 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border border-white/80 shadow-sm overflow-hidden" style="--rot:4deg; animation-delay:0.05s">
+                            <div class="h-1/2 bg-indigo-200"></div><div class="h-1/2 bg-white"></div>
+                        </div>
                     </div>
-                    <div class="w-full h-2 bg-white/70 border-t border-sky-200 absolute bottom-2.5"></div>
+
+                    <!-- ĐAI VIỀN GIỮA MÁY -->
+                    <div class="w-40 h-3 bg-gradient-to-r from-[#4AC7D2] via-sky-400 to-[#4AC7D2] rounded-full border border-sky-300 shadow-xs -mt-1 z-10"></div>
+
+                    <!-- THÂN DƯỚI MÁY + NÚM VẶN + CỬA NHẢ VIÊN GACHA -->
+                    <div class="relative w-36 h-24 bg-gradient-to-b from-sky-100 via-sky-200/90 to-blue-200/95 rounded-b-3xl border-x-2 border-b-2 border-sky-300 shadow-md flex flex-col items-center justify-between py-2 px-3">
+                        <!-- Núm vặn xoay tròn -->
+                        <div class="flex items-center justify-between w-full px-1">
+                            <span class="px-1.5 py-0.5 rounded-md bg-white/90 border border-sky-200 text-[9px] font-extrabold text-diary-blue tracking-wider">TLD</span>
+                            <div id="gacha-knob" class="w-9 h-9 rounded-full bg-white border-2 border-sky-300 shadow-sm flex items-center justify-center animate-knob-turn">
+                                <div class="w-6 h-1.5 rounded-full bg-gradient-to-r from-sky-400 to-[#4AC7D2]"></div>
+                            </div>
+                            <span class="text-[10px]">✨</span>
+                        </div>
+
+                        <!-- Cửa nhả viên capsule -->
+                        <div class="relative w-16 h-9 rounded-t-xl rounded-b-lg bg-slate-800/15 border border-sky-300/80 shadow-inner flex items-center justify-center overflow-visible">
+                            <!-- VIÊN GACHA RƠI RA TỪ CỬA MÁY -->
+                            <div id="dropped-gacha-capsule" class="hidden absolute -bottom-2 left-1/2 w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden z-20">
+                                <div id="capsule-top-half" class="h-1/2 bg-gradient-to-r from-sky-300 to-cyan-300 flex items-center justify-center">
+                                    <span class="w-3 h-1 rounded-full bg-white/70"></span>
+                                </div>
+                                <div class="h-1/2 bg-white flex items-center justify-center">
+                                    <span id="dropped-capsule-mood" class="text-sm leading-none">✨</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <!-- TẤM THẺ QUẺ MỞ BUNG TỪ TỪ SAU KHI QUE TRỒI LÊN -->
-            <div id="unfolded-fortune-card" class="hidden p-4 bg-gradient-to-b from-sky-50 to-[#F2F9F5] border-2 border-sky-200 rounded-2xl space-y-1.5 shadow-inner">
-                <div id="unfolded-mood" class="text-3xl">✨</div>
+
+            <!-- TẤM THẺ KÝ ỨC MỞ BUNG TỪ VIÊN GACHA -->
+            <div id="unfolded-fortune-card" class="hidden p-4 bg-gradient-to-b from-sky-50 via-white to-cyan-50/70 border-2 border-sky-200 rounded-2xl space-y-1.5 shadow-inner">
+                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-100/90 text-[10px] font-bold text-diary-blue">
+                    <span>🎉</span>
+                    <span>CAPSULE UNLOCKED</span>
+                </div>
+                <div id="unfolded-mood" class="text-3xl pt-0.5">✨</div>
                 <p id="unfolded-date" class="text-sm font-bold text-diary-blue"></p>
                 <p id="unfolded-days-ago" class="text-xs text-sky-800 font-medium"></p>
             </div>
-            <p id="draw-sub-text" class="text-xs text-gray-400 italic">Đợi chút xem điều gì trồi lên nhé...</p>
+            <p id="draw-sub-text" class="text-xs text-gray-400 italic">Đang vặn núm gacha ký ức...</p>
         </div>
     </div>
+
     <!-- THÔNG BÁO TRÀN MÀN HÌNH SỰ KIỆN HÔM NAY TRONG LỊCH -->
     <div id="today-event-fullscreen" onclick="dismissTodayEventFullscreen()" class="hidden fixed inset-0 z-[60] bg-diary-bg/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center cursor-pointer select-none">
         <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-sky-200 p-7 sm:p-9 space-y-4">
@@ -1090,60 +1428,129 @@
             <p id="today-event-date-sub" class="text-xs sm:text-sm text-gray-500 font-medium"></p>
         </div>
     </div>
-    <!-- MODAL PROFILE: THẺ LƯU BÚT NGANG -->
+    <!-- MODAL PROFILE: THẺ LƯU BÚT NGANG 2 MẶT (LẬT 3D) -->
     <div id="profile-modal" onclick="if(event.target===this) closeProfileModal()" class="hidden fixed inset-0 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
         <div class="luxury-modal-box rounded-3xl w-full max-w-lg overflow-hidden border border-sky-200/90 shadow-2xl my-auto p-4 sm:p-5 space-y-3.5">
-            <!-- THẺ LƯU BÚT NGANG -->
-            <div class="tld-student-card text-left">
-                <!-- BĂNG TIÊU ĐỀ XANH DƯƠNG ĐẬM Ở TRÊN + NÚT CÂY BÚT SỬA -->
-                <div class="tld-student-card-banner">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-amber-300 shadow-2xs"></span>
-                        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em]">THẺ LƯU BÚT · KEEPSAKE</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <span id="profile-account-badge" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-white/15 text-amber-200 border border-white/25"></span>
-                        <button type="button" id="profile-edit-pencil-btn" onclick="toggleProfileEditPanel()" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/25 flex items-center justify-center transition" title="Chỉnh sửa thẻ lưu bút">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-                <!-- THÂN THẺ: ẢNH THẺ BÊN TRÁI + THÔNG TIN BÊN PHẢI + CHỮ CHÌM TLD + CON DẤU ĐỎ -->
-                <div class="tld-student-card-body">
-                    <div class="tld-student-watermark">TLD</div>
-                    <!-- KHUNG ẢNH THẺ BÊN TRÁI (BẤM TRỰC TIẾP ĐỂ TẢI ẢNH RIÊNG) -->
-                    <div id="profile-avatar-frame" onclick="handleCardAvatarClick()" class="tld-student-photo-frame is-editable group" title="Bấm để tải ảnh thẻ riêng">
-                        <div id="profile-avatar-render" class="w-full h-full flex items-center justify-center"></div>
-                        <div id="profile-avatar-hover-hint" class="absolute inset-x-0 bottom-0 bg-slate-900/65 text-white text-[9px] font-semibold text-center py-0.5 opacity-0 group-hover:opacity-100 transition">Đổi ảnh</div>
-                    </div>
-                    <!-- CÁC DÒNG THÔNG TIN BÊN PHẢI -->
-                    <div class="relative z-10 space-y-1.5 pr-9">
-                        <div class="border-b border-dashed border-sky-200/90 pb-1">
-                            <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Lớp · Khóa</p>
-                            <p id="id-card-class-display" class="text-xs font-bold text-[#0E427C] truncate">7/8 · K2026</p>
+            
+            <!-- KHUNG LẬT 3D THẺ LƯU BÚT (CHẠM VÀO THẺ ĐỂ LẬT MẶT TRƯỚC / MẶT SAU) -->
+            <div class="id-flip-scene" onclick="flipStudentKeepsakeCard(event)" title="Chạm vào thẻ để lật mặt sau">
+                <div id="id-flip-inner" class="id-flip-inner">
+                    
+                    <!-- MẶT TRƯỚC THẺ LƯU BÚT -->
+                    <div class="id-flip-face id-flip-front">
+                        <div class="tld-student-card text-left">
+                            <!-- BĂNG TIÊU ĐỀ XANH DƯƠNG ĐẬM Ở TRÊN + NÚT LẬT + NÚT CÂY BÚT SỬA -->
+                            <div class="tld-student-card-banner">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-amber-300 shadow-2xs"></span>
+                                    <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em]">THẺ LƯU BÚT · KEEPSAKE</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span id="profile-account-badge" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-white/15 text-amber-200 border border-white/25"></span>
+                                    <button type="button" id="profile-edit-pencil-btn" onclick="event.stopPropagation(); toggleProfileEditPanel();" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/25 flex items-center justify-center transition" title="Chỉnh sửa thẻ lưu bút">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- THÂN THẺ: ẢNH THẺ BÊN TRÁI + THÔNG TIN BÊN PHẢI + CHỮ CHÌM TLD + CON DẤU ĐỎ -->
+                            <div class="tld-student-card-body">
+                                <div class="tld-student-watermark">TLD</div>
+                                <!-- KHUNG ẢNH THẺ BÊN TRÁI -->
+                                <div id="profile-avatar-frame" onclick="event.stopPropagation(); handleCardAvatarClick();" class="tld-student-photo-frame is-editable group" title="Bấm để tải ảnh thẻ riêng">
+                                    <div id="profile-avatar-render" class="w-full h-full flex items-center justify-center"></div>
+                                    <div id="profile-avatar-hover-hint" class="absolute inset-x-0 bottom-0 bg-slate-900/65 text-white text-[9px] font-semibold text-center py-0.5 opacity-0 group-hover:opacity-100 transition">Đổi ảnh</div>
+                                </div>
+                                <!-- CÁC DÒNG THÔNG TIN BÊN PHẢI -->
+                                <div class="relative z-10 space-y-1.5 pr-9">
+                                    <div class="border-b border-dashed border-sky-200/90 pb-1">
+                                        <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Lớp · Khóa</p>
+                                        <p id="id-card-class-display" class="text-xs font-bold text-[#0E427C] truncate">7/8 · K2026</p>
+                                    </div>
+                                    <div class="border-b border-dashed border-sky-200/90 pb-1">
+                                        <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Họ và tên</p>
+                                        <h3 id="profile-display-name" class="text-sm sm:text-[15px] font-extrabold text-slate-900 truncate">Trần Linh Đan</h3>
+                                    </div>
+                                    <div class="border-b border-dashed border-sky-200/90 pb-1">
+                                        <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Ngày sinh</p>
+                                        <p id="id-card-dob-display" class="text-xs font-bold text-slate-800">Chưa cập nhật</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Cung hoàng đạo</p>
+                                        <p id="id-card-zodiac-display" class="text-xs font-bold text-[#0A4D8C] truncate">Chưa cập nhật</p>
+                                    </div>
+                                </div>
+                                <!-- CON DẤU ĐỎ GÓC DƯỚI BÊN PHẢI -->
+                                <div class="tld-student-red-seal">
+                                    <span>TLD</span>
+                                    <span class="text-[6.5px] border-t border-red-500/60 mt-0.5 pt-0.5">LƯU BÚT</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="border-b border-dashed border-sky-200/90 pb-1">
-                            <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Họ và tên</p>
-                            <h3 id="profile-display-name" class="text-sm sm:text-[15px] font-extrabold text-slate-900 truncate">Trần Linh Đan</h3>
-                        </div>
-                        <div class="border-b border-dashed border-sky-200/90 pb-1">
-                            <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Ngày sinh</p>
-                            <p id="id-card-dob-display" class="text-xs font-bold text-slate-800">Chưa cập nhật</p>
-                        </div>
-                        <div>
-                            <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Cung hoàng đạo</p>
-                            <p id="id-card-zodiac-display" class="text-xs font-bold text-[#0A4D8C] truncate">Chưa cập nhật</p>
+                    </div>
+
+                    <!-- MẶT SAU THẺ LƯU BÚT (CHÂM NGÔN TIẾNG ANH + THỐNG KÊ HÀNH TRÌNH) -->
+                    <div class="id-flip-face id-flip-back">
+                        <div class="tld-student-card-back text-left">
+                            <div class="tld-student-card-banner">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-300 shadow-2xs"></span>
+                                    <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em]">TLD ARCHIVE · REVERSE</span>
+                                </div>
+                            </div>
+
+                            <div class="relative p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5">
+                                <div class="tld-student-watermark">STORY</div>
+                                <!-- KHỐI CHÂM NGÔN TIẾNG ANH (CĂN GIỮA & TRANG TRÍ CÂN ĐỐI) -->
+                                <div class="relative z-10 px-4 py-3 rounded-2xl bg-gradient-to-b from-white/95 via-sky-50/75 to-white/95 border border-sky-200/90 shadow-xs text-center flex flex-col items-center justify-center space-y-1.5">
+                                    <div class="flex items-center justify-center gap-2 w-full">
+                                        <span class="h-[1px] w-7 bg-gradient-to-r from-transparent to-sky-300"></span>
+                                        <span class="text-[9px] font-extrabold uppercase tracking-[0.2em] text-[#0E427C] flex items-center gap-1">
+                                            <span class="text-amber-400 text-[10px]">✦</span>
+                                            <span>Personal Motto</span>
+                                            <span class="text-amber-400 text-[10px]">✦</span>
+                                        </span>
+                                        <span class="h-[1px] w-7 bg-gradient-to-l from-transparent to-sky-300"></span>
+                                    </div>
+                                    <p id="id-card-back-quote" class="font-serif italic text-[11.5px] sm:text-[12.5px] font-semibold text-slate-800 leading-relaxed text-center w-full">
+                                        <span class="block">"You don't need to be a perfect person,</span>
+                                        <span class="block">just be someone that many people wish to become."</span>
+                                    </p>
+                                </div>
+
+                                <!-- THỐNG KÊ NHỎ TỪ NHẬT KÝ CỦA BẠN -->
+                                <div class="relative z-10 grid grid-cols-4 gap-1.5 text-center">
+                                    <div class="p-1.5 rounded-xl bg-white/85 border border-sky-200/80">
+                                        <p id="card-stat-entries" class="text-xs sm:text-sm font-extrabold text-diary-blue tabular-nums">0</p>
+                                        <p class="text-[9px] font-semibold text-slate-500">Trang viết</p>
+                                    </div>
+                                    <div class="p-1.5 rounded-xl bg-white/85 border border-sky-200/80">
+                                        <p id="card-stat-words" class="text-xs sm:text-sm font-extrabold text-diary-blue tabular-nums">0</p>
+                                        <p class="text-[9px] font-semibold text-slate-500">Tổng từ</p>
+                                    </div>
+                                    <div class="p-1.5 rounded-xl bg-white/85 border border-sky-200/80">
+                                        <p id="card-stat-favs" class="text-xs sm:text-sm font-extrabold text-amber-600 tabular-nums">0</p>
+                                        <p class="text-[9px] font-semibold text-slate-500">Yêu thích</p>
+                                    </div>
+                                    <div class="p-1.5 rounded-xl bg-white/85 border border-sky-200/80">
+                                        <p id="card-stat-songs" class="text-xs sm:text-sm font-extrabold text-spotify-green tabular-nums">0</p>
+                                        <p class="text-[9px] font-semibold text-slate-500">Bài nhạc</p>
+                                    </div>
+                                </div>
+
+                                <!-- DẢI MÃ VẠCH TRANG TRÍ KIỂU THẺ HỌC SINH NHẬT -->
+                                <div class="relative z-10 flex items-center justify-between pt-1 border-t border-dashed border-sky-200 text-[9px] font-mono text-slate-400">
+                                    <span>ID: TLD-2026-KEEPSAKE</span>
+                                    <span class="tracking-widest font-bold text-[#0E427C]/70">|||| ||| || |||| |</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <!-- CON DẤU ĐỎ GÓC DƯỚI BÊN PHẢI -->
-                    <div class="tld-student-red-seal">
-                        <span>TLD</span>
-                        <span class="text-[6.5px] border-t border-red-500/60 mt-0.5 pt-0.5">LƯU BÚT</span>
-                    </div>
+
                 </div>
             </div>
+
             <input type="file" id="profile-avatar-file" accept="image/*" onchange="handleCardAvatarUpload(event)" class="hidden">
             <!-- KHU VỰC ĐIỀN THÔNG TIN (MẶC ĐỊNH ẨN, CHỈ HIỆN KHI BẤM NÚT CÂY BÚT) -->
             <div id="profile-edit-section" class="hidden bg-slate-50/95 rounded-2xl border border-slate-200/80 p-3.5 space-y-2.5 text-left">
@@ -1188,6 +1595,10 @@
                         </select>
                     </div>
                 </div>
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-500 mb-1">Châm ngôn mặt sau thẻ (English)</label>
+                    <input type="text" id="profile-quote-input" oninput="livePreviewStudentCard()" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-300" placeholder="You don't need to be a perfect person...">
+                </div>
                 <p id="profile-save-feedback" class="text-[11px] font-semibold text-emerald-700 h-3.5"></p>
             </div>
             <!-- NÚT ĐĂNG XUẤT & ĐÓNG -->
@@ -1219,7 +1630,8 @@
             'diary_timetable_data',
             'diary_auto_song_titles',
             'diary_book_theme',
-            'diary_user_profile_card'
+            'diary_user_profile_card',
+            'diary_time_capsules'
         ];
         const PRIVATE_VAULT_KEY = 'diary_private_vault';
         const PRIVATE_UNLOCKED_FLAG = 'diary_private_unlocked';
@@ -1267,6 +1679,9 @@
         let forceEditUnlocked = false;
         let savedArchiveScrollTop = 0;
         let justOpenedDeleteOverlayAt = 0;
+        let filterArchiveFavoritesOnly = false;
+        let isIdCardFlipped = false;
+
         // TRẠNG THÁI PHÁT NHẠC LIÊN TỤC
         let currentMusicItems = [];
         let currentTrackIndex = -1;
@@ -1280,6 +1695,34 @@
             event: { label: 'Sự kiện', cellClass: 'border-amber-300 bg-amber-50/60', badgeClass: 'bg-amber-100 text-amber-800' },
             birthday: { label: 'Birthday', cellClass: 'border-sky-300 bg-sky-50/70', badgeClass: 'bg-sky-100 text-sky-700' },
             chill: { label: 'Chill', cellClass: 'border-emerald-300 bg-emerald-50/60', badgeClass: 'bg-emerald-100 text-emerald-800' }
+        };
+        // CẤU HÌNH PHẢN ỨNG TRANG SỔ THEO MOOD
+        const MOOD_REACTIONS = {
+            '😊': {
+                auraClass: 'mood-aura-happy',
+                label: '☀ Nắng nhẹ',
+                badgeClass: 'bg-amber-100/90 text-amber-800 border border-amber-200/80'
+            },
+            '😌': {
+                auraClass: 'mood-aura-calm',
+                label: '🍃 Êm dịu',
+                badgeClass: 'bg-teal-100/90 text-teal-800 border border-teal-200/80'
+            },
+            '😢': {
+                auraClass: 'mood-aura-sad',
+                label: '🌧 Mưa rơi',
+                badgeClass: 'bg-sky-100/90 text-sky-800 border border-sky-200/80'
+            },
+            '🔥': {
+                auraClass: 'mood-aura-fire',
+                label: '✨ Nhiệt huyết',
+                badgeClass: 'bg-rose-100/90 text-rose-800 border border-rose-200/80'
+            },
+            '🤔': {
+                auraClass: 'mood-aura-think',
+                label: '🌙 Suy tư',
+                badgeClass: 'bg-violet-100/90 text-violet-800 border border-violet-200/80'
+            }
         };
         // KHUNG GIỜ TỰ ĐỘNG THEO TỪNG CA HỌC
         const SLOT_TIME_MAP = {
@@ -1329,6 +1772,8 @@
             '"Hãy tử tế với chính mình, bạn đang làm rất tốt rồi!"',
             '"Niềm tin vào bản thân là chìa khóa mở mọi cánh cửa thành công."'
         ];
+        const DEFAULT_ENGLISH_MOTTO = "You don't need to be a perfect person, just be someone that many people wish to become.";
+
         function countWords(text) {
             const trimmed = (text || '').trim();
             return trimmed ? trimmed.split(/\s+/).length : 0;
@@ -1440,6 +1885,18 @@
             if (parts.length !== 3) return dateStr;
             return `${parts[2]}/${parts[1]}/${parts[0]}`;
         }
+        function renderFormattedMotto(el, rawText) {
+            if (!el) return;
+            const clean = (rawText || DEFAULT_ENGLISH_MOTTO).trim().replace(/^["']|["']$/g, '');
+            const commaIdx = clean.indexOf(',');
+            if (commaIdx !== -1 && commaIdx < clean.length - 1) {
+                const line1 = clean.slice(0, commaIdx + 1).trim();
+                const line2 = clean.slice(commaIdx + 1).trim();
+                el.innerHTML = `<span class="block">"${line1}</span><span class="block">${line2}"</span>`;
+            } else {
+                el.innerHTML = `<span class="block">"${clean}"</span>`;
+            }
+        }
         function getStoredProfileData() {
             try {
                 const raw = localStorage.getItem(PROFILE_DATA_KEY);
@@ -1449,6 +1906,7 @@
                     name: (parsed && parsed.name) ? parsed.name : 'Trần Linh Đan',
                     dob: (parsed && parsed.dob) ? parsed.dob : '',
                     zodiac: (parsed && parsed.zodiac) ? parsed.zodiac : '',
+                    motto: (parsed && parsed.motto) ? parsed.motto : DEFAULT_ENGLISH_MOTTO,
                     avatar: (parsed && parsed.avatar && typeof parsed.avatar === 'object')
                         ? parsed.avatar
                         : { type: 'logo', dataUrl: '' }
@@ -1459,6 +1917,7 @@
                     name: 'Trần Linh Đan',
                     dob: '',
                     zodiac: '',
+                    motto: DEFAULT_ENGLISH_MOTTO,
                     avatar: { type: 'logo', dataUrl: '' }
                 };
             }
@@ -1476,6 +1935,37 @@
             } else {
                 container.innerHTML = `<div class="w-full h-full bg-white flex flex-col items-center justify-center p-2"><img src="${APP_LOGO_URL}" alt="Logo TLD" class="w-14 h-14 object-contain"><span class="text-[9px] font-extrabold text-[#0E427C] tracking-widest uppercase mt-1">TLD</span></div>`;
             }
+        }
+        function flipStudentKeepsakeCard(event) {
+            if (event) event.stopPropagation();
+            const inner = document.getElementById('id-flip-inner');
+            if (!inner) return;
+            isIdCardFlipped = !isIdCardFlipped;
+            if (isIdCardFlipped) inner.classList.add('is-flipped');
+            else inner.classList.remove('is-flipped');
+            playPageTurnSound();
+        }
+        function updateStudentCardBackStats() {
+            const entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
+            const dates = Object.keys(entries);
+            let totalWords = 0;
+            let favCount = 0;
+            let songCount = 0;
+            dates.forEach(d => {
+                const item = entries[d];
+                const txt = (typeof item === 'object' && item !== null) ? (item.content || '') : (item || '');
+                totalWords += countWords(txt);
+                if (typeof item === 'object' && item !== null && item.bookmarked) favCount++;
+                if (typeof item === 'object' && item !== null && item.spotify && item.spotify.trim()) songCount++;
+            });
+            const elEntries = document.getElementById('card-stat-entries');
+            const elWords = document.getElementById('card-stat-words');
+            const elFavs = document.getElementById('card-stat-favs');
+            const elSongs = document.getElementById('card-stat-songs');
+            if (elEntries) elEntries.innerText = dates.length;
+            if (elWords) elWords.innerText = totalWords;
+            if (elFavs) elFavs.innerText = favCount;
+            if (elSongs) elSongs.innerText = songCount;
         }
         function handleCardAvatarClick() {
             if (isLoggedOutGuestView()) return;
@@ -1527,18 +2017,22 @@
             const nameInput = document.getElementById('profile-name-input');
             const dobInput = document.getElementById('profile-dob-input');
             const zodiacSelect = document.getElementById('profile-zodiac-select');
+            const quoteInput = document.getElementById('profile-quote-input');
             const classVal = (classInput ? classInput.value : '').trim() || '7/8 · K2026';
             const nameVal = (nameInput ? nameInput.value : '').trim() || 'Trần Linh Đan';
             const dobVal = dobInput ? dobInput.value : '';
+            const mottoVal = (quoteInput ? quoteInput.value : '').trim() || DEFAULT_ENGLISH_MOTTO;
             const effectiveZodiac = (zodiacSelect && zodiacSelect.value) ? zodiacSelect.value : (getZodiacByDateStr(dobVal) || 'Chưa cập nhật');
             const classDisplay = document.getElementById('id-card-class-display');
             const nameEl = document.getElementById('profile-display-name');
             const dobDisplay = document.getElementById('id-card-dob-display');
             const zodiacDisplay = document.getElementById('id-card-zodiac-display');
+            const quoteDisplay = document.getElementById('id-card-back-quote');
             if (classDisplay) classDisplay.innerText = classVal;
             if (nameEl) nameEl.innerText = nameVal;
             if (dobDisplay) dobDisplay.innerText = formatDobDisplay(dobVal);
             if (zodiacDisplay) zodiacDisplay.innerText = effectiveZodiac;
+            if (quoteDisplay) renderFormattedMotto(quoteDisplay, mottoVal);
         }
         function syncZodiacPreviewFromDob() {
             const dobInput = document.getElementById('profile-dob-input');
@@ -1559,15 +2053,18 @@
             const nameInput = document.getElementById('profile-name-input');
             const dobInput = document.getElementById('profile-dob-input');
             const zodiacSelect = document.getElementById('profile-zodiac-select');
+            const quoteInput = document.getElementById('profile-quote-input');
             const classVal = (classInput ? classInput.value : '').trim() || '7/8 · K2026';
             const nameVal = (nameInput ? nameInput.value : '').trim() || 'Trần Linh Đan';
             const dobVal = dobInput ? dobInput.value : '';
+            const mottoVal = (quoteInput ? quoteInput.value : '').trim() || DEFAULT_ENGLISH_MOTTO;
             const chosenZodiac = (zodiacSelect && zodiacSelect.value) ? zodiacSelect.value : getZodiacByDateStr(dobVal);
             localStorage.setItem(PROFILE_DATA_KEY, JSON.stringify({
                 classCohort: classVal,
                 name: nameVal,
                 dob: dobVal,
                 zodiac: chosenZodiac,
+                motto: mottoVal,
                 avatar: draftCardAvatar
             }));
             pushToCloudSync();
@@ -1584,6 +2081,11 @@
         }
         function openProfileModalFromMenu() {
             closeMoreDotsMenu();
+            isIdCardFlipped = false;
+            const inner = document.getElementById('id-flip-inner');
+            if (inner) inner.classList.remove('is-flipped');
+            updateStudentCardBackStats();
+
             const isGuest = isLoggedOutGuestView();
             const profile = getStoredProfileData();
             draftCardAvatar = profile.avatar ? { ...profile.avatar } : { type: 'logo', dataUrl: '' };
@@ -1597,10 +2099,12 @@
             const closeBtn = document.getElementById('profile-close-btn');
             const dobDisplay = document.getElementById('id-card-dob-display');
             const zodiacDisplay = document.getElementById('id-card-zodiac-display');
+            const quoteDisplay = document.getElementById('id-card-back-quote');
             const classInput = document.getElementById('profile-class-input');
             const nameInput = document.getElementById('profile-name-input');
             const dobInput = document.getElementById('profile-dob-input');
             const zodiacSelect = document.getElementById('profile-zodiac-select');
+            const quoteInput = document.getElementById('profile-quote-input');
             const editSection = document.getElementById('profile-edit-section');
             const fb = document.getElementById('profile-save-feedback');
             if (fb) fb.innerText = '';
@@ -1612,6 +2116,7 @@
                 if (nameEl) nameEl.innerText = 'TK Guest';
                 if (dobDisplay) dobDisplay.innerText = '—';
                 if (zodiacDisplay) zodiacDisplay.innerText = '—';
+                if (quoteDisplay) renderFormattedMotto(quoteDisplay, DEFAULT_ENGLISH_MOTTO);
                 renderStudentCardAvatar(null, true);
                 if (avatarFrame) avatarFrame.classList.remove('is-editable');
                 if (hoverHint) hoverHint.classList.add('hidden');
@@ -1619,12 +2124,14 @@
                 if (closeBtn) closeBtn.classList.add('col-span-2');
             } else {
                 const effectiveZodiac = profile.zodiac || getZodiacByDateStr(profile.dob) || 'Chưa cập nhật';
+                const effectiveMotto = (profile.motto || DEFAULT_ENGLISH_MOTTO).replace(/^["']|["']$/g, '');
                 if (badgeEl) badgeEl.innerText = 'Tài khoản cá nhân';
                 if (pencilBtn) pencilBtn.classList.remove('hidden');
                 if (classDisplay) classDisplay.innerText = profile.classCohort || '7/8 · K2026';
                 if (nameEl) nameEl.innerText = profile.name;
                 if (dobDisplay) dobDisplay.innerText = formatDobDisplay(profile.dob);
                 if (zodiacDisplay) zodiacDisplay.innerText = effectiveZodiac;
+                if (quoteDisplay) renderFormattedMotto(quoteDisplay, effectiveMotto);
                 renderStudentCardAvatar(draftCardAvatar, false);
                 if (avatarFrame) avatarFrame.classList.add('is-editable');
                 if (hoverHint) hoverHint.classList.remove('hidden');
@@ -1634,6 +2141,7 @@
                 if (nameInput) nameInput.value = profile.name;
                 if (dobInput) dobInput.value = profile.dob;
                 if (zodiacSelect) zodiacSelect.value = profile.zodiac || '';
+                if (quoteInput) quoteInput.value = effectiveMotto;
                 syncZodiacPreviewFromDob();
             }
             const modal = document.getElementById('profile-modal');
@@ -1824,6 +2332,7 @@
             applyWhiteBackgroundHomeIcon();
             applySavedBookTheme();
             updateLockButtonVisibility();
+            updateCapsuleBadge();
             pullFromCloudSync(false);
             setTimeout(() => {
                 splashScreen.classList.add('opacity-0');
@@ -1964,6 +2473,9 @@
                 let keyword = archiveSearchInput.value.toLowerCase().trim();
                 let dates = Object.keys(entries).sort().reverse().filter(date => {
                     let entryData = entries[date];
+                    if (filterArchiveFavoritesOnly && !(typeof entryData === 'object' && entryData !== null && entryData.bookmarked)) {
+                        return false;
+                    }
                     let content = (typeof entryData === 'object' && entryData !== null) ? (entryData.content || '') : entryData;
                     let dateObj = new Date(date + 'T00:00:00');
                     let formattedDateStr = dateObj.toLocaleDateString('vi-VN');
@@ -2396,18 +2908,69 @@
             }
             weekDates.forEach(date => renderDiaryItem(date, entries[date], diaryList));
         }
-        // KHO TÀNG KÝ ỨC: CHỈ HIỆN NGÀY VÀ EMOJI MẶT, NHẤN GIỮ ĐỂ HIỆN NÚT XÓA
+
+        // BOOKMARK / ĐÁNH DẤU TRANG YÊU THÍCH
+        function updateBookmarkVisuals(isBookmarked) {
+            const stamp = document.getElementById('ex-libris-stamp');
+            const star = document.getElementById('ex-libris-star');
+            if (stamp) {
+                if (isBookmarked) stamp.classList.add('is-bookmarked');
+                else stamp.classList.remove('is-bookmarked');
+            }
+            if (star) {
+                star.innerText = isBookmarked ? '★' : '✦';
+            }
+        }
+
+        function toggleCurrentEntryBookmark() {
+            if (!currentActiveDate) return;
+            let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
+            let raw = entries[currentActiveDate];
+            if (!raw) return;
+
+            let entryObj = (typeof raw === 'object' && raw !== null)
+                ? { ...raw }
+                : { content: String(raw), mood: '', spotify: '', bookTheme: 'sky' };
+
+            entryObj.bookmarked = !Boolean(entryObj.bookmarked);
+            entries[currentActiveDate] = entryObj;
+            localStorage.setItem('diary_entries', JSON.stringify(entries));
+            pushToCloudSync();
+
+            updateBookmarkVisuals(entryObj.bookmarked);
+            loadCurrentWeekDiary();
+            if (!archiveScreen.classList.contains('hidden')) loadArchiveList();
+        }
+
+        function toggleArchiveFavoriteFilter() {
+            filterArchiveFavoritesOnly = !filterArchiveFavoritesOnly;
+            const btn = document.getElementById('archive-fav-filter-btn');
+            if (btn) {
+                if (filterArchiveFavoritesOnly) {
+                    btn.className = 'px-2.5 py-1 rounded-xl border border-amber-400 bg-amber-400 text-white text-[11px] font-bold shadow-2xs transition flex items-center gap-1';
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-xl border border-amber-200 bg-amber-50/70 text-amber-800 text-[11px] font-semibold hover:bg-amber-100 transition flex items-center gap-1';
+                }
+            }
+            loadArchiveList();
+        }
+
+        // KHO TÀNG KÝ ỨC: CHỈ HIỆN NGÀY VÀ EMOJI MẶT (+ DẤU SAO NẾU BOOKMARK), NHẤN GIỮ ĐỂ HIỆN NÚT XÓA
         function renderArchiveTile(date, entryData, container) {
             let moodIcon = (typeof entryData === 'object' && entryData !== null && entryData.mood) ? entryData.mood : '🙂';
+            let isFav = Boolean(typeof entryData === 'object' && entryData !== null && entryData.bookmarked);
             let dateObj = new Date(date + 'T00:00:00');
             let shortDate = dateObj.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
             let tile = document.createElement('div');
             tile.className = 'relative select-none';
             let btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'w-full p-2.5 luxury-card-row rounded-xl flex items-center justify-between gap-2';
+            btn.className = `w-full p-2.5 luxury-card-row rounded-xl flex items-center justify-between gap-2 ${isFav ? 'border-amber-300/90 bg-amber-50/40' : ''}`;
             btn.innerHTML = `
-                <span class="text-xs font-bold text-diary-blue truncate">${shortDate}</span>
+                <span class="text-xs font-bold text-diary-blue truncate flex items-center gap-1">
+                    ${isFav ? '<span class="text-amber-500 text-[11px]">★</span>' : ''}
+                    <span>${shortDate}</span>
+                </span>
                 <span class="text-base shrink-0">${moodIcon}</span>
             `;
             let delBtn = document.createElement('button');
@@ -2464,6 +3027,9 @@
             let dates = Object.keys(entries).sort().reverse();
             let filteredDates = dates.filter(date => {
                 let entryData = entries[date];
+                if (filterArchiveFavoritesOnly && !(typeof entryData === 'object' && entryData !== null && entryData.bookmarked)) {
+                    return false;
+                }
                 let content = (typeof entryData === 'object' && entryData !== null) ? (entryData.content || '') : entryData;
                 let dateObj = new Date(date + 'T00:00:00');
                 let formattedDateStr = dateObj.toLocaleDateString('vi-VN');
@@ -2472,7 +3038,7 @@
                 return content.toLowerCase().includes(keyword) || formattedDateStr.includes(keyword) || date.includes(keyword) || fullWeekdayStr.includes(keyword) || shortWeekdayStr.includes(keyword);
             });
             if (filteredDates.length === 0) {
-                archiveList.innerHTML = '<p class="text-center text-gray-400 py-4 text-xs">Không tìm thấy bài nhật ký cũ nào.</p>';
+                archiveList.innerHTML = `<p class="text-center text-gray-400 py-4 text-xs">${filterArchiveFavoritesOnly ? 'Chưa có trang nhật ký nào được đánh dấu yêu thích.' : 'Không tìm thấy bài nhật ký cũ nào.'}</p>`;
                 return;
             }
             let weeksMap = {};
@@ -2501,6 +3067,7 @@
         function renderDiaryItem(date, entryData, container) {
             let moodIcon = (typeof entryData === 'object' && entryData !== null && entryData.mood) ? entryData.mood : '';
             let hasMusic = (typeof entryData === 'object' && entryData.spotify) ? '🎵 ' : '';
+            let favStar = (typeof entryData === 'object' && entryData !== null && entryData.bookmarked) ? '<span class="text-amber-500 text-xs">★</span> ' : '';
             let expiredEdit = isEntryExpiredForEdit(date);
             let div = document.createElement('div');
             div.className = "flex justify-between items-center p-3 luxury-card-row rounded-xl";
@@ -2513,7 +3080,7 @@
                 <div class="flex items-center space-x-2.5 overflow-hidden">
                     <span class="text-base">${moodIcon}</span>
                     <div class="flex flex-col overflow-hidden">
-                        <span class="font-medium text-diary-text text-xs sm:text-sm truncate">${hasMusic}${formattedDate}</span>
+                        <span class="font-medium text-diary-text text-xs sm:text-sm truncate">${favStar}${hasMusic}${formattedDate}</span>
                         ${lockedBadge}
                     </div>
                 </div>
@@ -2525,12 +3092,21 @@
             `;
             container.appendChild(div);
         }
+
+        // MÁY GACHA KÝ ỨC PASTEL CUTE (THAY CHO ỐNG XĂM GIEO QUẺ)
+        const CAPSULE_TOP_GRADIENTS = [
+            'from-sky-300 to-cyan-300',
+            'from-pink-300 to-rose-300',
+            'from-amber-200 to-yellow-300',
+            'from-teal-300 to-emerald-300',
+            'from-indigo-300 to-purple-300'
+        ];
         function startDrawMemoryEffect() {
             if (isDrawingMemory) return;
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
             let dates = Object.keys(entries);
             if (dates.length === 0) {
-                alert('Bạn chưa có bài nhật ký nào để gieo quẻ!');
+                alert('Bạn chưa có bài nhật ký nào để quay gacha!');
                 return;
             }
             isDrawingMemory = true;
@@ -2540,51 +3116,87 @@
             let finalMood = (typeof finalEntry === 'object' && finalEntry.mood) ? finalEntry.mood : '✨';
             let finalDateObj = new Date(finalDate + 'T00:00:00');
             let diffDays = Math.round((new Date().setHours(0,0,0,0) - finalDateObj.getTime()) / (1000 * 60 * 60 * 24));
-            let timeAgoText = diffDays === 0 ? 'Quẻ ký ức từ hôm nay' : (diffDays > 0 ? `Quẻ ký ức từ ${diffDays} ngày trước` : `Quẻ ký ức từ ${Math.abs(diffDays)} ngày tới`);
+            let timeAgoText = diffDays === 0 ? 'Viên ký ức từ hôm nay' : (diffDays > 0 ? `Viên ký ức từ ${diffDays} ngày trước` : `Viên ký ức từ ${Math.abs(diffDays)} ngày tới`);
+
             const drawModal = document.getElementById('draw-modal');
             const stageTitle = document.getElementById('draw-stage-title');
-            const cupStage = document.getElementById('temple-cup-stage');
-            const cupWrapper = document.getElementById('temple-cup-wrapper');
-            const poppedStick = document.getElementById('popped-stick');
-            const poppedStickMood = document.getElementById('popped-stick-mood');
+            const machineStage = document.getElementById('gacha-machine-stage');
+            const machineBody = document.getElementById('gacha-machine-body');
+            const knob = document.getElementById('gacha-knob');
+            const droppedCapsule = document.getElementById('dropped-gacha-capsule');
+            const capsuleTopHalf = document.getElementById('capsule-top-half');
+            const droppedMood = document.getElementById('dropped-capsule-mood');
             const unfoldedCard = document.getElementById('unfolded-fortune-card');
             const unfoldedMood = document.getElementById('unfolded-mood');
             const unfoldedDate = document.getElementById('unfolded-date');
             const unfoldedDaysAgo = document.getElementById('unfolded-days-ago');
             const subText = document.getElementById('draw-sub-text');
-            stageTitle.innerText = 'Đang lắc ống...';
-            subText.innerText = 'Đợi chút xem điều gì trồi lên nhé...';
-            cupStage.classList.remove('hidden');
-            cupWrapper.classList.add('animate-cup-shake');
-            poppedStick.classList.add('hidden');
-            poppedStick.classList.remove('animate-stick-pop');
+
+            const randGrad = CAPSULE_TOP_GRADIENTS[Math.floor(Math.random() * CAPSULE_TOP_GRADIENTS.length)];
+            capsuleTopHalf.className = `h-1/2 bg-gradient-to-r ${randGrad} flex items-center justify-center`;
+
+            stageTitle.innerText = 'Máy Gacha Ký Ức';
+            subText.innerText = 'Đang vặn núm quay capsule...';
+            machineStage.classList.remove('hidden');
+            machineBody.classList.add('animate-gacha-shake');
+
+            knob.classList.remove('animate-knob-turn');
+            void knob.offsetWidth;
+            knob.classList.add('animate-knob-turn');
+
+            for (let i = 1; i <= 5; i++) {
+                const b = document.getElementById('gacha-ball-' + i);
+                if (b) {
+                    b.classList.remove('gacha-ball-idle');
+                    b.classList.add('gacha-ball-swirl');
+                }
+            }
+
+            droppedCapsule.classList.add('hidden');
+            droppedCapsule.classList.remove('animate-capsule-drop', 'animate-capsule-open');
             unfoldedCard.classList.add('hidden');
             unfoldedCard.classList.remove('animate-unfold-scroll');
             drawModal.classList.remove('hidden');
+
+            // Giai đoạn 1: Rơi viên capsule ra cửa máy
             setTimeout(() => {
-                cupWrapper.classList.remove('animate-cup-shake');
-                stageTitle.innerText = 'Bất ngờ có quẻ trồi lên!';
-                subText.innerText = 'Đang mở thẻ quẻ...';
-                poppedStickMood.innerText = finalMood;
-                poppedStick.classList.remove('hidden');
-                poppedStick.classList.add('animate-stick-pop');
+                machineBody.classList.remove('animate-gacha-shake');
+                for (let i = 1; i <= 5; i++) {
+                    const b = document.getElementById('gacha-ball-' + i);
+                    if (b) {
+                        b.classList.remove('gacha-ball-swirl');
+                        b.classList.add('gacha-ball-idle');
+                    }
+                }
+                stageTitle.innerText = 'Tinh! Có capsule rơi ra kìa!';
+                subText.innerText = 'Đang mở vỏ capsule...';
+                droppedMood.innerText = finalMood;
+                droppedCapsule.classList.remove('hidden');
+                droppedCapsule.classList.add('animate-capsule-drop');
+
+                // Giai đoạn 2: Tách vỏ capsule & bung thẻ ký ức
                 setTimeout(() => {
-                    cupStage.classList.add('hidden');
-                    stageTitle.innerText = 'Mở thẻ quẻ ký ức';
-                    subText.innerText = 'Đang mở trang nhật ký của bạn...';
-                    unfoldedMood.innerText = finalMood;
-                    unfoldedDate.innerText = finalDateObj.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' });
-                    unfoldedDaysAgo.innerText = timeAgoText;
-                    unfoldedCard.classList.remove('hidden');
-                    unfoldedCard.classList.add('animate-unfold-scroll');
+                    droppedCapsule.classList.add('animate-capsule-open');
                     setTimeout(() => {
-                        drawModal.classList.add('hidden');
-                        isDrawingMemory = false;
-                        openView(finalDate, true);
-                    }, 1300);
-                }, 950);
-            }, 1750);
+                        machineStage.classList.add('hidden');
+                        stageTitle.innerText = 'Mở khóa ký ức!';
+                        subText.innerText = 'Đang lật đến trang nhật ký của bạn...';
+                        unfoldedMood.innerText = finalMood;
+                        unfoldedDate.innerText = finalDateObj.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' });
+                        unfoldedDaysAgo.innerText = timeAgoText;
+                        unfoldedCard.classList.remove('hidden');
+                        unfoldedCard.classList.add('animate-unfold-scroll');
+
+                        setTimeout(() => {
+                            drawModal.classList.add('hidden');
+                            isDrawingMemory = false;
+                            openView(finalDate, true);
+                        }, 1250);
+                    }, 360);
+                }, 780);
+            }, 1450);
         }
+
         function checkLastWeekMemory(dateStr) {
             const box = document.getElementById('last-week-memory-box');
             const titleEl = document.getElementById('last-week-memory-title');
@@ -2647,6 +3259,25 @@
             if (!shell) return;
             validThemes.forEach(t => shell.classList.remove('theme-' + t));
             shell.classList.add('theme-' + chosen);
+        }
+        function applyPageMoodReaction(moodIcon) {
+            const bookPage = document.getElementById('diary-book-page');
+            const ambientTag = document.getElementById('view-mood-ambient-tag');
+            if (bookPage) {
+                Object.values(MOOD_REACTIONS).forEach(cfg => bookPage.classList.remove(cfg.auraClass));
+            }
+            const reaction = MOOD_REACTIONS[moodIcon] || null;
+            if (reaction) {
+                if (bookPage) bookPage.classList.add(reaction.auraClass);
+                if (ambientTag) {
+                    ambientTag.innerText = reaction.label;
+                    ambientTag.className = `mood-ambient-badge text-[9.5px] px-1.5 py-0.2 rounded-full font-semibold ${reaction.badgeClass}`;
+                    ambientTag.classList.remove('hidden');
+                }
+            } else if (ambientTag) {
+                ambientTag.innerText = '';
+                ambientTag.classList.add('hidden');
+            }
         }
         function setBookTheme(themeName, shouldSync = true) {
             const validThemes = ['sky', 'bluehour', 'ivory', 'mint'];
@@ -2784,17 +3415,28 @@
             let contentText = typeof entryData === 'object' && entryData !== null ? (entryData.content || '') : (entryData || '');
             let moodIcon = (typeof entryData === 'object' && entryData !== null && entryData.mood) ? entryData.mood : '';
             let spotifyUrl = (typeof entryData === 'object' && entryData !== null && entryData.spotify) ? entryData.spotify : '';
+            let isBookmarked = Boolean(typeof entryData === 'object' && entryData !== null && entryData.bookmarked);
             let entryTheme = (typeof entryData === 'object' && entryData !== null && entryData.bookTheme)
                 ? entryData.bookTheme
                 : (localStorage.getItem('diary_book_theme') || 'sky');
             applyHardcoverShellTheme(entryTheme);
+            applyPageMoodReaction(moodIcon);
+            updateBookmarkVisuals(isBookmarked);
             
             let dateObj = new Date(date + 'T00:00:00');
             let formattedDate = dateObj.toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             
             viewMood.innerText = moodIcon || '🙂';
             viewDateTitle.innerText = `Ngày ${formattedDate}`;
-            viewContent.innerText = contentText || 'Không có nội dung.';
+            const viewTextBody = document.getElementById('view-text-body');
+            if (viewTextBody) {
+                const cleanedText = (contentText || '').replace(/^(?:[ \t]*\r?\n)+/, '');
+                viewTextBody.innerText = cleanedText || 'Không có nội dung.';
+            }
+            const entryPolaroids = (typeof entryData === 'object' && entryData !== null && Array.isArray(entryData.polaroids))
+                ? entryData.polaroids
+                : [];
+            renderViewPolaroidGallery(entryPolaroids);
             const viewWordCountEl = document.getElementById('view-word-count');
             if (viewWordCountEl) {
                 viewWordCountEl.innerText = `${countWords(contentText)} từ`;
@@ -2817,7 +3459,7 @@
             if (isRandom) {
                 let diffDays = Math.round((new Date().setHours(0,0,0,0) - dateObj.getTime()) / (1000 * 60 * 60 * 24));
                 let timeAgoText = diffDays === 0 ? 'hôm nay' : (diffDays > 0 ? `${diffDays} ngày trước` : `${Math.abs(diffDays)} ngày tới`);
-                randomCaption.innerText = `Quẻ ký ức từ ${timeAgoText}`;
+                randomCaption.innerText = `Capsule ký ức từ ${timeAgoText}`;
                 randomBanner.classList.remove('hidden');
             } else {
                 randomBanner.classList.add('hidden');
@@ -2834,6 +3476,7 @@
         function closeViewScreen() {
             if (isQuietReadingMode) toggleQuietReadingMode(false);
             applySavedBookTheme();
+            applyPageMoodReaction('');
             viewScreen.classList.add('hidden');
             if (previousScreen === 'archive-screen') {
                 archiveScreen.classList.remove('hidden');
@@ -2924,6 +3567,10 @@
                 clearMoodSelection();
                 setEditorBookTheme(defaultTheme);
             }
+            draftPolaroidMedia = (entryData && typeof entryData === 'object' && Array.isArray(entryData.polaroids))
+                ? entryData.polaroids.map(m => ({ ...m }))
+                : [];
+            renderEditorPolaroidList();
             updateEditorWordCount();
             resetScrollPositions([entryContent]);
         }
@@ -2972,11 +3619,20 @@
             let spotifyVal = spotifyLinkInput.value.trim();
             if (!dateVal) { alert('Vui lòng chọn ngày!'); return; }
             let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
+            let prevObj = (typeof entries[dateVal] === 'object' && entries[dateVal] !== null) ? entries[dateVal] : {};
             entries[dateVal] = {
                 content: contentVal,
                 mood: selectedMood || '',
                 spotify: spotifyVal,
-                bookTheme: selectedEditorBookTheme || 'sky'
+                bookTheme: selectedEditorBookTheme || 'sky',
+                bookmarked: Boolean(prevObj.bookmarked),
+                polaroids: draftPolaroidMedia
+                    .filter(m => m && m.type !== 'video')
+                    .map(m => ({
+                        type: 'image',
+                        dataUrl: m.dataUrl || '',
+                        caption: m.caption || ''
+                    }))
             };
             localStorage.setItem('diary_entries', JSON.stringify(entries));
             pushToCloudSync();
@@ -3272,6 +3928,301 @@
             closeTimetableModal();
             renderTimetable();
         }
+
+        const capsuleScreen = document.getElementById('capsule-screen');
+        const TIME_CAPSULE_KEY = 'diary_time_capsules';
+        const VIDEO_DB_NAME = 'tld_polaroid_videos_db';
+        const VIDEO_STORE_NAME = 'videos';
+        let videoDbPromise = null;
+
+        function openVideoDb() {
+            if (videoDbPromise) return videoDbPromise;
+            videoDbPromise = new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) {
+                    resolve(null);
+                    return;
+                }
+                const req = indexedDB.open(VIDEO_DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(VIDEO_STORE_NAME)) {
+                        db.createObjectStore(VIDEO_STORE_NAME, { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = (e) => resolve(e.target.result);
+                req.onerror = () => resolve(null);
+            });
+            return videoDbPromise;
+        }
+
+        async function saveVideoBlobToIdb(videoId, blob, fileName, fileSize) {
+            try {
+                const db = await openVideoDb();
+                if (!db || !blob) return false;
+                return await new Promise((resolve) => {
+                    const tx = db.transaction(VIDEO_STORE_NAME, 'readwrite');
+                    const store = tx.objectStore(VIDEO_STORE_NAME);
+                    store.put({
+                        id: videoId,
+                        blob,
+                        fileName: fileName || 'video.mp4',
+                        fileSize: fileSize || blob.size || 0,
+                        savedAt: Date.now()
+                    });
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                });
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function getVideoBlobUrlFromIdb(videoId) {
+            try {
+                if (!videoId) return '';
+                const db = await openVideoDb();
+                if (!db) return '';
+                return await new Promise((resolve) => {
+                    const tx = db.transaction(VIDEO_STORE_NAME, 'readonly');
+                    const store = tx.objectStore(VIDEO_STORE_NAME);
+                    const req = store.get(videoId);
+                    req.onsuccess = () => {
+                        const rec = req.result;
+                        if (rec && rec.blob) {
+                            resolve(URL.createObjectURL(rec.blob));
+                        } else {
+                            resolve('');
+                        }
+                    };
+                    req.onerror = () => resolve('');
+                });
+            } catch (e) {
+                return '';
+            }
+        }
+
+        async function deleteVideoBlobFromIdb(videoId) {
+            try {
+                if (!videoId) return;
+                const db = await openVideoDb();
+                if (!db) return;
+                const tx = db.transaction(VIDEO_STORE_NAME, 'readwrite');
+                tx.objectStore(VIDEO_STORE_NAME).delete(videoId);
+            } catch (e) {}
+        }
+        let draftPolaroidMedia = [];
+
+        function renderEditorPolaroidList() {
+            const listEl = document.getElementById('editor-polaroid-list');
+            const badgeEl = document.getElementById('editor-media-count-badge');
+            if (badgeEl) {
+                badgeEl.innerText = `${draftPolaroidMedia.length} mục Polaroid`;
+            }
+            if (!listEl) return;
+            listEl.innerHTML = '';
+            if (!draftPolaroidMedia.length) {
+                listEl.classList.add('hidden');
+                return;
+            }
+            listEl.classList.remove('hidden');
+            draftPolaroidMedia.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'relative shrink-0 w-28 bg-white p-1.5 pb-2 rounded-xl border border-sky-200 shadow-2xs flex flex-col gap-1';
+                card.innerHTML = `
+                    <button type="button" onclick="removeDraftPolaroid(${idx})" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-xs hover:bg-rose-600" title="Gỡ mục này">×</button>
+                    <img src="${item.dataUrl}" alt="Polaroid" class="w-full h-16 object-cover rounded-lg">
+                    <input type="text" value="${(item.caption || '').replace(/"/g, '&quot;')}" oninput="updateDraftPolaroidCaption(${idx}, this.value)" placeholder="Chú thích..." class="w-full px-1.5 py-0.5 bg-amber-50/60 border border-amber-900/10 rounded text-[10px] font-serif italic text-slate-700 focus:outline-none">
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function removeDraftPolaroid(index) {
+            draftPolaroidMedia.splice(index, 1);
+            renderEditorPolaroidList();
+        }
+
+        function updateDraftPolaroidCaption(index, val) {
+            if (draftPolaroidMedia[index]) {
+                draftPolaroidMedia[index].caption = val;
+            }
+        }
+
+        function triggerPolaroidCapture() {
+            const inp = document.getElementById('polaroid-photo-input');
+            if (inp) { inp.value = ''; inp.click(); }
+        }
+
+        function handlePolaroidFilesSelected(event) {
+            const files = Array.from((event.target && event.target.files) || []);
+            if (!files.length) return;
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxSide = 640;
+                        const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * ratio);
+                        canvas.height = Math.round(img.height * ratio);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        draftPolaroidMedia.push({
+                            type: 'image',
+                            dataUrl: canvas.toDataURL('image/jpeg', 0.82),
+                            caption: ''
+                        });
+                        renderEditorPolaroidList();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderViewPolaroidGallery(mediaList) {
+            const gallery = document.getElementById('view-polaroid-gallery');
+            if (!gallery) return;
+            gallery.innerHTML = '';
+            const items = Array.isArray(mediaList) ? mediaList.filter(i => i && i.type !== 'video') : [];
+            if (!items.length) {
+                gallery.classList.add('hidden');
+                return;
+            }
+            gallery.classList.remove('hidden');
+            items.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'polaroid-card-item';
+                const capText = (item.caption || '').trim();
+                card.innerHTML = `
+                    <div class="polaroid-media-box"><img src="${item.dataUrl}" alt="Ảnh Polaroid"></div>
+                    ${capText ? `<div class="polaroid-caption-text">${capText}</div>` : ''}
+                `;
+                gallery.appendChild(card);
+            });
+        }
+
+        // HỘP THƯ TƯƠNG LAI (TIME CAPSULE)
+        function getTimeCapsules() {
+            try {
+                const raw = localStorage.getItem(TIME_CAPSULE_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function updateCapsuleBadge() {
+            const badge = document.getElementById('capsule-badge-count');
+            if (!badge) return;
+            const list = getTimeCapsules();
+            badge.innerText = String(list.length);
+        }
+
+        function showTimeCapsuleScreen() {
+            mainScreen.classList.add('hidden');
+            viewScreen.classList.add('hidden');
+            editorScreen.classList.add('hidden');
+            archiveScreen.classList.add('hidden');
+            calendarScreen.classList.add('hidden');
+            timetableScreen.classList.add('hidden');
+            musicScreen.classList.add('hidden');
+            if (capsuleScreen) capsuleScreen.classList.remove('hidden');
+            setActiveMenu('nav-capsule');
+            const dateInp = document.getElementById('capsule-unlock-date');
+            if (dateInp && !dateInp.value) {
+                const nextMonth = new Date();
+                nextMonth.setMonth(nextMonth.getMonth() + 1);
+                dateInp.value = nextMonth.toLocaleDateString('en-CA');
+            }
+            const fb = document.getElementById('capsule-create-status');
+            if (fb) fb.innerText = '';
+            renderTimeCapsules();
+            resetScrollPositions([document.getElementById('capsule-list')]);
+        }
+
+        function createTimeCapsuleLetter() {
+            const dateInp = document.getElementById('capsule-unlock-date');
+            const titleInp = document.getElementById('capsule-title-input');
+            const msgInp = document.getElementById('capsule-message-input');
+            const statusEl = document.getElementById('capsule-create-status');
+            const unlockDate = dateInp ? dateInp.value : '';
+            const title = (titleInp ? titleInp.value : '').trim() || 'Thư gửi chính mình';
+            const message = (msgInp ? msgInp.value : '').trim();
+
+            if (!unlockDate) {
+                if (statusEl) statusEl.innerText = 'Chọn ngày mở khóa trước nhé!';
+                return;
+            }
+            if (!message) {
+                if (statusEl) statusEl.innerText = 'Viết vài dòng nhắn gửi trước khi niêm phong!';
+                return;
+            }
+
+            const list = getTimeCapsules();
+            list.unshift({
+                id: 'cap_' + Date.now(),
+                unlockDate,
+                title,
+                message,
+                createdAt: new Date().toLocaleDateString('en-CA')
+            });
+            localStorage.setItem(TIME_CAPSULE_KEY, JSON.stringify(list));
+            pushToCloudSync();
+            updateCapsuleBadge();
+            if (titleInp) titleInp.value = '';
+            if (msgInp) msgInp.value = '';
+            if (statusEl) statusEl.innerText = 'Đã niêm phong thư thành công.';
+            renderTimeCapsules();
+        }
+
+        function deleteTimeCapsuleLetter(id) {
+            const list = getTimeCapsules().filter(item => item.id !== id);
+            localStorage.setItem(TIME_CAPSULE_KEY, JSON.stringify(list));
+            pushToCloudSync();
+            updateCapsuleBadge();
+            renderTimeCapsules();
+        }
+
+        function renderTimeCapsules() {
+            const container = document.getElementById('capsule-list');
+            if (!container) return;
+            container.innerHTML = '';
+            const list = getTimeCapsules();
+            updateCapsuleBadge();
+            if (!list.length) {
+                container.innerHTML = '<p class="text-center text-gray-400 py-4 text-xs">Chưa có thư niêm phong nào.</p>';
+                return;
+            }
+            const todayKey = new Date().toLocaleDateString('en-CA');
+            list.forEach(item => {
+                const isUnlocked = item.unlockDate <= todayKey;
+                const dObj = new Date(item.unlockDate + 'T00:00:00');
+                const dateLabel = dObj.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const card = document.createElement('div');
+                card.className = `p-3 rounded-2xl border space-y-1.5 transition ${isUnlocked ? 'bg-white border-pink-300 shadow-xs' : 'bg-pink-50/45 border-pink-200/80'}`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 overflow-hidden">
+                            <span class="tld-sealed-stamp">TLD</span>
+                            <span class="font-bold text-xs text-diary-blue truncate">${item.title}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isUnlocked ? 'bg-emerald-100 text-emerald-700' : 'bg-pink-100 text-pink-700'}">${isUnlocked ? 'Đã mở khóa' : `Mở ${dateLabel}`}</span>
+                            <button type="button" onclick="deleteTimeCapsuleLetter('${item.id}')" class="text-[11px] text-slate-400 hover:text-rose-500 px-1" title="Xóa thư">×</button>
+                        </div>
+                    </div>
+                    ${isUnlocked
+                        ? `<p class="text-xs font-serif text-slate-700 whitespace-pre-wrap pt-1 border-t border-pink-100">${item.message}</p>`
+                        : `<p class="text-[11px] italic text-pink-800/80">Đang niêm phong, sẽ tự mở vào ngày ${dateLabel}.</p>`
+                    }
+                `;
+                container.appendChild(card);
+            });
+        }
+
         function showTimetableScreen() {
             mainScreen.classList.add('hidden');
             viewScreen.classList.add('hidden');
