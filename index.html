@@ -25,6 +25,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com">
 </script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -117,6 +118,49 @@
             box-shadow: 0 4px 12px -3px rgba(10, 77, 140, 0.08);
         }
         /* 4 TÔNG MÀU BÌA SỔ TAY CAO CẤP (BESPOKE BOOK THEMES) */
+        /* ĐỒNG BỘ MÀU VIỀN CON DẤU & KHUNG NHẠC SPOTIFY THEO MÀU BÌA */
+        .diary-hardcover-shell.theme-sky {
+            --book-accent: #B9DDF0;
+            --book-border: #8BBAD6;
+            --book-tint-bg: rgba(217, 238, 249, 0.72);
+            --book-tint-border: rgba(139, 186, 214, 0.85);
+            --book-shadow: rgba(10, 77, 140, 0.14);
+        }
+        .diary-hardcover-shell.theme-bluehour {
+            --book-accent: #8FAFD1;
+            --book-border: #5E83AC;
+            --book-tint-bg: rgba(181, 206, 230, 0.68);
+            --book-tint-border: rgba(94, 131, 172, 0.88);
+            --book-shadow: rgba(38, 66, 102, 0.18);
+        }
+        .diary-hardcover-shell.theme-ivory {
+            --book-accent: #E5DBC5;
+            --book-border: #BCA988;
+            --book-tint-bg: rgba(243, 236, 224, 0.82);
+            --book-tint-border: rgba(188, 169, 136, 0.88);
+            --book-shadow: rgba(120, 92, 58, 0.14);
+        }
+        .diary-hardcover-shell.theme-mint {
+            --book-accent: #C2E4DB;
+            --book-border: #7FB8A9;
+            --book-tint-bg: rgba(220, 242, 236, 0.78);
+            --book-tint-border: rgba(127, 184, 169, 0.88);
+            --book-shadow: rgba(13, 148, 136, 0.14);
+        }
+        .spotify-themed-frame {
+            background: var(--book-tint-bg, rgba(217, 238, 249, 0.72));
+            border: 1.5px solid var(--book-tint-border, rgba(139, 186, 214, 0.85));
+            box-shadow: 0 6px 16px -8px var(--book-shadow, rgba(10, 77, 140, 0.14)), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            border-radius: 14px;
+            padding: 6px;
+            transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .spotify-themed-frame iframe {
+            display: block;
+            border-radius: 10px;
+            background: transparent;
+        }
+
         .diary-hardcover-shell {
             transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
         }
@@ -857,6 +901,212 @@
             font-weight: 800;
             box-shadow: 0 2px 6px rgba(244, 114, 182, 0.25);
         }
+
+        /* =========================================================
+           v5_4: THEME SWATCH / MOOD PALETTE (BẢNG PHỐI MÀU CÁ NHÂN)
+           ========================================================= */
+        body.palette-matcha .luxury-canvas-bg,
+        body.palette-matcha {
+            background-color: #EFF5F0 !important;
+            background-image:
+                radial-gradient(at 12% 15%, rgba(122, 168, 134, 0.16) 0px, transparent 48%),
+                radial-gradient(at 88% 12%, rgba(190, 224, 198, 0.28) 0px, transparent 52%),
+                radial-gradient(at 82% 88%, rgba(226, 240, 221, 0.38) 0px, transparent 50%) !important;
+        }
+        body.palette-matcha .luxury-primary-btn {
+            background: linear-gradient(135deg, #4E7A5B 0%, #375C42 100%) !important;
+            box-shadow: 0 6px 16px -4px rgba(55, 92, 66, 0.34) !important;
+        }
+        body.palette-matcha .luxury-sidebar-panel {
+            background: linear-gradient(180deg, rgba(247, 251, 247, 0.94) 0%, rgba(238, 246, 239, 0.9) 100%) !important;
+            border-color: rgba(168, 204, 178, 0.65) !important;
+        }
+        body.palette-matcha #brand-tld-header {
+            background-image: linear-gradient(to right, #355C40, #5A8B68, #88B392) !important;
+        }
+
+        body.palette-bluehour .luxury-canvas-bg,
+        body.palette-bluehour {
+            background-color: #EBF1F8 !important;
+            background-image:
+                radial-gradient(at 12% 15%, rgba(100, 140, 196, 0.18) 0px, transparent 48%),
+                radial-gradient(at 88% 12%, rgba(168, 196, 232, 0.26) 0px, transparent 52%),
+                radial-gradient(at 82% 88%, rgba(212, 224, 244, 0.36) 0px, transparent 50%) !important;
+        }
+        body.palette-bluehour .luxury-primary-btn {
+            background: linear-gradient(135deg, #3B5F8C 0%, #264266 100%) !important;
+            box-shadow: 0 6px 16px -4px rgba(38, 66, 102, 0.36) !important;
+        }
+        body.palette-bluehour .luxury-sidebar-panel {
+            background: linear-gradient(180deg, rgba(245, 249, 254, 0.94) 0%, rgba(235, 242, 252, 0.9) 100%) !important;
+            border-color: rgba(168, 192, 224, 0.65) !important;
+        }
+        body.palette-bluehour #brand-tld-header {
+            background-image: linear-gradient(to right, #233E63, #4871A3, #7BA0CC) !important;
+        }
+
+        body.palette-strawberry .luxury-canvas-bg,
+        body.palette-strawberry {
+            background-color: #FAF2F4 !important;
+            background-image:
+                radial-gradient(at 12% 15%, rgba(236, 168, 184, 0.2) 0px, transparent 48%),
+                radial-gradient(at 88% 12%, rgba(248, 212, 220, 0.28) 0px, transparent 52%),
+                radial-gradient(at 82% 88%, rgba(252, 232, 226, 0.38) 0px, transparent 50%) !important;
+        }
+        body.palette-strawberry .luxury-primary-btn {
+            background: linear-gradient(135deg, #B86578 0%, #944A5B 100%) !important;
+            box-shadow: 0 6px 16px -4px rgba(148, 74, 91, 0.32) !important;
+        }
+        body.palette-strawberry .luxury-sidebar-panel {
+            background: linear-gradient(180deg, rgba(254, 248, 250, 0.94) 0%, rgba(250, 240, 243, 0.9) 100%) !important;
+            border-color: rgba(230, 192, 202, 0.65) !important;
+        }
+        body.palette-strawberry #brand-tld-header {
+            background-image: linear-gradient(to right, #8A4253, #BA6A7C, #DFA0AF) !important;
+        }
+
+        body.palette-coffee .luxury-canvas-bg,
+        body.palette-coffee {
+            background-color: #F6F2EC !important;
+            background-image:
+                radial-gradient(at 12% 15%, rgba(188, 158, 130, 0.18) 0px, transparent 48%),
+                radial-gradient(at 88% 12%, rgba(224, 208, 190, 0.28) 0px, transparent 52%),
+                radial-gradient(at 82% 88%, rgba(240, 230, 218, 0.38) 0px, transparent 50%) !important;
+        }
+        body.palette-coffee .luxury-primary-btn {
+            background: linear-gradient(135deg, #7D5E46 0%, #5E4532 100%) !important;
+            box-shadow: 0 6px 16px -4px rgba(94, 69, 50, 0.32) !important;
+        }
+        body.palette-coffee .luxury-sidebar-panel {
+            background: linear-gradient(180deg, rgba(251, 248, 244, 0.94) 0%, rgba(244, 238, 230, 0.9) 100%) !important;
+            border-color: rgba(212, 196, 178, 0.7) !important;
+        }
+        body.palette-coffee #brand-tld-header {
+            background-image: linear-gradient(to right, #5B422F, #8A684D, #B59276) !important;
+        }
+
+        .palette-swatch-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .palette-swatch-dot:hover {
+            transform: scale(1.12);
+        }
+        .palette-swatch-dot.is-active {
+            transform: scale(1.14);
+            box-shadow: 0 0 0 2px #0A4D8C, 0 2px 6px rgba(15, 23, 42, 0.22);
+        }
+
+        /* =========================================================
+           v5_4: SECRET WAX STAMP (ĐÓNG DẤU SÁP CUỐI TRANG)
+           ========================================================= */
+        .page-wax-stamp {
+            --wax-accent: #7DAED8;
+            --wax-border: #689BC9;
+            position: absolute;
+            right: 38px;
+            bottom: 40px;
+            width: 72px;
+            height: 72px;
+            padding: 2.5px;
+            border-radius: 999px;
+            border: 3px solid var(--wax-border);
+            background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.35), transparent 60%), var(--wax-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: auto;
+            cursor: pointer;
+            z-index: 18;
+            transform: rotate(-8deg);
+            user-select: none;
+            box-shadow:
+                0 4px 10px -3px rgba(15, 23, 42, 0.16),
+                0 0 0 1px rgba(255, 255, 255, 0.65);
+            transition: transform 0.25s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .page-wax-stamp:hover {
+            transform: rotate(-4deg) scale(1.06);
+        }
+        .page-wax-stamp.wax-press-anim {
+            animation: waxStampPress 0.38s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+        }
+        @keyframes waxStampPress {
+            0% { transform: rotate(-8deg) scale(1.45); opacity: 0.45; }
+            65% { transform: rotate(-8deg) scale(0.94); opacity: 1; }
+            100% { transform: rotate(-8deg) scale(1); opacity: 0.98; }
+        }
+        .page-wax-stamp-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 999px;
+            border: 1px dashed rgba(255, 255, 255, 0.78);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            color: rgba(255, 252, 248, 0.96);
+        }
+        .wax-theme-rose {
+            --wax-accent: #E5A4B4;
+            --wax-border: #D4879B;
+        }
+        .wax-theme-sky {
+            --wax-accent: #9EC5E8;
+            --wax-border: #7CAEDB;
+        }
+        .wax-theme-matcha {
+            --wax-accent: #9EC8AE;
+            --wax-border: #7DB090;
+        }
+        .wax-theme-gold {
+            --wax-accent: #E3C288;
+            --wax-border: #CCA35E;
+        }
+
+        /* =========================================================
+           v5_4: COUNTDOWN MINI STRIP (ĐẾM NGƯỢC TRÊN ĐẦU LỊCH)
+           ========================================================= */
+        .calendar-countdown-strip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 6px 8px;
+            border-radius: 14px;
+            background: rgba(248, 251, 254, 0.92);
+            border: 1px solid rgba(203, 224, 238, 0.72);
+            scrollbar-width: none;
+        }
+        .calendar-countdown-strip::-webkit-scrollbar {
+            display: none;
+        }
+        .countdown-pill-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+            border: 1px solid transparent;
+            flex-shrink: 0;
+        }
+        .countdown-pill-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+        }
+
     </style>
 </head>
 <body class="luxury-canvas-bg h-screen w-screen overflow-hidden flex items-center justify-center p-2 sm:p-5 font-sans text-diary-text antialiased relative">
@@ -909,11 +1159,24 @@
                             </svg>
                         </button>
                         <!-- POPOVER MENU NÚT 3 CHẤM -->
-                        <div id="more-dots-menu" onclick="event.stopPropagation()" class="hidden absolute right-0 top-9 w-52 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2 z-40 space-y-1 text-left">
+                        <div id="more-dots-menu" onclick="event.stopPropagation()" class="hidden absolute right-0 top-9 w-56 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2 z-40 space-y-1.5 text-left">
                             <button type="button" onclick="openProfileModalFromMenu()" class="w-full px-3 py-2 rounded-xl bg-white hover:bg-sky-50 text-xs font-semibold text-slate-800 hover:text-diary-blue flex items-center justify-between transition">
                                 <span>Profile</span>
                                 <span id="menu-profile-role-hint" class="text-[10px] font-semibold text-slate-500"></span>
                             </button>
+                            <div class="pt-1.5 px-2 pb-1 border-t border-slate-100 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Bảng phối màu</span>
+                                    <span id="menu-palette-label" class="text-[10px] font-semibold text-slate-500">Mặc định</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-1.5">
+                                    <button type="button" data-palette-key="default" onclick="setAppMoodPalette('default')" class="palette-swatch-dot" style="background:linear-gradient(135deg,#EDF5F7 50%,#0A4D8C 50%)" title="Mặc định (Xanh Mây)"></button>
+                                    <button type="button" data-palette-key="matcha" onclick="setAppMoodPalette('matcha')" class="palette-swatch-dot" style="background:linear-gradient(135deg,#EFF5F0 50%,#4E7A5B 50%)" title="Matcha Kem"></button>
+                                    <button type="button" data-palette-key="bluehour" onclick="setAppMoodPalette('bluehour')" class="palette-swatch-dot" style="background:linear-gradient(135deg,#EBF1F8 50%,#3B5F8C 50%)" title="Đêm Xanh Mây"></button>
+                                    <button type="button" data-palette-key="strawberry" onclick="setAppMoodPalette('strawberry')" class="palette-swatch-dot" style="background:linear-gradient(135deg,#FAF2F4 50%,#B86578 50%)" title="Dâu Sữa Nhạt"></button>
+                                    <button type="button" data-palette-key="coffee" onclick="setAppMoodPalette('coffee')" class="palette-swatch-dot" style="background:linear-gradient(135deg,#F6F2EC 50%,#7D5E46 50%)" title="Cà Phê Ấm"></button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -979,7 +1242,9 @@
                             <!-- NỘI DUNG TRÊN DÒNG KẺ GIẤY CHUẨN HÀNG -->
                             <div id="view-content" class="diary-ruled-paper flex-1 w-full pl-8 pr-2 min-h-0 overflow-y-auto font-serif text-slate-700 text-[14.5px] sm:text-[15px] leading-[1.75]"><div id="view-text-body" class="whitespace-pre-wrap"></div><div id="view-polaroid-gallery" class="hidden polaroid-gallery-grid mt-2.5"></div></div>
                             <div id="spotify-player-container" class="hidden shrink-0 pt-2 mt-1.5 border-t border-amber-900/10">
-                                <iframe id="spotify-iframe" style="border-radius:12px" src="" width="100%" height="80" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                                <div id="spotify-themed-frame" class="spotify-themed-frame">
+                                    <iframe id="spotify-iframe" style="border-radius:10px" src="" width="100%" height="80" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                                </div>
                             </div>
                             <!-- CHÂN TRANG SỔ: DẤU ẤN EX-LIBRIS (BẤM ĐÚP ĐỂ GHIM) + SỐ TỪ + ĐỌC CHẬM -->
                             <div class="shrink-0 pt-2 mt-1.5 border-t border-amber-900/10 flex flex-wrap items-center justify-between gap-2 pr-6">
@@ -988,7 +1253,11 @@
                                     <span>EX LIBRIS · TLD</span>
                                     <span id="ex-libris-no" class="font-bold">NO. 001</span>
                                 </div>
-                                <div class="flex items-center space-x-2">
+                                <div class="flex items-center space-x-1.5">
+                                    <!-- NÚT ĐÓNG DẤU SÁP CUỐI TRANG -->
+                                    <button type="button" id="wax-stamp-open-btn" onclick="openWaxStampModal()" class="px-2 py-1 rounded-full bg-sky-50/95 hover:bg-sky-100/90 border border-sky-200/90 text-[10px] font-semibold text-diary-blue transition flex items-center space-x-1" title="Đóng dấu sáp cuối trang">
+                                        <span>Đóng dấu</span>
+                                    </button>
                                     <!-- SỐ TỪ BÀI NHẬT KÝ KẾ BÊN ĐỌC CHẬM -->
                                     <span id="view-word-count" class="px-2 py-0.5 rounded-full bg-amber-50/90 border border-amber-900/15 text-[10px] font-semibold text-amber-900/75 tabular-nums">0 từ</span>
                                     <!-- NÚT CHẾ ĐỘ ĐỌC CHẬM -->
@@ -996,6 +1265,13 @@
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                                         <span id="quiet-reading-label">Đọc chậm</span>
                                     </button>
+                                </div>
+                            </div>
+                            <!-- CON DẤU SÁP IN NỔI CUỐI TRANG (SECRET WAX STAMP) -->
+                            <div id="page-wax-stamp-badge" onclick="openWaxStampModal()" class="page-wax-stamp wax-theme-rose hidden" title="Bấm để đổi hoặc gỡ dấu sáp">
+                                <div class="page-wax-stamp-ring">
+                                    <span id="page-wax-glyph" class="text-sm leading-none">♡</span>
+                                    <span id="page-wax-label" class="text-[7px] font-bold tracking-widest uppercase mt-0.5">TLD</span>
                                 </div>
                             </div>
                             <!-- GÓC GIẤY LẬT TƯƠNG TÁC (BẤM ĐỂ LẬT SANG TRANG SAU) -->
@@ -1101,6 +1377,8 @@
                             <button onclick="resetCalendarToToday()" class="px-2 py-1 rounded-lg bg-cyan-50 text-diary-blue border border-cyan-200 hover:bg-cyan-100 text-[11px] font-semibold transition">Hôm nay</button>
                         </div>
                     </div>
+                    <!-- ĐẾM NGƯỢC NGÀY ĐẶC BIỆT (COUNTDOWN MINI) -->
+                    <div id="calendar-countdown-strip" class="hidden calendar-countdown-strip shrink-0"></div>
                     <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-gray-400 pb-0.5 shrink-0">
                         <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
                     </div>
@@ -1236,6 +1514,46 @@
                     </div>
                     <p id="daily-quote" class="font-serif text-xs text-slate-600 italic leading-relaxed">"Hãy kiên trì từng chút một, mỗi ngày bạn viết nên một trang đời rực rỡ."</p>
                 </div>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL CHỌN DẤU SÁP CUỐI TRANG (NHIỀU TRANG · MỖI TRANG 9 Ô) -->
+    <div id="wax-stamp-modal" onclick="if(event.target===this) closeWaxStampModal()" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-3 sm:p-4 z-50">
+        <div class="luxury-modal-box rounded-3xl p-4 sm:p-5 w-full max-w-sm space-y-3 text-center">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <h3 class="text-xs sm:text-sm font-bold text-diary-blue">Dấu sáp</h3>
+                    <span id="wax-page-badge" class="px-2 py-0.5 rounded-full bg-sky-100/80 text-[10px] font-bold text-diary-blue tabular-nums">Trang 1 / 1</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button type="button" id="wax-prev-page-btn" onclick="flipWaxStampPage(-1)" class="w-7 h-7 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-diary-blue flex items-center justify-center transition disabled:opacity-30 disabled:pointer-events-none" title="Trang trước">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <button type="button" id="wax-next-page-btn" onclick="flipWaxStampPage(1)" class="w-7 h-7 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-diary-blue flex items-center justify-center transition disabled:opacity-30 disabled:pointer-events-none" title="Trang sau">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl">
+                <div id="conan-wax-grid" class="grid grid-cols-3 gap-1.5 transition-all duration-200">
+                    <!-- 9 ô nhân vật / trang hiện tại -->
+                </div>
+            </div>
+
+            <div id="wax-upload-row" class="flex items-center justify-center gap-1.5">
+                <button type="button" id="wax-upload-sheet-btn" onclick="triggerConanSheetUpload()" class="flex-1 py-2 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[11px] font-semibold text-diary-blue transition">
+                    Nạp ảnh 9 người
+                </button>
+                <button type="button" id="wax-delete-page-btn" onclick="deleteCurrentWaxStampPage()" class="py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-semibold text-rose-600 transition shrink-0" title="Xóa trang con dấu hiện tại">
+                    Xóa trang
+                </button>
+                <input type="file" id="conan-sheet-file-input" accept="image/*" onchange="handleConanSheetFileSelected(event)" class="hidden">
+            </div>
+
+            <div class="flex space-x-2 pt-0.5">
+                <button type="button" onclick="removeCurrentEntryWaxStamp()" class="w-1/2 bg-gray-100 hover:bg-gray-200 text-diary-text py-2 rounded-xl font-semibold text-xs transition">Gỡ dấu</button>
+                <button type="button" onclick="closeWaxStampModal()" class="w-1/2 bg-diary-blue hover:bg-blue-900 text-white py-2 rounded-xl font-semibold text-xs transition shadow-sm">Đóng</button>
             </div>
         </div>
     </div>
@@ -1643,7 +1961,10 @@
             'diary_auto_song_titles',
             'diary_book_theme',
             'diary_user_profile_card',
-            'diary_time_capsules'
+            'diary_time_capsules',
+            'diary_app_palette',
+            'diary_conan_sheet_data',
+            'diary_wax_pages'
         ];
         const PRIVATE_VAULT_KEY = 'diary_private_vault';
         const PRIVATE_UNLOCKED_FLAG = 'diary_private_unlocked';
@@ -1837,6 +2158,31 @@
             }
             localStorage.setItem(PRIVATE_UNLOCKED_FLAG, '1');
             localStorage.setItem(LOGGED_OUT_EMPTY_KEY, '0');
+            
+        const WAX_RESET_DONE_KEY = 'diary_wax_cleared_v5_6';
+        function clearAllExistingWaxStampsOnce() {
+            if (localStorage.getItem(WAX_RESET_DONE_KEY) === '1') return;
+            localStorage.removeItem(CONAN_SHEET_KEY);
+            localStorage.removeItem(WAX_PAGES_KEY);
+            try {
+                const entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
+                let changed = false;
+                Object.keys(entries).forEach(dateKey => {
+                    const item = entries[dateKey];
+                    if (item && typeof item === 'object' && item.waxStamp) {
+                        item.waxStamp = null;
+                        changed = true;
+                    }
+                });
+                if (changed) {
+                    localStorage.setItem('diary_entries', JSON.stringify(entries));
+                }
+            } catch (e) {}
+            currentWaxPageIndex = 0;
+            localStorage.setItem(WAX_RESET_DONE_KEY, '1');
+        }
+
+            clearAllExistingWaxStampsOnce();
             updateLockButtonVisibility();
             refreshActiveViewsAfterSync();
             pullFromCloudSync(false);
@@ -2267,6 +2613,7 @@
         }
         function refreshActiveViewsAfterSync() {
             applySavedBookTheme();
+            applySavedMoodPalette();
             if (!mainScreen.classList.contains('hidden')) loadCurrentWeekDiary();
             if (!archiveScreen.classList.contains('hidden')) loadArchiveList();
             if (!calendarScreen.classList.contains('hidden')) renderCalendar();
@@ -2348,6 +2695,7 @@
             setInterval(updateLiveClockPill, 1000);
             applyWhiteBackgroundHomeIcon();
             applySavedBookTheme();
+            applySavedMoodPalette();
             updateLockButtonVisibility();
             updateCapsuleBadge();
             pullFromCloudSync(false);
@@ -3264,6 +3612,9 @@
             if (!shell) return;
             validThemes.forEach(t => shell.classList.remove('theme-' + t));
             shell.classList.add('theme-' + chosen);
+            if (typeof applySpotifyFrameTheme === 'function') {
+                applySpotifyFrameTheme(chosen);
+            }
         }
         function applyPageMoodReaction(moodIcon) {
             const bookPage = document.getElementById('diary-book-page');
@@ -3428,6 +3779,8 @@
             applyHardcoverShellTheme(entryTheme);
             applyPageMoodReaction(moodIcon);
             updateBookmarkVisuals(isBookmarked);
+            const entryWax = (typeof entryData === 'object' && entryData !== null && entryData.waxStamp) ? entryData.waxStamp : null;
+            renderWaxStampOnPage(entryWax, false);
             
             let dateObj = new Date(date + 'T00:00:00');
             let formattedDate = dateObj.toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
@@ -3634,6 +3987,12 @@
                 spotify: spotifyVal,
                 bookTheme: selectedEditorBookTheme || 'sky',
                 bookmarked: Boolean(prevObj.bookmarked),
+                waxStamp: prevObj.waxStamp
+                    ? {
+                        ...prevObj.waxStamp,
+                        borderHex: (BOOK_THEME_WAX_COLORS[selectedEditorBookTheme] || BOOK_THEME_WAX_COLORS.sky).border
+                    }
+                    : null,
                 polaroids: draftPolaroidMedia
                     .filter(m => m && m.type !== 'video')
                     .map(m => ({
@@ -3729,6 +4088,7 @@
                 `;
                 grid.appendChild(cell);
             }
+            renderCalendarCountdowns();
         }
         function selectCalendarTag(tag) {
             selectedCalTag = (selectedCalTag === tag) ? '' : tag;
@@ -4225,6 +4585,603 @@
             renderTimetable();
             resetScrollPositions([timetableScreen.querySelector('.overflow-y-auto')]);
         }
+
+        // =========================================================
+        // v5_4: 1. BẢNG PHỐI MÀU CÁ NHÂN (THEME SWATCH / MOOD PALETTE)
+        // =========================================================
+        const APP_PALETTE_KEY = 'diary_app_palette';
+        const APP_PALETTE_META = {
+            default: { label: 'Mặc định', cls: '' },
+            matcha: { label: 'Matcha Kem', cls: 'palette-matcha' },
+            bluehour: { label: 'Đêm Xanh Mây', cls: 'palette-bluehour' },
+            strawberry: { label: 'Dâu Sữa Nhạt', cls: 'palette-strawberry' },
+            coffee: { label: 'Cà Phê Ấm', cls: 'palette-coffee' }
+        };
+
+        function setAppMoodPalette(paletteKey, shouldSync = true) {
+            const key = APP_PALETTE_META[paletteKey] ? paletteKey : 'default';
+            localStorage.setItem(APP_PALETTE_KEY, key);
+            applySavedMoodPalette();
+            if (shouldSync) pushToCloudSync();
+        }
+
+        function applySavedMoodPalette() {
+            const saved = localStorage.getItem(APP_PALETTE_KEY) || 'default';
+            const key = APP_PALETTE_META[saved] ? saved : 'default';
+            Object.values(APP_PALETTE_META).forEach(m => {
+                if (m.cls) document.body.classList.remove(m.cls);
+            });
+            if (APP_PALETTE_META[key].cls) {
+                document.body.classList.add(APP_PALETTE_META[key].cls);
+            }
+            const labelEl = document.getElementById('menu-palette-label');
+            if (labelEl) labelEl.innerText = APP_PALETTE_META[key].label;
+            document.querySelectorAll('.palette-swatch-dot').forEach(btn => {
+                if (btn.getAttribute('data-palette-key') === key) btn.classList.add('is-active');
+                else btn.classList.remove('is-active');
+            });
+        }
+
+        // =========================================================
+        // v5_4: 2. SECRET WAX STAMP - ĐA TRANG (MỖI TRANG 9 Ô)
+        // =========================================================
+        const CONAN_SHEET_KEY = 'diary_conan_sheet_data';
+        const WAX_PAGES_KEY = 'diary_wax_pages';
+        const SLOT_THEMES = ['sky', 'rose', 'gold', 'matcha', 'sky', 'rose', 'gold', 'matcha', 'sky'];
+        let currentWaxPageIndex = 0;
+        let isFlippingWaxPage = false;
+
+        function getWaxPagesList() {
+            let pages = [];
+            try {
+                const raw = localStorage.getItem(WAX_PAGES_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                if (Array.isArray(parsed)) {
+                    pages = parsed.filter(p => typeof p === 'string' && p.trim().length > 0);
+                }
+            } catch (e) {
+                pages = [];
+            }
+            const legacySheet = localStorage.getItem(CONAN_SHEET_KEY) || '';
+            if (legacySheet && !pages.includes(legacySheet)) {
+                pages.unshift(legacySheet);
+                localStorage.setItem(WAX_PAGES_KEY, JSON.stringify(pages));
+            }
+            if (pages.length === 0) {
+                return [''];
+            }
+            return pages;
+        }
+
+        function saveWaxPagesList(pages) {
+            const clean = Array.isArray(pages) && pages.length ? pages : [''];
+            localStorage.setItem(WAX_PAGES_KEY, JSON.stringify(clean));
+            if (clean[0]) {
+                localStorage.setItem(CONAN_SHEET_KEY, clean[0]);
+            }
+        }
+
+        function triggerConanSheetUpload() {
+            const inp = document.getElementById('conan-sheet-file-input');
+            if (inp) {
+                inp.value = '';
+                inp.click();
+            }
+        }
+
+        function handleConanSheetFileSelected(event) {
+            const file = event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxSide = 760;
+                    const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * ratio);
+                    canvas.height = Math.round(img.height * ratio);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+                    const pages = getWaxPagesList();
+                    const emptyIdx = pages.findIndex(p => !p);
+                    if (emptyIdx !== -1) {
+                        pages[emptyIdx] = dataUrl;
+                        currentWaxPageIndex = emptyIdx;
+                    } else {
+                        pages.push(dataUrl);
+                        currentWaxPageIndex = pages.length - 1;
+                    }
+                    saveWaxPagesList(pages);
+                    pushToCloudSync();
+                    renderConanWaxGrid();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function rgbToHex(r, g, b) {
+            const toHex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+            return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+        }
+
+        function tunePastelBorderHex(r, g, b) {
+            // Ensure subtle contrast on cream/white diary paper without making the 3px border too heavy
+            const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            let nr = r, ng = g, nb = b;
+            if (lum > 210) {
+                nr = r * 0.76;
+                ng = g * 0.76;
+                nb = b * 0.76;
+            } else if (lum > 180) {
+                nr = r * 0.84;
+                ng = g * 0.84;
+                nb = b * 0.84;
+            } else {
+                nr = r * 0.90;
+                ng = g * 0.90;
+                nb = b * 0.90;
+            }
+            return rgbToHex(nr, ng, nb);
+        }
+
+        function sampleTilePastelColor(ctx, size) {
+            try {
+                const imgData = ctx.getImageData(0, 0, size, size).data;
+                const samplePoints = [
+                    [0.14, 0.14], [0.86, 0.14], [0.14, 0.86], [0.86, 0.86],
+                    [0.12, 0.50], [0.88, 0.50], [0.50, 0.12], [0.50, 0.88],
+                    [0.20, 0.30], [0.80, 0.30], [0.20, 0.70], [0.80, 0.70]
+                ];
+                const candidates = [];
+                for (const [fx, fy] of samplePoints) {
+                    const cx = Math.max(1, Math.min(size - 2, Math.floor(fx * size)));
+                    const cy = Math.max(1, Math.min(size - 2, Math.floor(fy * size)));
+                    // Average a small 5x5 patch around (cx, cy)
+                    let sumR = 0, sumG = 0, sumB = 0, count = 0;
+                    let maxDiff = 0;
+                    const baseIdx = (cy * size + cx) * 4;
+                    const br = imgData[baseIdx], bg = imgData[baseIdx + 1], bb = imgData[baseIdx + 2];
+                    for (let dy = -2; dy <= 2; dy++) {
+                        for (let dx = -2; dx <= 2; dx++) {
+                            const px = cx + dx, py = cy + dy;
+                            const idx = (py * size + px) * 4;
+                            const pr = imgData[idx], pg = imgData[idx + 1], pb = imgData[idx + 2];
+                            sumR += pr; sumG += pg; sumB += pb; count++;
+                            maxDiff = Math.max(maxDiff, Math.abs(pr - br) + Math.abs(pg - bg) + Math.abs(pb - bb));
+                        }
+                    }
+                    const r = sumR / count, g = sumG / count, b = sumB / count;
+                    const brightness = (r + g + b) / 3;
+                    const saturation = Math.max(r, g, b) - Math.min(r, g, b);
+                    // Ignore pure near-white card frames (>246) or very dark ink (<55) or noisy lineart edges
+                    if (brightness > 246 || brightness < 55 || maxDiff > 70) continue;
+                    candidates.push({ r, g, b, saturation, brightness });
+                }
+                if (candidates.length > 0) {
+                    // Prefer the most colored pastel background patch among flat regions
+                    candidates.sort((a, b) => (b.saturation - a.saturation) || (a.brightness - b.brightness));
+                    const chosen = candidates[0];
+                    return {
+                        bgHex: rgbToHex(chosen.r, chosen.g, chosen.b),
+                        borderHex: tunePastelBorderHex(chosen.r, chosen.g, chosen.b)
+                    };
+                }
+            } catch (e) {}
+            return { bgHex: '#A7C8E8', borderHex: '#7CAEDB' };
+        }
+
+        function buildCroppedConanTileDataUrl(sheetDataUrl, slotIndex, outSize = 180) {
+            return new Promise((resolve) => {
+                if (!sheetDataUrl) {
+                    resolve({ imageUrl: '', bgHex: '#A7C8E8', borderHex: '#7CAEDB' });
+                    return;
+                }
+                const img = new Image();
+                img.onload = () => {
+                    const col = slotIndex % 3;
+                    const row = Math.floor(slotIndex / 3);
+                    const cellW = img.width / 3;
+                    const cellH = img.height / 3;
+                    const padX = cellW * 0.03;
+                    const padY = cellH * 0.02;
+                    const sx = col * cellW + padX;
+                    const sy = row * cellH + padY;
+                    const sw = cellW - padX * 2;
+                    const sh = cellH - padY * 2;
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = outSize;
+                    canvas.height = outSize;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outSize, outSize);
+                    const palette = sampleTilePastelColor(ctx, outSize);
+                    resolve({
+                        imageUrl: canvas.toDataURL('image/jpeg', 0.88),
+                        bgHex: palette.bgHex,
+                        borderHex: palette.borderHex
+                    });
+                };
+                img.onerror = () => resolve({ imageUrl: '', bgHex: '#A7C8E8', borderHex: '#7CAEDB' });
+                img.src = sheetDataUrl;
+            });
+        }
+
+        function updateWaxPageControls(totalPages) {
+            const badge = document.getElementById('wax-page-badge');
+            const prevBtn = document.getElementById('wax-prev-page-btn');
+            const nextBtn = document.getElementById('wax-next-page-btn');
+            if (badge) {
+                badge.innerText = `Trang ${currentWaxPageIndex + 1} / ${totalPages}`;
+            }
+            if (prevBtn) {
+                prevBtn.disabled = currentWaxPageIndex <= 0;
+            }
+            if (nextBtn) {
+                nextBtn.disabled = currentWaxPageIndex >= totalPages - 1;
+            }
+        }
+
+        async function renderConanWaxGrid() {
+            const grid = document.getElementById('conan-wax-grid');
+            const uploadRow = document.getElementById('wax-upload-row');
+            if (!grid) return;
+
+            const pages = getWaxPagesList();
+            if (currentWaxPageIndex < 0) currentWaxPageIndex = 0;
+            if (currentWaxPageIndex >= pages.length) currentWaxPageIndex = pages.length - 1;
+
+            updateWaxPageControls(pages.length);
+
+            const pageSheetUrl = pages[currentWaxPageIndex] || '';
+            const hasEmptySlotPage = pages.some(p => !p);
+
+            // Trang đã có ảnh sẽ ẩn nút "Nạp ảnh 9 người"; chỉ hiện ở trang trống hoặc khi cần thêm trang 9 người mới
+            if (uploadRow) {
+                uploadRow.classList.remove('hidden');
+                const btn = document.getElementById('wax-upload-sheet-btn');
+                if (btn) {
+                    if (!pageSheetUrl) {
+                        btn.innerText = 'Nạp ảnh 9 người';
+                    } else if (!hasEmptySlotPage) {
+                        btn.innerText = '+ Thêm trang 9 người mới';
+                    } else {
+                        btn.innerText = 'Nạp ảnh 9 người';
+                    }
+                }
+            }
+
+            grid.innerHTML = '';
+            for (let idx = 0; idx < 9; idx++) {
+                const label = String(currentWaxPageIndex * 9 + idx + 1).padStart(2, '0');
+                const theme = SLOT_THEMES[idx % SLOT_THEMES.length];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'aspect-square rounded-lg border border-sky-200/80 bg-sky-50/50 hover:border-diary-blue hover:scale-[1.03] transition overflow-hidden flex items-center justify-center relative p-0';
+                btn.title = `Ô #${label}`;
+                const croppedData = pageSheetUrl ? await buildCroppedConanTileDataUrl(pageSheetUrl, idx, 180) : { imageUrl: '', bgHex: '', borderHex: '' };
+                btn.onclick = () => {
+                    selectConanWaxSlot(
+                        idx,
+                        label,
+                        theme,
+                        croppedData.imageUrl,
+                        currentWaxPageIndex,
+                        croppedData.borderHex,
+                        croppedData.bgHex
+                    );
+                };
+
+                if (croppedData.imageUrl) {
+                    btn.style.borderColor = croppedData.borderHex || '';
+                    btn.innerHTML = `<img src="${croppedData.imageUrl}" alt="Ô ${label}" class="w-full h-full object-cover block">`;
+                } else {
+                    btn.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-sky-50 to-indigo-50 text-diary-blue"><span class="text-xs font-extrabold">#${label}</span><span class="text-[9px] text-slate-400">Trống</span></div>`;
+                }
+                grid.appendChild(btn);
+            }
+        }
+
+        function deleteCurrentWaxStampPage() {
+            let pages = getWaxPagesList();
+            if (!Array.isArray(pages) || pages.length === 0) pages = [''];
+
+            const deletedPageIdx = currentWaxPageIndex;
+            if (pages.length === 1) {
+                pages = [''];
+                currentWaxPageIndex = 0;
+            } else {
+                pages.splice(deletedPageIdx, 1);
+                if (currentWaxPageIndex >= pages.length) {
+                    currentWaxPageIndex = pages.length - 1;
+                }
+            }
+
+            saveWaxPagesList(pages);
+
+            // Nếu bài nhật ký hiện tại đang đóng dấu thuộc trang vừa xóa hoặc pageIndex bị dịch chuyển, cập nhật/gỡ cho đồng bộ
+            try {
+                const entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
+                let entriesChanged = false;
+                Object.keys(entries).forEach(dateKey => {
+                    const item = entries[dateKey];
+                    if (item && typeof item === 'object' && item.waxStamp && typeof item.waxStamp === 'object') {
+                        const stampPage = typeof item.waxStamp.pageIndex === 'number' ? item.waxStamp.pageIndex : 0;
+                        if (pages.length === 1 && !pages[0]) {
+                            item.waxStamp = null;
+                            entriesChanged = true;
+                        } else if (stampPage === deletedPageIdx) {
+                            item.waxStamp = null;
+                            entriesChanged = true;
+                        } else if (stampPage > deletedPageIdx) {
+                            item.waxStamp.pageIndex = stampPage - 1;
+                            entriesChanged = true;
+                        }
+                    }
+                });
+                if (entriesChanged) {
+                    localStorage.setItem('diary_entries', JSON.stringify(entries));
+                    if (currentActiveDate && entries[currentActiveDate]) {
+                        renderWaxStampOnPage(entries[currentActiveDate].waxStamp || null, false);
+                    }
+                }
+            } catch (e) {}
+
+            pushToCloudSync();
+            playPageTurnSound();
+            renderConanWaxGrid();
+        }
+
+        function flipWaxStampPage(direction) {
+            if (isFlippingWaxPage) return;
+            const pages = getWaxPagesList();
+            const nextIdx = currentWaxPageIndex + direction;
+            if (nextIdx < 0 || nextIdx >= pages.length) return;
+
+            const grid = document.getElementById('conan-wax-grid');
+            isFlippingWaxPage = true;
+            playPageTurnSound();
+
+            if (grid) {
+                grid.style.opacity = '0';
+                grid.style.transform = direction > 0 ? 'translateX(-14px) scale(0.98)' : 'translateX(14px) scale(0.98)';
+            }
+
+            setTimeout(async () => {
+                currentWaxPageIndex = nextIdx;
+                await renderConanWaxGrid();
+                if (grid) {
+                    grid.style.transition = 'none';
+                    grid.style.transform = direction > 0 ? 'translateX(14px) scale(0.98)' : 'translateX(-14px) scale(0.98)';
+                    void grid.offsetWidth;
+                    grid.style.transition = 'all 0.22s ease';
+                    grid.style.opacity = '1';
+                    grid.style.transform = 'translateX(0) scale(1)';
+                }
+                setTimeout(() => {
+                    isFlippingWaxPage = false;
+                }, 220);
+            }, 130);
+        }
+
+        function playWaxStampThud() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(150, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(48, ctx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.24, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.14);
+                setTimeout(() => ctx.close(), 220);
+            } catch (e) {}
+        }
+
+        const BOOK_THEME_WAX_COLORS = {
+            sky: { accent: '#9EC5E8', border: '#6B9EC9', frameBg: 'rgba(217, 238, 249, 0.72)', frameBorder: 'rgba(139, 186, 214, 0.85)' },
+            bluehour: { accent: '#8FAFD1', border: '#5E83AC', frameBg: 'rgba(181, 206, 230, 0.68)', frameBorder: 'rgba(94, 131, 172, 0.88)' },
+            ivory: { accent: '#DFD2B8', border: '#B8A27F', frameBg: 'rgba(243, 236, 224, 0.82)', frameBorder: 'rgba(188, 169, 136, 0.88)' },
+            mint: { accent: '#A9D4C8', border: '#6FA898', frameBg: 'rgba(220, 242, 236, 0.78)', frameBorder: 'rgba(127, 184, 169, 0.88)' }
+        };
+
+        function getCurrentEntryBookTheme(dateKey = currentActiveDate) {
+            const validThemes = ['sky', 'bluehour', 'ivory', 'mint'];
+            if (dateKey) {
+                try {
+                    const entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
+                    const entry = entries[dateKey];
+                    if (entry && typeof entry === 'object' && validThemes.includes(entry.bookTheme)) {
+                        return entry.bookTheme;
+                    }
+                } catch (e) {}
+            }
+            const saved = localStorage.getItem('diary_book_theme') || 'sky';
+            return validThemes.includes(saved) ? saved : 'sky';
+        }
+
+        function applySpotifyFrameTheme(themeName) {
+            const validThemes = ['sky', 'bluehour', 'ivory', 'mint'];
+            const chosen = validThemes.includes(themeName) ? themeName : 'sky';
+            const frame = document.getElementById('spotify-themed-frame');
+            const colors = BOOK_THEME_WAX_COLORS[chosen] || BOOK_THEME_WAX_COLORS.sky;
+            if (frame) {
+                frame.style.background = colors.frameBg;
+                frame.style.borderColor = colors.frameBorder;
+            }
+        }
+
+        function renderWaxStampOnPage(waxObj, animate = false) {
+            const badge = document.getElementById('page-wax-stamp-badge');
+            const glyphEl = document.getElementById('page-wax-glyph');
+            const labelEl = document.getElementById('page-wax-label');
+            if (!badge || !glyphEl || !labelEl) return;
+            badge.classList.remove('wax-theme-rose', 'wax-theme-sky', 'wax-theme-matcha', 'wax-theme-gold', 'wax-press-anim');
+            badge.style.removeProperty('--wax-accent');
+            badge.style.removeProperty('--wax-border');
+            if (!waxObj || (!waxObj.glyph && !waxObj.imageUrl)) {
+                badge.classList.add('hidden');
+                return;
+            }
+            const themeKey = ['rose', 'sky', 'matcha', 'gold'].includes(waxObj.theme) ? waxObj.theme : 'sky';
+            badge.classList.add('wax-theme-' + themeKey);
+
+            const bookThemeKey = getCurrentEntryBookTheme(currentActiveDate);
+            const themeColors = BOOK_THEME_WAX_COLORS[bookThemeKey] || BOOK_THEME_WAX_COLORS.sky;
+            // Viền con dấu mặc định luôn tự động đồng bộ theo màu bìa sách của ngày đó
+            badge.style.setProperty('--wax-border', themeColors.border);
+            badge.style.setProperty('--wax-accent', themeColors.accent);
+
+            if (waxObj.imageUrl) {
+                glyphEl.innerHTML = `<img src="${waxObj.imageUrl}" alt="Stamp" class="w-full h-full object-cover block">`;
+                labelEl.classList.add('hidden');
+            } else {
+                glyphEl.innerText = waxObj.glyph || '✦';
+                labelEl.innerText = waxObj.label || 'TLD';
+                labelEl.classList.remove('hidden');
+            }
+
+            badge.classList.remove('hidden');
+            if (animate) {
+                void badge.offsetWidth;
+                badge.classList.add('wax-press-anim');
+                playWaxStampThud();
+            }
+        }
+
+        function openWaxStampModal() {
+            if (!currentActiveDate) return;
+            const pages = getWaxPagesList();
+            const firstNonEmpty = pages.findIndex(p => Boolean(p));
+            currentWaxPageIndex = firstNonEmpty >= 0 ? firstNonEmpty : 0;
+            renderConanWaxGrid();
+            const modal = document.getElementById('wax-stamp-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeWaxStampModal() {
+            const modal = document.getElementById('wax-stamp-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function selectConanWaxSlot(slotIndex, label, theme, imageUrl, pageIndex = 0, borderHex = '', bgHex = '') {
+            if (!currentActiveDate) return;
+            let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
+            let raw = entries[currentActiveDate];
+            if (!raw) return;
+            let entryObj = (typeof raw === 'object' && raw !== null)
+                ? { ...raw }
+                : { content: String(raw), mood: '', spotify: '', bookTheme: 'sky' };
+            entryObj.waxStamp = {
+                glyph: imageUrl ? '' : `#${label}`,
+                label: label || 'TLD',
+                theme: theme || 'sky',
+                slotIndex,
+                pageIndex,
+                imageUrl: imageUrl || '',
+                borderHex: borderHex || '',
+                bgHex: bgHex || ''
+            };
+            entries[currentActiveDate] = entryObj;
+            localStorage.setItem('diary_entries', JSON.stringify(entries));
+            pushToCloudSync();
+            closeWaxStampModal();
+            renderWaxStampOnPage(entryObj.waxStamp, true);
+        }
+
+        function removeCurrentEntryWaxStamp() {
+            if (!currentActiveDate) return;
+            let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
+            let raw = entries[currentActiveDate];
+            if (raw && typeof raw === 'object') {
+                raw.waxStamp = null;
+                entries[currentActiveDate] = raw;
+                localStorage.setItem('diary_entries', JSON.stringify(entries));
+                pushToCloudSync();
+            }
+            closeWaxStampModal();
+            renderWaxStampOnPage(null, false);
+        }
+
+        // =========================================================
+        // v5_4: 3. COUNTDOWN MINI TRÊN ĐẦU LỊCH
+        // =========================================================
+        function renderCalendarCountdowns() {
+            const strip = document.getElementById('calendar-countdown-strip');
+            if (!strip) return;
+            const calData = JSON.parse(localStorage.getItem('diary_calendar_data')) || {};
+            const now = new Date();
+            const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const countdownItems = [];
+            const seenKeys = new Set();
+
+            Object.keys(calData).forEach(dateKey => {
+                const item = calData[dateKey];
+                if (!item || !item.tag) return;
+                if (!['birthday', 'exam', 'event'].includes(item.tag)) return;
+                const parts = dateKey.split('-');
+                if (parts.length !== 3) return;
+                let yy = parseInt(parts[0], 10);
+                const mm = parseInt(parts[1], 10) - 1;
+                const dd = parseInt(parts[2], 10);
+                let target = new Date(yy, mm, dd);
+
+                if (item.tag === 'birthday') {
+                    const dedupeKey = `bday_${mm}_${dd}_${(item.note || '').trim()}`;
+                    if (seenKeys.has(dedupeKey)) return;
+                    seenKeys.add(dedupeKey);
+                    target = new Date(now.getFullYear(), mm, dd);
+                    if (target < todayStart) target = new Date(now.getFullYear() + 1, mm, dd);
+                }
+
+                const diffDays = Math.round((target - todayStart) / 86400000);
+                if (diffDays >= 0 && diffDays <= 180) {
+                    countdownItems.push({
+                        dateKey: `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, '0')}-${String(target.getDate()).padStart(2, '0')}`,
+                        tag: item.tag,
+                        title: (item.note || '').trim() || (CALENDAR_TAGS[item.tag] ? CALENDAR_TAGS[item.tag].label : 'Ngày đặc biệt'),
+                        diffDays,
+                        targetMonth: target.getMonth(),
+                        targetYear: target.getFullYear()
+                    });
+                }
+            });
+
+            countdownItems.sort((a, b) => a.diffDays - b.diffDays);
+            const topItems = countdownItems.slice(0, 6);
+            if (!topItems.length) {
+                strip.classList.add('hidden');
+                strip.innerHTML = '';
+                return;
+            }
+            const tagIcons = { birthday: '🎂', exam: '📝', event: '✨' };
+            strip.innerHTML = '';
+            topItems.forEach(ev => {
+                const tagInfo = CALENDAR_TAGS[ev.tag] || { badgeClass: 'bg-sky-100 text-sky-700' };
+                const dayLabel = ev.diffDays === 0 ? 'Hôm nay!' : `còn ${ev.diffDays} ngày`;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `countdown-pill-item ${tagInfo.badgeClass}`;
+                btn.innerHTML = `<span>${tagIcons[ev.tag] || '✦'}</span><span>${ev.title}</span><span class="opacity-75">· ${dayLabel}</span>`;
+                btn.onclick = () => {
+                    calViewYear = ev.targetYear;
+                    calViewMonth = ev.targetMonth;
+                    renderCalendar();
+                };
+                strip.appendChild(btn);
+            });
+            strip.classList.remove('hidden');
+        }
+
     </script>
 </body>
 </html>
