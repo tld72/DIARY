@@ -23,9 +23,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com">
-</script>
+    <script src="https://cdn.tailwindcss.com"></script>
 
+        </div>
+    </div>
     <script>
         tailwind.config = {
             theme: {
@@ -45,6 +46,552 @@
                 }
             }
         }
+
+        // =========================================================
+        // PHOTOBOOTH CREATOR (2, 3 HOẶC 4 ẢNH · TỰ ĐỘNG ĐIỀU CHỈNH BỐ CỤC)
+        // =========================================================
+        let pbPhotoCount = 4; // 2, 3 hoặc 4
+        let pbSlots = [null, null, null, null];
+        let pbActiveSlotIndex = 0;
+        let pbLayout = 'strip-v';
+        let pbBgColor = '#DCEEFB';
+
+        function updatePhotoboothButtonState() {
+            const btn = document.getElementById('open-photobooth-btn');
+            if (!btn) return;
+            btn.classList.remove('hidden');
+            btn.disabled = false;
+            btn.innerHTML = `<span>🖼️</span><span>Tạo Photobooth</span>`;
+        }
+
+        const _origRenderEditorPolaroidList = typeof renderEditorPolaroidList === 'function' ? renderEditorPolaroidList : null;
+        renderEditorPolaroidList = function() {
+            if (_origRenderEditorPolaroidList) _origRenderEditorPolaroidList();
+            updatePhotoboothButtonState();
+        };
+
+        function getPbDateFileName() {
+            const rawDate = (entryDate && entryDate.value)
+                ? entryDate.value
+                : (currentActiveDate || new Date().toLocaleDateString('en-CA'));
+            const parts = rawDate.split('-');
+            if (parts.length === 3) {
+                return `${parts[2]}-${parts[1]}-${parts[0]}`;
+            }
+            return rawDate;
+        }
+
+        function syncPbCountButtonsUI() {
+            document.querySelectorAll('.pb-count-btn').forEach(btn => {
+                const c = parseInt(btn.getAttribute('data-pb-count'), 10);
+                if (c === pbPhotoCount) {
+                    btn.className = 'pb-count-btn px-2 py-0.5 rounded-lg border text-[10.5px] font-bold bg-sky-100 border-diary-blue text-diary-blue transition';
+                } else {
+                    btn.className = 'pb-count-btn px-2 py-0.5 rounded-lg border text-[10.5px] font-bold bg-white border-slate-200 text-slate-600 hover:border-sky-400 transition';
+                }
+            });
+            const uploadBtn = document.getElementById('pb-multi-upload-btn');
+            if (uploadBtn) {
+                uploadBtn.innerText = `+ Tải ảnh lên khung (tối đa ${pbPhotoCount} ảnh)`;
+            }
+            const grid = document.getElementById('pb-slots-grid');
+            if (grid) {
+                grid.className = pbPhotoCount === 2
+                    ? 'grid grid-cols-2 gap-1.5'
+                    : (pbPhotoCount === 3 ? 'grid grid-cols-3 gap-1.5' : 'grid grid-cols-4 gap-1.5');
+            }
+        }
+
+        function setPbPhotoCount(count) {
+            const valid = [2, 3, 4].includes(count) ? count : 4;
+            pbPhotoCount = valid;
+            for (let i = valid; i < 4; i++) {
+                pbSlots[i] = null;
+            }
+            // Nếu đang ở chế độ 2 hoặc 3 ảnh mà người dùng chọn hero-top (1 to + 3 nhỏ), tự chuyển về strip-v
+            if (valid < 4 && pbLayout === 'hero-top') {
+                pbLayout = 'strip-v';
+            }
+            syncPbCountButtonsUI();
+            updatePbLayoutButtonsUI();
+            renderPbSlotsGrid();
+            renderPhotoboothCanvas();
+        }
+
+        function renderPbSlotsGrid() {
+            const grid = document.getElementById('pb-slots-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            const filledCount = pbSlots.slice(0, pbPhotoCount).filter(Boolean).length;
+            const sub = document.getElementById('pb-subtitle');
+            if (sub) sub.innerText = `Chế độ ${pbPhotoCount} ảnh · Đã tải ${filledCount}/${pbPhotoCount} · Lưu: ${getPbDateFileName()}.png`;
+
+            for (let i = 0; i < pbPhotoCount; i++) {
+                const slot = pbSlots[i];
+                const wrap = document.createElement('div');
+                wrap.className = 'relative aspect-square rounded-xl border border-dashed border-sky-300 bg-white overflow-hidden flex items-center justify-center cursor-pointer hover:border-diary-blue transition';
+                wrap.title = slot ? `Đổi ảnh ô ${i + 1}` : `Tải ảnh lên ô ${i + 1}`;
+                wrap.onclick = () => {
+                    pbActiveSlotIndex = i;
+                    const inp = document.getElementById('pb-slot-file-input');
+                    if (inp) { inp.value = ''; inp.click(); }
+                };
+
+                if (slot && slot.dataUrl) {
+                    wrap.innerHTML = `<img src="${slot.dataUrl}" alt="Ô ${i + 1}" class="w-full h-full object-cover">`;
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] leading-none flex items-center justify-center shadow';
+                    delBtn.innerText = '×';
+                    delBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        pbSlots[i] = null;
+                        renderPbSlotsGrid();
+                        renderPhotoboothCanvas();
+                    };
+                    wrap.appendChild(delBtn);
+                } else {
+                    wrap.innerHTML = `<span class="text-[11px] font-bold text-sky-400">+${i + 1}</span>`;
+                }
+                grid.appendChild(wrap);
+            }
+        }
+
+        function triggerPbMultiUpload() {
+            const inp = document.getElementById('pb-multi-file-input');
+            if (inp) { inp.value = ''; inp.click(); }
+        }
+
+        function clearPbSlots() {
+            pbSlots = [null, null, null, null];
+            renderPbSlotsGrid();
+            renderPhotoboothCanvas();
+        }
+
+        function compressImageFileToSlot(file, callback) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxSide = 960;
+                    const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(1, Math.round(img.width * ratio));
+                    canvas.height = Math.max(1, Math.round(img.height * ratio));
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+                    const outImg = new Image();
+                    outImg.onload = () => callback({ img: outImg, dataUrl });
+                    outImg.src = dataUrl;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handlePbSlotFileUpload(event) {
+            const file = event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const targetIdx = Math.min(pbActiveSlotIndex, pbPhotoCount - 1);
+            compressImageFileToSlot(file, (slotObj) => {
+                pbSlots[targetIdx] = slotObj;
+                renderPbSlotsGrid();
+                renderPhotoboothCanvas();
+            });
+        }
+
+        function handlePbMultiFileUpload(event) {
+            const files = Array.from((event.target && event.target.files) || []).slice(0, pbPhotoCount);
+            if (!files.length) return;
+            let loaded = 0;
+            const temp = [...pbSlots];
+            for (let k = pbPhotoCount; k < 4; k++) temp[k] = null;
+
+            files.forEach((file) => {
+                compressImageFileToSlot(file, (slotObj) => {
+                    let emptyIdx = -1;
+                    for (let i = 0; i < pbPhotoCount; i++) {
+                        if (temp[i] === null) { emptyIdx = i; break; }
+                    }
+                    if (emptyIdx !== -1) {
+                        temp[emptyIdx] = slotObj;
+                    } else {
+                        temp[Math.min(pbPhotoCount - 1, loaded)] = slotObj;
+                    }
+                    loaded++;
+                    if (loaded === files.length) {
+                        pbSlots = temp;
+                        renderPbSlotsGrid();
+                        renderPhotoboothCanvas();
+                    }
+                });
+            });
+        }
+
+        function openPhotoboothModal() {
+            pbPhotoCount = 4;
+            pbSlots = [null, null, null, null];
+            const capInp = document.getElementById('pb-caption-input');
+            if (capInp) capInp.value = '';
+
+            const padRange = document.getElementById('pb-padding-range');
+            if (padRange) padRange.value = '24';
+            const radRange = document.getElementById('pb-radius-range');
+            if (radRange) radRange.value = '12';
+
+            pbLayout = 'strip-v';
+            syncPbCountButtonsUI();
+            updatePbLayoutButtonsUI();
+            renderPbSlotsGrid();
+            renderPhotoboothCanvas();
+            const modal = document.getElementById('photobooth-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closePhotoboothModal() {
+            const modal = document.getElementById('photobooth-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function updatePbLayoutButtonsUI() {
+            document.querySelectorAll('.pb-layout-btn').forEach(btn => {
+                const layout = btn.getAttribute('data-pb-layout');
+                if (layout === 'hero-top' && pbPhotoCount < 4) {
+                    btn.classList.add('opacity-40', 'pointer-events-none');
+                } else {
+                    btn.classList.remove('opacity-40', 'pointer-events-none');
+                }
+                if (layout === pbLayout) {
+                    btn.classList.add('bg-sky-100', 'border-diary-blue', 'text-diary-blue');
+                } else {
+                    btn.classList.remove('bg-sky-100', 'border-diary-blue', 'text-diary-blue');
+                }
+                if (layout === 'strip-v') {
+                    btn.innerText = `Dọc 1×${pbPhotoCount}`;
+                } else if (layout === 'strip-h') {
+                    btn.innerText = `Ngang ${pbPhotoCount}×1`;
+                } else if (layout === 'grid-2x2') {
+                    btn.innerText = pbPhotoCount === 2 ? 'Đôi 1×2' : (pbPhotoCount === 3 ? 'Lưới 2×2 (3)' : 'Lưới 2×2');
+                }
+            });
+        }
+
+        function setPbLayout(layout) {
+            if (layout === 'hero-top' && pbPhotoCount < 4) return;
+            pbLayout = layout;
+            updatePbLayoutButtonsUI();
+            renderPhotoboothCanvas();
+        }
+
+        function setPbBgColor(color) {
+            pbBgColor = color;
+            const picker = document.getElementById('pb-custom-color');
+            if (picker && /^#[0-9A-F]{6}$/i.test(color)) picker.value = color;
+            renderPhotoboothCanvas();
+        }
+
+        function drawRoundedImageCover(ctx, img, x, y, w, h, r) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+            ctx.clip();
+
+            const imgRatio = img.width / img.height;
+            const boxRatio = w / h;
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+            if (imgRatio > boxRatio) {
+                sw = img.height * boxRatio;
+                sx = (img.width - sw) / 2;
+            } else {
+                sh = img.width / boxRatio;
+                sy = (img.height - sh) / 2;
+            }
+            ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+            ctx.restore();
+        }
+
+        function drawEmptySlotPlaceholder(ctx, x, y, w, h, r, index) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+            ctx.fillStyle = (pbBgColor === '#1E293B') ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.72)';
+            ctx.fill();
+            ctx.setLineDash([6, 6]);
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = (pbBgColor === '#1E293B') ? 'rgba(255,255,255,0.35)' : 'rgba(100,116,139,0.45)';
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = (pbBgColor === '#1E293B') ? 'rgba(248,250,252,0.75)' : '#64748B';
+            ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`Ảnh ${index + 1}`, x + w / 2, y + h / 2);
+            ctx.restore();
+        }
+
+        
+let pbFilter = 'none'; // none | soft-jp | rosy | bluehour | warm-film
+let pbDecor = 'none';  // none | tape | stars | date
+
+function setPbFilter(filterKey) {
+    pbFilter = filterKey || 'none';
+    document.querySelectorAll('.pb-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-pb-filter') === pbFilter;
+        btn.className = active
+            ? 'pb-filter-btn py-1 px-2 rounded-lg border text-[10.5px] font-bold bg-sky-100 border-diary-blue text-diary-blue transition'
+            : 'pb-filter-btn py-1 px-2 rounded-lg border text-[10.5px] font-semibold bg-white border-slate-200 text-slate-600 hover:border-sky-400 transition';
+    });
+    if (typeof renderPhotoboothCanvas === 'function') renderPhotoboothCanvas();
+}
+
+function setPbDecor(decorKey) {
+    pbDecor = decorKey || 'none';
+    document.querySelectorAll('.pb-decor-btn').forEach(btn => {
+        const active = btn.getAttribute('data-pb-decor') === pbDecor;
+        btn.className = active
+            ? 'pb-decor-btn py-1 px-2 rounded-lg border text-[10.5px] font-bold bg-sky-100 border-diary-blue text-diary-blue transition'
+            : 'pb-decor-btn py-1 px-2 rounded-lg border text-[10.5px] font-semibold bg-white border-slate-200 text-slate-600 hover:border-sky-400 transition';
+    });
+    if (typeof renderPhotoboothCanvas === 'function') renderPhotoboothCanvas();
+}
+
+function getPbFilterCanvasCss() {
+    switch (pbFilter) {
+        case 'soft-jp': return 'brightness(1.06) contrast(0.94) saturate(0.88)';
+        case 'rosy': return 'brightness(1.04) contrast(0.96) saturate(1.08) sepia(0.12)';
+        case 'bluehour': return 'brightness(0.98) contrast(1.03) saturate(0.9) hue-rotate(12deg)';
+        case 'warm-film': return 'brightness(1.02) contrast(0.98) sepia(0.24) saturate(1.05)';
+        default: return 'none';
+    }
+}
+
+function drawPbDecorOverlay(ctx, width, height) {
+    if (!ctx || pbDecor === 'none') return;
+    ctx.save();
+    if (pbDecor === 'tape') {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1;
+        const tapes = [
+            { x: width * 0.14, y: 12, angle: -0.16 },
+            { x: width * 0.78, y: 12, angle: 0.16 }
+        ];
+        tapes.forEach(t => {
+            ctx.save();
+            ctx.translate(t.x, t.y);
+            ctx.rotate(t.angle);
+            ctx.fillRect(-34, -8, 68, 18);
+            ctx.strokeRect(-34, -8, 68, 18);
+            ctx.restore();
+        });
+    } else if (pbDecor === 'stars') {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        const pts = [
+            [width * 0.08, height * 0.12, 5],
+            [width * 0.92, height * 0.28, 4],
+            [width * 0.1, height * 0.84, 4.5],
+            [width * 0.9, height * 0.78, 5]
+        ];
+        pts.forEach(([cx, cy, r]) => {
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                const a1 = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+                const a2 = a1 + Math.PI / 5;
+                if (i === 0) ctx.moveTo(cx + Math.cos(a1) * r, cy + Math.sin(a1) * r);
+                else ctx.lineTo(cx + Math.cos(a1) * r, cy + Math.sin(a1) * r);
+                ctx.lineTo(cx + Math.cos(a2) * (r * 0.45), cy + Math.sin(a2) * (r * 0.45));
+            }
+            ctx.closePath();
+            ctx.fill();
+        });
+    } else if (pbDecor === 'date') {
+        const label = typeof getPbDateFileName === 'function' ? getPbDateFileName() : '';
+        if (label) {
+            ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+            ctx.textAlign = 'right';
+            ctx.fillText(label, width - 22, height - 18);
+        }
+    }
+    ctx.restore();
+}
+
+function renderPhotoboothCanvas() {
+            const canvas = document.getElementById('photobooth-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const pad = parseInt(document.getElementById('pb-padding-range').value, 10) || 24;
+            const gap = Math.max(10, Math.round(pad * 0.6));
+            const radius = parseInt(document.getElementById('pb-radius-range').value, 10) || 12;
+            const captionEl = document.getElementById('pb-caption-input');
+            const caption = (captionEl ? captionEl.value : '').trim();
+            const footerH = caption ? 54 : 10;
+            const count = pbPhotoCount;
+
+            let W = 600, H = 600;
+            const slots = [];
+
+            if (pbLayout === 'strip-v') {
+                const iw = 380, ih = count === 2 ? 360 : (count === 3 ? 290 : 240);
+                W = iw + pad * 2;
+                H = pad + count * ih + (count - 1) * gap + footerH + pad;
+                for (let i = 0; i < count; i++) slots.push([pad, pad + i * (ih + gap), iw, ih]);
+            } else if (pbLayout === 'strip-h') {
+                const iw = count === 2 ? 380 : (count === 3 ? 300 : 250);
+                const ih = 320;
+                W = pad + count * iw + (count - 1) * gap + pad;
+                H = ih + pad * 2 + footerH;
+                for (let i = 0; i < count; i++) slots.push([pad + i * (iw + gap), pad, iw, ih]);
+            } else if (pbLayout === 'grid-2x2') {
+                if (count === 2) {
+                    const iw = 340, ih = 360;
+                    W = pad * 2 + iw * 2 + gap;
+                    H = pad * 2 + ih + footerH;
+                    slots.push([pad, pad, iw, ih]);
+                    slots.push([pad + iw + gap, pad, iw, ih]);
+                } else {
+                    const iw = 340, ih = 300;
+                    W = pad * 2 + iw * 2 + gap;
+                    H = pad + 2 * ih + gap + footerH + pad;
+                    for (let i = 0; i < count; i++) {
+                        const c = i % 2, r = Math.floor(i / 2);
+                        slots.push([pad + c * (iw + gap), pad + r * (ih + gap), iw, ih]);
+                    }
+                }
+            } else if (pbLayout === 'hero-top') {
+                W = 720;
+                const bigW = W - pad * 2, bigH = 420;
+                const smallW = (bigW - gap * 2) / 3;
+                const smallH = 220;
+                H = pad + bigH + gap + smallH + footerH + pad;
+                slots.push([pad, pad, bigW, bigH]);
+                for (let i = 1; i < count; i++) {
+                    slots.push([pad + (i - 1) * (smallW + gap), pad + bigH + gap, smallW, smallH]);
+                }
+            }
+
+            canvas.width = W;
+            canvas.height = H;
+            ctx.fillStyle = pbBgColor;
+            ctx.fillRect(0, 0, W, H);
+
+            slots.forEach((s, i) => {
+                const slot = pbSlots[i];
+                if (slot && slot.img) {
+                    drawRoundedImageCover(ctx, slot.img, s[0], s[1], s[2], s[3], radius);
+                } else {
+                    drawEmptySlotPlaceholder(ctx, s[0], s[1], s[2], s[3], radius, i);
+                }
+            });
+
+            if (caption) {
+                ctx.fillStyle = (pbBgColor === '#1E293B') ? '#F8FAFC' : '#334155';
+                ctx.font = 'italic 600 22px "Lora", Georgia, serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(caption, W / 2, H - pad - footerH / 2 + 6);
+            }
+        }
+
+        function downloadPhotoboothImage() {
+            const canvas = document.getElementById('photobooth-canvas');
+            if (!canvas) return;
+            const link = document.createElement('a');
+            link.download = `${getPbDateFileName()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function savePhotoboothToDiaryAndOpen() {
+            const canvas = document.getElementById('photobooth-canvas');
+            if (!canvas) return;
+            const hasAnyPhoto = pbSlots.slice(0, pbPhotoCount).some(Boolean);
+            if (!hasAnyPhoto) {
+                alert('Hãy tải ít nhất 1 ảnh vào khung Photobooth trước khi lưu nhé!');
+                return;
+            }
+
+            const compCanvas = document.createElement('canvas');
+            const maxSide = 960;
+            const ratio = Math.min(1, maxSide / Math.max(canvas.width, canvas.height));
+            compCanvas.width = Math.max(1, Math.round(canvas.width * ratio));
+            compCanvas.height = Math.max(1, Math.round(canvas.height * ratio));
+            const cCtx = compCanvas.getContext('2d');
+            cCtx.drawImage(canvas, 0, 0, compCanvas.width, compCanvas.height);
+            const dataUrl = compCanvas.toDataURL('image/jpeg', 0.86);
+
+            const capInp = document.getElementById('pb-caption-input');
+            const caption = (capInp ? capInp.value : '').trim();
+
+            const dateVal = (entryDate && entryDate.value)
+                ? entryDate.value
+                : (currentActiveDate || new Date().toLocaleDateString('en-CA'));
+
+            const existingPolaroids = draftPolaroidMedia.map(m => (m.type === 'video'
+                ? { type: 'video', videoId: m.videoId || '', fileName: m.fileName || 'video.mp4', caption: m.caption || '' }
+                : { type: 'image', dataUrl: m.dataUrl || '', caption: m.caption || '', isPhotobooth: Boolean(m.isPhotobooth), createdAt: m.createdAt || 0 }));
+
+            const newPhotoboothItem = { type: 'image', dataUrl, caption, isPhotobooth: true, createdAt: Date.now() };
+            const newPolaroids = [...existingPolaroids, newPhotoboothItem];
+
+            let entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
+            const prevObj = (typeof entries[dateVal] === 'object' && entries[dateVal] !== null) ? entries[dateVal] : {};
+            const contentVal = (entryContent && typeof entryContent.value === 'string')
+                ? entryContent.value
+                : (prevObj.content || '');
+            const spotifyVal = (spotifyLinkInput && typeof spotifyLinkInput.value === 'string')
+                ? spotifyLinkInput.value.trim()
+                : (prevObj.spotify || '');
+            const moodVal = selectedMood || prevObj.mood || '';
+            const themeVal = selectedEditorBookTheme || prevObj.bookTheme || 'sky';
+
+            entries[dateVal] = {
+                content: contentVal,
+                mood: moodVal,
+                spotify: spotifyVal,
+                bookTheme: themeVal,
+                bookmarked: Boolean(prevObj.bookmarked),
+                waxStamp: prevObj.waxStamp
+                    ? {
+                        ...prevObj.waxStamp,
+                        borderHex: (BOOK_THEME_WAX_COLORS[themeVal] || BOOK_THEME_WAX_COLORS.sky).border
+                    }
+                    : null,
+                polaroids: newPolaroids
+            };
+
+            localStorage.setItem('diary_entries', JSON.stringify(entries));
+            pushToCloudSync();
+
+            draftPolaroidMedia = [...existingPolaroids, { ...newPhotoboothItem }];
+            renderEditorPolaroidList();
+
+            closePhotoboothModal();
+            editorScreen.classList.add('hidden');
+            openView(dateVal, false);
+        }
+
     </script>
     <style>
         /* NỀN LỤA PASTEL & HIỆU ỨNG ÁNH SÁNG KHUẾCH TÁN SANG TRỌNG */
@@ -730,7 +1277,7 @@
             align-items: center;
             justify-content: space-between;
             border-bottom: 2px solid #D4AF37;
-            shrink: 0;
+            flex-shrink: 0;
         }
         .tld-student-card-body {
             position: relative;
@@ -827,6 +1374,7 @@
             box-shadow: 0 5px 14px rgba(10, 52, 92, 0.12);
             width: fit-content;
             max-width: 210px;
+            cursor: zoom-in;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .polaroid-card-item:nth-child(even) {
@@ -885,7 +1433,7 @@
             font-weight: 800;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            flex-shrink: 0;
+            flex-flex-shrink: 0;
         }
         /* HỘP THƯ TƯƠNG LAI (TIME CAPSULE) NIÊM PHONG SÁP PASTEL */
         .wax-seal-badge {
@@ -1100,7 +1648,7 @@
             cursor: pointer;
             transition: transform 0.16s ease, box-shadow 0.16s ease;
             border: 1px solid transparent;
-            flex-shrink: 0;
+            flex-flex-shrink: 0;
         }
         .countdown-pill-item:hover {
             transform: translateY(-1px);
@@ -1322,15 +1870,22 @@
                     </div>
                     <div class="flex-1 min-h-[120px] flex flex-col bg-[#FFFDF9] border border-amber-900/15 rounded-2xl shadow-inner overflow-hidden focus-within:ring-2 focus-within:ring-diary-blue/25 focus-within:border-diary-blue/40 transition">
                         <!-- THANH MINI POLAROID: CHỤP ẢNH / CHỌN NHIỀU ẢNH HOẶC VIDEO -->
-                        <div class="px-3 py-1.5 bg-sky-50/70 border-b border-amber-900/10 flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="triggerPolaroidCapture('image')" class="px-2 py-1 rounded-lg bg-white hover:bg-sky-100/70 border border-sky-200 text-[10.5px] font-semibold text-diary-blue transition flex items-center gap-1" title="Chọn nhiều ảnh hoặc chụp từ máy ảnh">
-                                    <span>📷</span>
-                                    <span>Thêm ảnh Polaroid</span>
-                                </button>
-                                <input type="file" id="polaroid-photo-input" accept="image/*" multiple capture="environment" onchange="handlePolaroidFilesSelected(event, 'image')" class="hidden">
-                            </div>
-                            <span id="editor-media-count-badge" class="text-[10px] font-semibold text-slate-400">0 mục Polaroid</span>
+                        <div class="px-3 py-1.5 bg-sky-50/70 border-b border-amber-900/10 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+                            <button type="button" onclick="triggerPolaroidCapture('image')" class="px-2 py-1 rounded-lg bg-white hover:bg-sky-100/70 border border-sky-200 text-[10.5px] font-semibold text-diary-blue transition flex items-center gap-1 shrink-0" title="Chọn nhiều ảnh hoặc chụp từ máy ảnh">
+                                <span>📷</span>
+                                <span>Thêm ảnh Polaroid</span>
+                            </button>
+                            <button type="button" onclick="triggerPolaroidCapture('video')" class="px-2 py-1 rounded-lg bg-white hover:bg-sky-100/70 border border-sky-200 text-[10.5px] font-semibold text-diary-blue transition flex items-center gap-1 shrink-0" title="Thêm video (lưu trên thiết bị)">
+                                <span>🎬</span>
+                                <span>Thêm video</span>
+                            </button>
+                            <button type="button" id="open-photobooth-btn" onclick="openPhotoboothModal()" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-sky-100 to-cyan-100 hover:from-[#4AC7D2] hover:to-sky-500 hover:text-white border border-sky-300 text-[10.5px] font-bold text-diary-blue transition flex items-center gap-1 shrink-0" title="Ghép 2–4 ảnh thành khung Photobooth">
+                                <span>🖼️</span>
+                                <span>Tạo Photobooth</span>
+                            </button>
+                            <input type="file" id="polaroid-photo-input" accept="image/*" multiple onchange="handlePolaroidFilesSelected(event, 'image')" class="hidden">
+                            <input type="file" id="polaroid-video-input" accept="video/*" multiple onchange="handlePolaroidFilesSelected(event, 'video')" class="hidden">
+                            <span id="editor-media-count-badge" class="text-[10px] font-semibold text-slate-400 ml-auto shrink-0">0 mục Polaroid</span>
                         </div>
                         <div id="editor-polaroid-list" class="hidden px-3 py-2 bg-amber-50/35 border-b border-amber-900/10 flex gap-2.5 overflow-x-auto"></div>
                         <textarea id="entry-content" oninput="updateEditorWordCount()" placeholder="Hôm nay của bạn thế nào..." rows="4" class="flex-1 w-full p-3.5 bg-transparent focus:outline-none resize-none font-serif text-slate-700 text-[14.5px] leading-relaxed"></textarea>
@@ -1485,7 +2040,7 @@
                         <button id="nav-capsule" onclick="showTimeCapsuleScreen()" class="menu-btn luxury-nav-item w-full text-left px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 hover:border-[#4AC7D2] hover:text-diary-blue flex items-center justify-between">
                             <span class="flex items-center gap-1.5">
                                 <span>Thư niêm phong</span>
-                                <span id="capsule-badge-count" class="text-[10px] px-1.5 py-0.2 rounded-full bg-pink-100 text-pink-700 font-bold">0</span>
+                                <span id="capsule-badge-count" class="text-[10px] px-1.5 py-0.5 rounded-full bg-pink-100 text-pink-700 font-bold">0</span>
                             </span>
                             <svg class="w-3.5 h-3.5 opacity-40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                         </button>
@@ -2107,6 +2662,15 @@
         ];
         const DEFAULT_ENGLISH_MOTTO = "You don't need to be a perfect person, just be someone that many people wish to become.";
 
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function countWords(text) {
             const trimmed = (text || '').trim();
             return trimmed ? trimmed.split(/\s+/).length : 0;
@@ -2124,6 +2688,29 @@
             hideAllArchiveDeleteOverlays();
         }, true);
         // QUẢN LÝ TRẠNG THÁI PRIVATE & NÚT "KHÓA LẠI"
+        const WAX_RESET_DONE_KEY = 'diary_wax_cleared_v5_6';
+        function clearAllExistingWaxStampsOnce() {
+            if (localStorage.getItem(WAX_RESET_DONE_KEY) === '1') return;
+            localStorage.removeItem(CONAN_SHEET_KEY);
+            localStorage.removeItem(WAX_PAGES_KEY);
+            try {
+                const entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
+                let changed = false;
+                Object.keys(entries).forEach(dateKey => {
+                    const item = entries[dateKey];
+                    if (item && typeof item === 'object' && item.waxStamp) {
+                        item.waxStamp = null;
+                        changed = true;
+                    }
+                });
+                if (changed) {
+                    localStorage.setItem('diary_entries', JSON.stringify(entries));
+                }
+            } catch (e) {}
+            currentWaxPageIndex = 0;
+            localStorage.setItem(WAX_RESET_DONE_KEY, '1');
+        }
+
         function isPrivateUnlocked() {
             return localStorage.getItem(PRIVATE_UNLOCKED_FLAG) === '1';
         }
@@ -2158,32 +2745,9 @@
             }
             localStorage.setItem(PRIVATE_UNLOCKED_FLAG, '1');
             localStorage.setItem(LOGGED_OUT_EMPTY_KEY, '0');
-            
-        const WAX_RESET_DONE_KEY = 'diary_wax_cleared_v5_6';
-        function clearAllExistingWaxStampsOnce() {
-            if (localStorage.getItem(WAX_RESET_DONE_KEY) === '1') return;
-            localStorage.removeItem(CONAN_SHEET_KEY);
-            localStorage.removeItem(WAX_PAGES_KEY);
-            try {
-                const entries = JSON.parse(localStorage.getItem('diary_entries')) || {};
-                let changed = false;
-                Object.keys(entries).forEach(dateKey => {
-                    const item = entries[dateKey];
-                    if (item && typeof item === 'object' && item.waxStamp) {
-                        item.waxStamp = null;
-                        changed = true;
-                    }
-                });
-                if (changed) {
-                    localStorage.setItem('diary_entries', JSON.stringify(entries));
-                }
-            } catch (e) {}
-            currentWaxPageIndex = 0;
-            localStorage.setItem(WAX_RESET_DONE_KEY, '1');
-        }
-
             clearAllExistingWaxStampsOnce();
             updateLockButtonVisibility();
+            updatePhotoboothButtonState();
             refreshActiveViewsAfterSync();
             pullFromCloudSync(false);
             goToMain();
@@ -2208,6 +2772,7 @@
             if (!menu) return;
             const willOpen = menu.classList.contains('hidden');
             updateLockButtonVisibility();
+            updatePhotoboothButtonState();
             if (willOpen) menu.classList.remove('hidden');
             else menu.classList.add('hidden');
         }
@@ -2433,6 +2998,7 @@
             }));
             pushToCloudSync();
             updateLockButtonVisibility();
+            updatePhotoboothButtonState();
             livePreviewStudentCard();
             const savedFb = document.getElementById('profile-save-feedback');
             if (savedFb) savedFb.innerText = 'Đã lưu thẻ lưu bút và đồng bộ Drive!';
@@ -2525,6 +3091,7 @@
             localStorage.removeItem('diary_timetable_data');
             localStorage.removeItem('diary_auto_song_titles');
             updateLockButtonVisibility();
+            updatePhotoboothButtonState();
             refreshActiveViewsAfterSync();
             goToMain();
         }
@@ -2697,6 +3264,7 @@
             applySavedBookTheme();
             applySavedMoodPalette();
             updateLockButtonVisibility();
+            updatePhotoboothButtonState();
             updateCapsuleBadge();
             pullFromCloudSync(false);
             setTimeout(() => {
@@ -2809,6 +3377,7 @@
                     localStorage.setItem(PRIVATE_UNLOCKED_FLAG, '1');
                     localStorage.removeItem(PRIVATE_VAULT_KEY);
                     updateLockButtonVisibility();
+            updatePhotoboothButtonState();
                     pushToCloudSync();
                     alert('Đã nhập dữ liệu thành công và đồng bộ lên Drive! Trang sẽ tải lại để cập nhật.');
                     window.location.reload();
@@ -3169,6 +3738,14 @@
             if (overlay) overlay.classList.add('hidden');
         }
         document.addEventListener('keydown', (e) => {
+            const lbModal = document.getElementById('polaroid-lightbox-modal');
+            if (lbModal && !lbModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closePolaroidLightbox();
+                }
+                return;
+            }
             const overlay = document.getElementById('today-event-fullscreen');
             if (overlay && !overlay.classList.contains('hidden')) {
                 if (e.code === 'Space' || e.key === ' ') {
@@ -3215,6 +3792,7 @@
             previousScreen = 'main-screen';
             setActiveMenu(null);
             updateLockButtonVisibility();
+            updatePhotoboothButtonState();
             getRandomQuote();
             loadCurrentWeekDiary();
             resetScrollPositions([diaryList]);
@@ -3966,6 +4544,10 @@
                 clearMoodSelection();
                 setEditorBookTheme(defaultTheme);
             }
+            draftPolaroidMedia = (entryData && typeof entryData === 'object' && Array.isArray(entryData.polaroids))
+                ? entryData.polaroids.map(m => ({ ...m }))
+                : [];
+            renderEditorPolaroidList();
             updateEditorWordCount();
             resetScrollPositions([entryContent]);
         }
@@ -3994,12 +4576,21 @@
                     }
                     : null,
                 polaroids: draftPolaroidMedia
-                    .filter(m => m && m.type !== 'video')
-                    .map(m => ({
-                        type: 'image',
-                        dataUrl: m.dataUrl || '',
-                        caption: m.caption || ''
-                    }))
+                    .filter(m => m)
+                    .map(m => (m.type === 'video'
+                        ? {
+                            type: 'video',
+                            videoId: m.videoId || '',
+                            fileName: m.fileName || 'video.mp4',
+                            caption: m.caption || ''
+                        }
+                        : {
+                            type: 'image',
+                            dataUrl: m.dataUrl || '',
+                            caption: m.caption || '',
+                            isPhotobooth: Boolean(m.isPhotobooth),
+                            createdAt: m.createdAt || 0
+                        }))
             };
             localStorage.setItem('diary_entries', JSON.stringify(entries));
             pushToCloudSync();
@@ -4391,16 +4982,55 @@
             draftPolaroidMedia.forEach((item, idx) => {
                 const card = document.createElement('div');
                 card.className = 'relative shrink-0 w-28 bg-white p-1.5 pb-2 rounded-xl border border-sky-200 shadow-2xs flex flex-col gap-1';
-                card.innerHTML = `
-                    <button type="button" onclick="removeDraftPolaroid(${idx})" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-xs hover:bg-rose-600" title="Gỡ mục này">×</button>
-                    <img src="${item.dataUrl}" alt="Polaroid" class="w-full h-16 object-cover rounded-lg">
-                    <input type="text" value="${(item.caption || '').replace(/"/g, '&quot;')}" oninput="updateDraftPolaroidCaption(${idx}, this.value)" placeholder="Chú thích..." class="w-full px-1.5 py-0.5 bg-amber-50/60 border border-amber-900/10 rounded text-[10px] font-serif italic text-slate-700 focus:outline-none">
-                `;
+                const closeBtnHtml = `<button type="button" onclick="removeDraftPolaroid(${idx})" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center p-0 leading-none shadow-xs hover:bg-rose-600 z-10" title="Gỡ mục này"><svg class="w-3 h-3 block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>`;
+                if (item.type === 'video') {
+                    const vBox = document.createElement('div');
+                    vBox.className = 'relative w-full h-16 rounded-lg overflow-hidden bg-slate-900 flex items-center justify-center';
+                    const vEl = document.createElement('video');
+                    vEl.className = 'w-full h-full object-cover';
+                    vEl.preload = 'metadata';
+                    vEl.muted = true;
+                    vEl.playsInline = true;
+                    vBox.appendChild(vEl);
+                    const playBadge = document.createElement('div');
+                    playBadge.className = 'absolute inset-0 flex items-center justify-center bg-black/25 pointer-events-none';
+                    playBadge.innerHTML = `<span class="w-6 h-6 rounded-full bg-white/90 text-slate-800 flex items-center justify-center text-[10px] shadow">▶</span>`;
+                    vBox.appendChild(playBadge);
+                    card.innerHTML = closeBtnHtml;
+                    card.appendChild(vBox);
+                    const capInp = document.createElement('input');
+                    capInp.type = 'text';
+                    capInp.value = item.caption || '';
+                    capInp.placeholder = 'Chú thích...';
+                    capInp.className = 'w-full px-1.5 py-0.5 bg-amber-50/60 border border-amber-900/10 rounded text-[10px] font-serif italic text-slate-700 focus:outline-none';
+                    capInp.oninput = (e) => updateDraftPolaroidCaption(idx, e.target.value);
+                    card.appendChild(capInp);
+                    if (item.previewUrl) {
+                        vEl.src = item.previewUrl;
+                    } else if (item.videoId) {
+                        getVideoBlobUrlFromIdb(item.videoId).then(url => {
+                            if (url) {
+                                item.previewUrl = url;
+                                vEl.src = url;
+                            }
+                        });
+                    }
+                } else {
+                    card.innerHTML = `
+                        ${closeBtnHtml}
+                        <img src="${item.dataUrl}" alt="Polaroid" class="w-full h-16 object-cover rounded-lg">
+                        <input type="text" value="${(item.caption || '').replace(/"/g, '&quot;')}" oninput="updateDraftPolaroidCaption(${idx}, this.value)" placeholder="Chú thích..." class="w-full px-1.5 py-0.5 bg-amber-50/60 border border-amber-900/10 rounded text-[10px] font-serif italic text-slate-700 focus:outline-none">
+                    `;
+                }
                 listEl.appendChild(card);
             });
         }
 
         function removeDraftPolaroid(index) {
+            const removed = draftPolaroidMedia[index];
+            if (removed && removed.type === 'video' && removed.videoId) {
+                deleteVideoBlobFromIdb(removed.videoId);
+            }
             draftPolaroidMedia.splice(index, 1);
             renderEditorPolaroidList();
         }
@@ -4411,57 +5041,184 @@
             }
         }
 
-        function triggerPolaroidCapture() {
-            const inp = document.getElementById('polaroid-photo-input');
+        function triggerPolaroidCapture(kind = 'image') {
+            const inpId = kind === 'video' ? 'polaroid-video-input' : 'polaroid-photo-input';
+            const inp = document.getElementById(inpId);
             if (inp) { inp.value = ''; inp.click(); }
         }
 
-        function handlePolaroidFilesSelected(event) {
+        async function handlePolaroidFilesSelected(event, kind = 'image') {
             const files = Array.from((event.target && event.target.files) || []);
             if (!files.length) return;
-            files.forEach(file => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const maxSide = 640;
-                        const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
-                        const canvas = document.createElement('canvas');
-                        canvas.width = Math.round(img.width * ratio);
-                        canvas.height = Math.round(img.height * ratio);
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            for (const file of files) {
+                if (kind === 'video' || (file.type && file.type.startsWith('video/'))) {
+                    const videoId = 'vid_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+                    const saved = await saveVideoBlobToIdb(videoId, file, file.name, file.size);
+                    if (saved) {
+                        const previewUrl = URL.createObjectURL(file);
                         draftPolaroidMedia.push({
-                            type: 'image',
-                            dataUrl: canvas.toDataURL('image/jpeg', 0.82),
+                            type: 'video',
+                            videoId,
+                            fileName: file.name || 'video.mp4',
+                            previewUrl,
                             caption: ''
                         });
                         renderEditorPolaroidList();
+                    }
+                } else {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            const maxSide = 640;
+                            const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+                            const canvas = document.createElement('canvas');
+                            canvas.width = Math.round(img.width * ratio);
+                            canvas.height = Math.round(img.height * ratio);
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                            draftPolaroidMedia.push({
+                                type: 'image',
+                                dataUrl: canvas.toDataURL('image/jpeg', 0.82),
+                                caption: ''
+                            });
+                            renderEditorPolaroidList();
+                        };
+                        img.src = e.target.result;
                     };
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
+                    reader.readAsDataURL(file);
+                }
+            }
+        }
+
+        let currentLightboxMedia = { url: '', caption: '', type: 'image', isPhotobooth: false, index: 0 };
+
+        function downloadCurrentLightboxMedia() {
+            const url = currentLightboxMedia.url;
+            if (!url) return;
+            const datePart = (currentActiveDate || new Date().toLocaleDateString('en-CA')).split('-').reverse().join('-');
+            const prefix = currentLightboxMedia.isPhotobooth ? 'photobooth' : (currentLightboxMedia.type === 'video' ? 'video' : 'polaroid');
+            const ext = currentLightboxMedia.type === 'video' ? 'mp4' : 'png';
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${prefix}-${datePart}-${currentLightboxMedia.index + 1}.${ext}`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function openPolaroidLightbox(mediaUrl, caption, mediaType = 'image', options = {}) {
+            const modal = document.getElementById('polaroid-lightbox-modal');
+            const imgEl = document.getElementById('polaroid-lightbox-img');
+            const vidEl = document.getElementById('polaroid-lightbox-video');
+            const capEl = document.getElementById('polaroid-lightbox-caption');
+            const dlBtn = document.getElementById('polaroid-lightbox-download-btn');
+            if (!modal || !imgEl || !vidEl) return;
+
+            currentLightboxMedia = {
+                url: mediaUrl || '',
+                caption: caption || '',
+                type: mediaType,
+                isPhotobooth: Boolean(options.isPhotobooth),
+                index: typeof options.index === 'number' ? options.index : 0
+            };
+
+            if (mediaType === 'video') {
+                imgEl.classList.add('hidden');
+                imgEl.src = '';
+                vidEl.classList.remove('hidden');
+                vidEl.src = mediaUrl || '';
+                vidEl.play().catch(() => {});
+            } else {
+                vidEl.pause();
+                vidEl.classList.add('hidden');
+                vidEl.src = '';
+                imgEl.classList.remove('hidden');
+                imgEl.src = mediaUrl || '';
+            }
+            if (capEl) {
+                const cleanCap = (caption || '').trim();
+                capEl.innerText = cleanCap;
+                if (cleanCap) capEl.classList.remove('hidden');
+                else capEl.classList.add('hidden');
+            }
+            if (dlBtn) {
+                dlBtn.innerText = options.isPhotobooth ? 'Tải Photobooth về máy' : 'Tải về máy';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closePolaroidLightbox() {
+            const modal = document.getElementById('polaroid-lightbox-modal');
+            const imgEl = document.getElementById('polaroid-lightbox-img');
+            const vidEl = document.getElementById('polaroid-lightbox-video');
+            if (modal) modal.classList.add('hidden');
+            if (imgEl) imgEl.src = '';
+            if (vidEl) {
+                vidEl.pause();
+                vidEl.src = '';
+            }
         }
 
         function renderViewPolaroidGallery(mediaList) {
             const gallery = document.getElementById('view-polaroid-gallery');
             if (!gallery) return;
             gallery.innerHTML = '';
-            const items = Array.isArray(mediaList) ? mediaList.filter(i => i && i.type !== 'video') : [];
+            const items = Array.isArray(mediaList) ? mediaList.filter(Boolean) : [];
             if (!items.length) {
                 gallery.classList.add('hidden');
                 return;
             }
             gallery.classList.remove('hidden');
-            items.forEach((item) => {
+            items.forEach((item, idx) => {
                 const card = document.createElement('div');
-                card.className = 'polaroid-card-item';
+                card.className = 'polaroid-card-item relative';
                 const capText = (item.caption || '').trim();
-                card.innerHTML = `
-                    <div class="polaroid-media-box"><img src="${item.dataUrl}" alt="Ảnh Polaroid"></div>
-                    ${capText ? `<div class="polaroid-caption-text">${capText}</div>` : ''}
-                `;
+                const isPb = Boolean(item.isPhotobooth);
+                if (item.type === 'video') {
+                    card.title = 'Bấm để phát video';
+                    const box = document.createElement('div');
+                    box.className = 'polaroid-media-box relative bg-slate-900 min-w-[140px] min-h-[96px]';
+                    const vid = document.createElement('video');
+                    vid.preload = 'metadata';
+                    vid.muted = true;
+                    vid.playsInline = true;
+                    box.appendChild(vid);
+                    const overlay = document.createElement('div');
+                    overlay.className = 'absolute inset-0 flex items-center justify-center bg-black/25 hover:bg-black/15 transition';
+                    overlay.innerHTML = `<span class="w-9 h-9 rounded-full bg-white/90 text-diary-blue shadow-md flex items-center justify-center pl-0.5 text-sm">▶</span>`;
+                    box.appendChild(overlay);
+                    card.appendChild(box);
+                    if (capText) {
+                        const capDiv = document.createElement('div');
+                        capDiv.className = 'polaroid-caption-text';
+                        capDiv.innerText = capText;
+                        card.appendChild(capDiv);
+                    }
+                    let resolvedUrl = '';
+                    card.onclick = () => {
+                        if (resolvedUrl) openPolaroidLightbox(resolvedUrl, capText, 'video', { isPhotobooth: false, index: idx });
+                    };
+                    if (item.videoId) {
+                        getVideoBlobUrlFromIdb(item.videoId).then(url => {
+                            if (url) {
+                                resolvedUrl = url;
+                                vid.src = url;
+                            }
+                        });
+                    }
+                } else {
+                    card.title = isPb ? 'Photobooth · Bấm để xem & tải về' : 'Bấm để phóng to ảnh';
+                    card.onclick = () => openPolaroidLightbox(item.dataUrl, capText, 'image', { isPhotobooth: isPb, index: idx });
+                    const pbBadge = isPb
+                        ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-sky-600/90 text-white text-[9px] font-bold shadow-xs pointer-events-none">PB</span>`
+                        : '';
+                    card.innerHTML = `
+                        ${pbBadge}
+                        <div class="polaroid-media-box"><img src="${item.dataUrl}" alt="${isPb ? 'Photobooth' : 'Ảnh Polaroid'}"></div>
+                        ${capText ? `<div class="polaroid-caption-text">${capText}</div>` : ''}
+                    `;
+                }
                 gallery.appendChild(card);
             });
         }
@@ -5183,5 +5940,107 @@
         }
 
     </script>
+
+
+    <!-- MODAL PHÓNG TO ẢNH / VIDEO POLAROID (LIGHTBOX) -->
+    <div id="polaroid-lightbox-modal" onclick="if(event.target===this) closePolaroidLightbox()" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 z-[70] cursor-zoom-out">
+        <div class="relative max-w-2xl w-full flex flex-col items-center justify-center space-y-2.5 animate-[modalReveal_0.2s_ease_forwards]" onclick="event.stopPropagation()">
+            <button type="button" onclick="closePolaroidLightbox()" class="absolute -top-3 -right-2 sm:-right-3 w-8 h-8 rounded-full bg-white text-slate-700 hover:bg-rose-50 hover:text-rose-500 shadow-lg flex items-center justify-center p-0 leading-none transition z-10" title="Đóng">
+                <svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+            </button>
+            <div class="bg-white p-2.5 sm:p-3.5 pb-4 rounded-2xl shadow-2xl border border-sky-100 max-h-[85vh] flex flex-col items-center">
+                <img id="polaroid-lightbox-img" src="" alt="Ảnh Polaroid phóng to" class="max-w-full max-h-[70vh] w-auto h-auto object-contain rounded-xl">
+                <video id="polaroid-lightbox-video" src="" controls playsinline class="hidden max-w-full max-h-[70vh] w-auto h-auto rounded-xl bg-slate-900"></video>
+                <p id="polaroid-lightbox-caption" class="hidden font-serif italic text-xs sm:text-sm text-slate-700 text-center mt-2.5 px-2"></p>
+                <div id="polaroid-lightbox-actions" class="mt-3 flex items-center justify-center gap-2">
+                    <button type="button" id="polaroid-lightbox-download-btn" onclick="downloadCurrentLightboxMedia()" class="px-3.5 py-1.5 rounded-xl bg-diary-blue hover:bg-blue-900 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                        <span>Tải về máy</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TẠO KHUNG PHOTOBOOTH -->
+    <div id="photobooth-modal" onclick="if(event.target===this) closePhotoboothModal()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-[80]">
+        <div class="luxury-modal-box rounded-3xl p-4 sm:p-5 w-full max-w-2xl max-h-[92vh] overflow-y-auto space-y-3.5">
+            <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+                <div>
+                    <h3 class="text-sm sm:text-base font-bold text-diary-blue">Tạo khung Photobooth</h3>
+                    <p id="pb-subtitle" class="text-[11px] text-slate-500">Chọn 2, 3 hoặc 4 ảnh vào khung</p>
+                </div>
+                <button type="button" onclick="closePhotoboothModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-500 text-slate-600 flex items-center justify-center font-bold transition">×</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                <div class="bg-slate-100/80 rounded-2xl p-3 flex flex-col items-center justify-center min-h-[260px] border border-slate-200 gap-2">
+                    <canvas id="photobooth-canvas" class="max-w-full max-h-[420px] rounded-lg shadow-lg"></canvas>
+                </div>
+
+                <div class="space-y-3 text-left">
+                    <!-- Khu vực tải tối đa 4 ảnh riêng cho Photobooth -->
+                    <div class="p-2.5 rounded-2xl bg-sky-50/70 border border-sky-200/80 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold text-diary-blue">Số lượng ảnh:</span>
+                            <div class="flex items-center gap-1">
+                                <button type="button" onclick="setPbPhotoCount(2)" data-pb-count="2" class="pb-count-btn px-2 py-0.5 rounded-lg border text-[10.5px] font-bold bg-white hover:border-sky-400 transition">2 ảnh</button>
+                                <button type="button" onclick="setPbPhotoCount(3)" data-pb-count="3" class="pb-count-btn px-2 py-0.5 rounded-lg border text-[10.5px] font-bold bg-white hover:border-sky-400 transition">3 ảnh</button>
+                                <button type="button" onclick="setPbPhotoCount(4)" data-pb-count="4" class="pb-count-btn px-2 py-0.5 rounded-lg border text-[10.5px] font-bold bg-sky-100 border-diary-blue text-diary-blue transition">4 ảnh</button>
+                            </div>
+                            <button type="button" onclick="clearPbSlots()" class="text-[10.5px] font-semibold text-rose-500 hover:underline">Xóa hết</button>
+                        </div>
+                        <div id="pb-slots-grid" class="grid grid-cols-4 gap-1.5"></div>
+                        <button type="button" id="pb-multi-upload-btn" onclick="triggerPbMultiUpload()" class="w-full py-1.5 px-2.5 rounded-xl bg-white hover:bg-sky-100/70 border border-sky-200 text-[11px] font-semibold text-diary-blue transition">
+                            + Tải ảnh lên khung (tối đa 4 ảnh)
+                        </button>
+                        <input type="file" id="pb-multi-file-input" accept="image/*" multiple onchange="handlePbMultiFileUpload(event)" class="hidden">
+                        <input type="file" id="pb-slot-file-input" accept="image/*" onchange="handlePbSlotFileUpload(event)" class="hidden">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Kiểu bố cục:</label>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" onclick="setPbLayout('strip-v')" data-pb-layout="strip-v" class="pb-layout-btn py-1.5 px-2 rounded-xl border text-[11px] font-semibold bg-white hover:border-sky-400">Dọc 1×4</button>
+                            <button type="button" onclick="setPbLayout('grid-2x2')" data-pb-layout="grid-2x2" class="pb-layout-btn py-1.5 px-2 rounded-xl border text-[11px] font-semibold bg-white hover:border-sky-400">Lưới 2×2</button>
+                            <button type="button" onclick="setPbLayout('strip-h')" data-pb-layout="strip-h" class="pb-layout-btn py-1.5 px-2 rounded-xl border text-[11px] font-semibold bg-white hover:border-sky-400">Ngang 4×1</button>
+                            <button type="button" onclick="setPbLayout('hero-top')" data-pb-layout="hero-top" class="pb-layout-btn py-1.5 px-2 rounded-xl border text-[11px] font-semibold bg-white hover:border-sky-400">Tự do (1 to + 3 nhỏ)</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Màu khung pastel &amp; tự chọn:</label>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="setPbBgColor('#FFFFFF')" class="w-6 h-6 rounded-full border border-slate-300 bg-white"></button>
+                            <button type="button" onclick="setPbBgColor('#DCEEFB')" class="w-6 h-6 rounded-full border border-sky-300 bg-[#DCEEFB]"></button>
+                            <button type="button" onclick="setPbBgColor('#FDE2E8')" class="w-6 h-6 rounded-full border border-pink-300 bg-[#FDE2E8]"></button>
+                            <button type="button" onclick="setPbBgColor('#DCF2EC')" class="w-6 h-6 rounded-full border border-teal-300 bg-[#DCF2EC]"></button>
+                            <button type="button" onclick="setPbBgColor('#F3ECE0')" class="w-6 h-6 rounded-full border border-amber-300 bg-[#F3ECE0]"></button>
+                            <button type="button" onclick="setPbBgColor('#1E293B')" class="w-6 h-6 rounded-full border border-slate-700 bg-slate-800"></button>
+                            <input type="color" id="pb-custom-color" value="#DCEEFB" oninput="setPbBgColor(this.value)" class="w-7 h-6 rounded cursor-pointer border-0 bg-transparent">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10.5px] font-semibold text-slate-500">Độ dày viền</label>
+                            <input type="range" id="pb-padding-range" min="12" max="48" value="24" oninput="renderPhotoboothCanvas()" class="w-full accent-diary-blue">
+                        </div>
+                        <div>
+                            <label class="block text-[10.5px] font-semibold text-slate-500">Bo góc ảnh</label>
+                            <input type="range" id="pb-radius-range" min="0" max="28" value="12" oninput="renderPhotoboothCanvas()" class="w-full accent-diary-blue">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10.5px] font-semibold text-slate-500 mb-1">Chữ nhỏ dưới khung (tùy chọn):</label>
+                        <input type="text" id="pb-caption-input" oninput="renderPhotoboothCanvas()" placeholder="Để trống nếu không cần chữ" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-sky-300">
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                        <button type="button" onclick="savePhotoboothToDiaryAndOpen()" class="flex-1 luxury-primary-btn text-white py-2.5 px-3 rounded-xl font-bold text-xs shadow-sm">Lưu vào nhật ký &amp; xem</button>
+                        <button type="button" onclick="downloadPhotoboothImage()" class="px-3 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-diary-blue font-bold text-xs transition shrink-0">Tải PNG</button>
+                    </div>
+                </div>
+            </div>
 </body>
 </html>
